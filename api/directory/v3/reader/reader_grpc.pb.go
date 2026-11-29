@@ -23,7 +23,7 @@ const (
 	Reader_GetObjectMany_FullMethodName   = "/aserto.directory.reader.v3.Reader/GetObjectMany"
 	Reader_ListObjects_FullMethodName     = "/aserto.directory.reader.v3.Reader/ListObjects"
 	Reader_GetRelation_FullMethodName     = "/aserto.directory.reader.v3.Reader/GetRelation"
-	Reader_GetRelations_FullMethodName    = "/aserto.directory.reader.v3.Reader/GetRelations"
+	Reader_ListRelations_FullMethodName   = "/aserto.directory.reader.v3.Reader/ListRelations"
 	Reader_Check_FullMethodName           = "/aserto.directory.reader.v3.Reader/Check"
 	Reader_Checks_FullMethodName          = "/aserto.directory.reader.v3.Reader/Checks"
 	Reader_CheckPermission_FullMethodName = "/aserto.directory.reader.v3.Reader/CheckPermission"
@@ -44,7 +44,7 @@ type ReaderClient interface {
 	// get relation
 	GetRelation(ctx context.Context, in *GetRelationRequest, opts ...grpc.CallOption) (*GetRelationResponse, error)
 	// list relations
-	GetRelations(ctx context.Context, in *GetRelationsRequest, opts ...grpc.CallOption) (*GetRelationsResponse, error)
+	ListRelations(ctx context.Context, in *ListRelationsRequest, opts ...grpc.CallOption) (*ListRelationsResponse, error)
 	// check if subject has relation or permission with object
 	Check(ctx context.Context, in *CheckRequest, opts ...grpc.CallOption) (*CheckResponse, error)
 	// checks validates a set of check requests in a single roundtrip
@@ -109,10 +109,10 @@ func (c *readerClient) GetRelation(ctx context.Context, in *GetRelationRequest, 
 	return out, nil
 }
 
-func (c *readerClient) GetRelations(ctx context.Context, in *GetRelationsRequest, opts ...grpc.CallOption) (*GetRelationsResponse, error) {
+func (c *readerClient) ListRelations(ctx context.Context, in *ListRelationsRequest, opts ...grpc.CallOption) (*ListRelationsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetRelationsResponse)
-	err := c.cc.Invoke(ctx, Reader_GetRelations_FullMethodName, in, out, cOpts...)
+	out := new(ListRelationsResponse)
+	err := c.cc.Invoke(ctx, Reader_ListRelations_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -184,7 +184,7 @@ type ReaderServer interface {
 	// get relation
 	GetRelation(context.Context, *GetRelationRequest) (*GetRelationResponse, error)
 	// list relations
-	GetRelations(context.Context, *GetRelationsRequest) (*GetRelationsResponse, error)
+	ListRelations(context.Context, *ListRelationsRequest) (*ListRelationsResponse, error)
 	// check if subject has relation or permission with object
 	Check(context.Context, *CheckRequest) (*CheckResponse, error)
 	// checks validates a set of check requests in a single roundtrip
@@ -220,8 +220,8 @@ func (UnimplementedReaderServer) ListObjects(context.Context, *ListObjectsReques
 func (UnimplementedReaderServer) GetRelation(context.Context, *GetRelationRequest) (*GetRelationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetRelation not implemented")
 }
-func (UnimplementedReaderServer) GetRelations(context.Context, *GetRelationsRequest) (*GetRelationsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetRelations not implemented")
+func (UnimplementedReaderServer) ListRelations(context.Context, *ListRelationsRequest) (*ListRelationsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRelations not implemented")
 }
 func (UnimplementedReaderServer) Check(context.Context, *CheckRequest) (*CheckResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Check not implemented")
@@ -330,20 +330,20 @@ func _Reader_GetRelation_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Reader_GetRelations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetRelationsRequest)
+func _Reader_ListRelations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRelationsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ReaderServer).GetRelations(ctx, in)
+		return srv.(ReaderServer).ListRelations(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Reader_GetRelations_FullMethodName,
+		FullMethod: Reader_ListRelations_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ReaderServer).GetRelations(ctx, req.(*GetRelationsRequest))
+		return srv.(ReaderServer).ListRelations(ctx, req.(*ListRelationsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -462,8 +462,8 @@ var Reader_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Reader_GetRelation_Handler,
 		},
 		{
-			MethodName: "GetRelations",
-			Handler:    _Reader_GetRelations_Handler,
+			MethodName: "ListRelations",
+			Handler:    _Reader_ListRelations_Handler,
 		},
 		{
 			MethodName: "Check",

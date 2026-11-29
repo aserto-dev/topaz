@@ -200,11 +200,11 @@ func (m *GetRelationResponse) CloneMessageVT() proto.Message {
 	return m.CloneVT()
 }
 
-func (m *GetRelationsRequest) CloneVT() *GetRelationsRequest {
+func (m *ListRelationsRequest) CloneVT() *ListRelationsRequest {
 	if m == nil {
-		return (*GetRelationsRequest)(nil)
+		return (*ListRelationsRequest)(nil)
 	}
-	r := new(GetRelationsRequest)
+	r := new(ListRelationsRequest)
 	r.ObjectType = m.ObjectType
 	r.ObjectId = m.ObjectId
 	r.Relation = m.Relation
@@ -221,15 +221,15 @@ func (m *GetRelationsRequest) CloneVT() *GetRelationsRequest {
 	return r
 }
 
-func (m *GetRelationsRequest) CloneMessageVT() proto.Message {
+func (m *ListRelationsRequest) CloneMessageVT() proto.Message {
 	return m.CloneVT()
 }
 
-func (m *GetRelationsResponse) CloneVT() *GetRelationsResponse {
+func (m *ListRelationsResponse) CloneVT() *ListRelationsResponse {
 	if m == nil {
-		return (*GetRelationsResponse)(nil)
+		return (*ListRelationsResponse)(nil)
 	}
-	r := new(GetRelationsResponse)
+	r := new(ListRelationsResponse)
 	r.Page = m.Page.CloneVT()
 	if rhs := m.Results; rhs != nil {
 		tmpContainer := make([]*common.Relation, len(rhs))
@@ -252,7 +252,7 @@ func (m *GetRelationsResponse) CloneVT() *GetRelationsResponse {
 	return r
 }
 
-func (m *GetRelationsResponse) CloneMessageVT() proto.Message {
+func (m *ListRelationsResponse) CloneMessageVT() proto.Message {
 	return m.CloneVT()
 }
 
@@ -750,7 +750,7 @@ func (this *GetRelationResponse) EqualMessageVT(thatMsg proto.Message) bool {
 	}
 	return this.EqualVT(that)
 }
-func (this *GetRelationsRequest) EqualVT(that *GetRelationsRequest) bool {
+func (this *ListRelationsRequest) EqualVT(that *ListRelationsRequest) bool {
 	if this == that {
 		return true
 	} else if this == nil || that == nil {
@@ -786,14 +786,14 @@ func (this *GetRelationsRequest) EqualVT(that *GetRelationsRequest) bool {
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
-func (this *GetRelationsRequest) EqualMessageVT(thatMsg proto.Message) bool {
-	that, ok := thatMsg.(*GetRelationsRequest)
+func (this *ListRelationsRequest) EqualMessageVT(thatMsg proto.Message) bool {
+	that, ok := thatMsg.(*ListRelationsRequest)
 	if !ok {
 		return false
 	}
 	return this.EqualVT(that)
 }
-func (this *GetRelationsResponse) EqualVT(that *GetRelationsResponse) bool {
+func (this *ListRelationsResponse) EqualVT(that *ListRelationsResponse) bool {
 	if this == that {
 		return true
 	} else if this == nil || that == nil {
@@ -842,8 +842,8 @@ func (this *GetRelationsResponse) EqualVT(that *GetRelationsResponse) bool {
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
-func (this *GetRelationsResponse) EqualMessageVT(thatMsg proto.Message) bool {
-	that, ok := thatMsg.(*GetRelationsResponse)
+func (this *ListRelationsResponse) EqualMessageVT(thatMsg proto.Message) bool {
+	that, ok := thatMsg.(*ListRelationsResponse)
 	if !ok {
 		return false
 	}
@@ -1649,7 +1649,7 @@ func (m *GetRelationResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	return len(dAtA) - i, nil
 }
 
-func (m *GetRelationsRequest) MarshalVT() (dAtA []byte, err error) {
+func (m *ListRelationsRequest) MarshalVT() (dAtA []byte, err error) {
 	if m == nil {
 		return nil, nil
 	}
@@ -1662,12 +1662,12 @@ func (m *GetRelationsRequest) MarshalVT() (dAtA []byte, err error) {
 	return dAtA[:n], nil
 }
 
-func (m *GetRelationsRequest) MarshalToVT(dAtA []byte) (int, error) {
+func (m *ListRelationsRequest) MarshalToVT(dAtA []byte) (int, error) {
 	size := m.SizeVT()
 	return m.MarshalToSizedBufferVT(dAtA[:size])
 }
 
-func (m *GetRelationsRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
+func (m *ListRelationsRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	if m == nil {
 		return 0, nil
 	}
@@ -1754,7 +1754,7 @@ func (m *GetRelationsRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	return len(dAtA) - i, nil
 }
 
-func (m *GetRelationsResponse) MarshalVT() (dAtA []byte, err error) {
+func (m *ListRelationsResponse) MarshalVT() (dAtA []byte, err error) {
 	if m == nil {
 		return nil, nil
 	}
@@ -1767,12 +1767,12 @@ func (m *GetRelationsResponse) MarshalVT() (dAtA []byte, err error) {
 	return dAtA[:n], nil
 }
 
-func (m *GetRelationsResponse) MarshalToVT(dAtA []byte) (int, error) {
+func (m *ListRelationsResponse) MarshalToVT(dAtA []byte) (int, error) {
 	size := m.SizeVT()
 	return m.MarshalToSizedBufferVT(dAtA[:size])
 }
 
-func (m *GetRelationsResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
+func (m *ListRelationsResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	if m == nil {
 		return 0, nil
 	}
@@ -2665,7 +2665,7 @@ func (m *GetRelationResponse) SizeVT() (n int) {
 	return n
 }
 
-func (m *GetRelationsRequest) SizeVT() (n int) {
+func (m *ListRelationsRequest) SizeVT() (n int) {
 	if m == nil {
 		return 0
 	}
@@ -2709,7 +2709,7 @@ func (m *GetRelationsRequest) SizeVT() (n int) {
 	return n
 }
 
-func (m *GetRelationsResponse) SizeVT() (n int) {
+func (m *ListRelationsResponse) SizeVT() (n int) {
 	if m == nil {
 		return 0
 	}
@@ -4149,7 +4149,7 @@ func (m *GetRelationResponse) UnmarshalVT(dAtA []byte) error {
 	}
 	return nil
 }
-func (m *GetRelationsRequest) UnmarshalVT(dAtA []byte) error {
+func (m *ListRelationsRequest) UnmarshalVT(dAtA []byte) error {
 	l := len(dAtA)
 	iNdEx := 0
 	for iNdEx < l {
@@ -4172,10 +4172,10 @@ func (m *GetRelationsRequest) UnmarshalVT(dAtA []byte) error {
 		fieldNum := int32(wire >> 3)
 		wireType := int(wire & 0x7)
 		if wireType == 4 {
-			return fmt.Errorf("proto: GetRelationsRequest: wiretype end group for non-group")
+			return fmt.Errorf("proto: ListRelationsRequest: wiretype end group for non-group")
 		}
 		if fieldNum <= 0 {
-			return fmt.Errorf("proto: GetRelationsRequest: illegal tag %d (wire type %d)", fieldNum, wire)
+			return fmt.Errorf("proto: ListRelationsRequest: illegal tag %d (wire type %d)", fieldNum, wire)
 		}
 		switch fieldNum {
 		case 1:
@@ -4468,7 +4468,7 @@ func (m *GetRelationsRequest) UnmarshalVT(dAtA []byte) error {
 	}
 	return nil
 }
-func (m *GetRelationsResponse) UnmarshalVT(dAtA []byte) error {
+func (m *ListRelationsResponse) UnmarshalVT(dAtA []byte) error {
 	l := len(dAtA)
 	iNdEx := 0
 	for iNdEx < l {
@@ -4491,10 +4491,10 @@ func (m *GetRelationsResponse) UnmarshalVT(dAtA []byte) error {
 		fieldNum := int32(wire >> 3)
 		wireType := int(wire & 0x7)
 		if wireType == 4 {
-			return fmt.Errorf("proto: GetRelationsResponse: wiretype end group for non-group")
+			return fmt.Errorf("proto: ListRelationsResponse: wiretype end group for non-group")
 		}
 		if fieldNum <= 0 {
-			return fmt.Errorf("proto: GetRelationsResponse: illegal tag %d (wire type %d)", fieldNum, wire)
+			return fmt.Errorf("proto: ListRelationsResponse: illegal tag %d (wire type %d)", fieldNum, wire)
 		}
 		switch fieldNum {
 		case 1:

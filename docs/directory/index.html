@@ -417,23 +417,23 @@
                 </li>
               
                 <li>
-                  <a href="#aserto.directory.reader.v3.GetRelationsRequest"><span class="badge">M</span>GetRelationsRequest</a>
-                </li>
-              
-                <li>
-                  <a href="#aserto.directory.reader.v3.GetRelationsResponse"><span class="badge">M</span>GetRelationsResponse</a>
-                </li>
-              
-                <li>
-                  <a href="#aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry"><span class="badge">M</span>GetRelationsResponse.ObjectsEntry</a>
-                </li>
-              
-                <li>
                   <a href="#aserto.directory.reader.v3.ListObjectsRequest"><span class="badge">M</span>ListObjectsRequest</a>
                 </li>
               
                 <li>
                   <a href="#aserto.directory.reader.v3.ListObjectsResponse"><span class="badge">M</span>ListObjectsResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.ListRelationsRequest"><span class="badge">M</span>ListRelationsRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.ListRelationsResponse"><span class="badge">M</span>ListRelationsResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry"><span class="badge">M</span>ListRelationsResponse.ObjectsEntry</a>
                 </li>
               
               
@@ -2383,7 +2383,69 @@
 
         
       
-        <h3 id="aserto.directory.reader.v3.GetRelationsRequest">GetRelationsRequest</h3>
+        <h3 id="aserto.directory.reader.v3.ListObjectsRequest">ListObjectsRequest</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>object_type</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>object type identifier (optional) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>page</td>
+                  <td><a href="#aserto.directory.common.v3.PaginationRequest">aserto.directory.common.v3.PaginationRequest</a></td>
+                  <td></td>
+                  <td><p>pagination request (optional) </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.ListObjectsResponse">ListObjectsResponse</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>results</td>
+                  <td><a href="#aserto.directory.common.v3.Object">aserto.directory.common.v3.Object</a></td>
+                  <td>repeated</td>
+                  <td><p>array of object instances </p></td>
+                </tr>
+              
+                <tr>
+                  <td>page</td>
+                  <td><a href="#aserto.directory.common.v3.PaginationResponse">aserto.directory.common.v3.PaginationResponse</a></td>
+                  <td></td>
+                  <td><p>pagination response </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.ListRelationsRequest">ListRelationsRequest</h3>
         <p></p>
 
         
@@ -2463,7 +2525,7 @@
 
         
       
-        <h3 id="aserto.directory.reader.v3.GetRelationsResponse">GetRelationsResponse</h3>
+        <h3 id="aserto.directory.reader.v3.ListRelationsResponse">ListRelationsResponse</h3>
         <p></p>
 
         
@@ -2482,7 +2544,7 @@
               
                 <tr>
                   <td>objects</td>
-                  <td><a href="#aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry">GetRelationsResponse.ObjectsEntry</a></td>
+                  <td><a href="#aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry">ListRelationsResponse.ObjectsEntry</a></td>
                   <td>repeated</td>
                   <td><p>map of materialized relation objects </p></td>
                 </tr>
@@ -2501,7 +2563,7 @@
 
         
       
-        <h3 id="aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry">GetRelationsResponse.ObjectsEntry</h3>
+        <h3 id="aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry">ListRelationsResponse.ObjectsEntry</h3>
         <p></p>
 
         
@@ -2523,68 +2585,6 @@
                   <td><a href="#aserto.directory.common.v3.Object">aserto.directory.common.v3.Object</a></td>
                   <td></td>
                   <td><p> </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="aserto.directory.reader.v3.ListObjectsRequest">ListObjectsRequest</h3>
-        <p></p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>object_type</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>object type identifier (optional) </p></td>
-                </tr>
-              
-                <tr>
-                  <td>page</td>
-                  <td><a href="#aserto.directory.common.v3.PaginationRequest">aserto.directory.common.v3.PaginationRequest</a></td>
-                  <td></td>
-                  <td><p>pagination request (optional) </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="aserto.directory.reader.v3.ListObjectsResponse">ListObjectsResponse</h3>
-        <p></p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>results</td>
-                  <td><a href="#aserto.directory.common.v3.Object">aserto.directory.common.v3.Object</a></td>
-                  <td>repeated</td>
-                  <td><p>array of object instances </p></td>
-                </tr>
-              
-                <tr>
-                  <td>page</td>
-                  <td><a href="#aserto.directory.common.v3.PaginationResponse">aserto.directory.common.v3.PaginationResponse</a></td>
-                  <td></td>
-                  <td><p>pagination response </p></td>
                 </tr>
               
             </tbody>
@@ -2637,9 +2637,9 @@
               </tr>
             
               <tr>
-                <td>GetRelations</td>
-                <td><a href="#aserto.directory.reader.v3.GetRelationsRequest">GetRelationsRequest</a></td>
-                <td><a href="#aserto.directory.reader.v3.GetRelationsResponse">GetRelationsResponse</a></td>
+                <td>ListRelations</td>
+                <td><a href="#aserto.directory.reader.v3.ListRelationsRequest">ListRelationsRequest</a></td>
+                <td><a href="#aserto.directory.reader.v3.ListRelationsResponse">ListRelationsResponse</a></td>
                 <td><p>list relations</p></td>
               </tr>
             
@@ -2757,7 +2757,7 @@ Deprecated: use directory.reader.v3.Check()</p></td>
               
               
               <tr>
-                <td>GetRelations</td>
+                <td>ListRelations</td>
                 <td>GET</td>
                 <td>/api/v3/directory/relations</td>
                 <td></td>

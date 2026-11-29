@@ -228,15 +228,15 @@ func (s *Reader) GetRelation(ctx context.Context, req *dsr.GetRelationRequest) (
 	return resp, err
 }
 
-// GetRelations, gets paginated set of relation instances based on subject, relation, object filter.
-func (s *Reader) GetRelations(ctx context.Context, req *dsr.GetRelationsRequest) (*dsr.GetRelationsResponse, error) {
-	resp := &dsr.GetRelationsResponse{
+// ListRelations, gets paginated set of relation instances based on subject, relation, object filter.
+func (s *Reader) ListRelations(ctx context.Context, req *dsr.ListRelationsRequest) (*dsr.ListRelationsResponse, error) {
+	resp := &dsr.ListRelationsResponse{
 		Results: []*dsc.Relation{},
 		Objects: map[string]*dsc.Object{},
 		Page:    &dsc.PaginationResponse{},
 	}
 
-	if err := validator.GetRelationsRequest(req); err != nil {
+	if err := validator.ListRelationsRequest(req); err != nil {
 		return resp, err
 	}
 

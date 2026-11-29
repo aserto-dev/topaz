@@ -225,8 +225,8 @@ func runTestCase(ctx context.Context, t *testing.T, tc *TestCase) func(proto.Mes
 		resp, err := client.V3.Writer.DeleteRelation(ctx, req)
 		return tc.Checks(t, resp, err)
 
-	case *dsr.GetRelationsRequest:
-		resp, err := client.V3.Reader.GetRelations(ctx, req)
+	case *dsr.ListRelationsRequest:
+		resp, err := client.V3.Reader.ListRelations(ctx, req)
 		return tc.Checks(t, resp, err)
 	}
 

@@ -493,7 +493,7 @@ func (x *GetRelationResponse) GetObjects() map[string]*common.Object {
 	return nil
 }
 
-type GetRelationsRequest struct {
+type ListRelationsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// object type identifier (optional)
 	ObjectType string `protobuf:"bytes,1,opt,name=object_type,proto3" json:"object_type,omitempty"`
@@ -517,20 +517,20 @@ type GetRelationsRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetRelationsRequest) Reset() {
-	*x = GetRelationsRequest{}
+func (x *ListRelationsRequest) Reset() {
+	*x = ListRelationsRequest{}
 	mi := &file_v3_reader_reader_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetRelationsRequest) String() string {
+func (x *ListRelationsRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetRelationsRequest) ProtoMessage() {}
+func (*ListRelationsRequest) ProtoMessage() {}
 
-func (x *GetRelationsRequest) ProtoReflect() protoreflect.Message {
+func (x *ListRelationsRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_v3_reader_reader_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -542,75 +542,75 @@ func (x *GetRelationsRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetRelationsRequest.ProtoReflect.Descriptor instead.
-func (*GetRelationsRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use ListRelationsRequest.ProtoReflect.Descriptor instead.
+func (*ListRelationsRequest) Descriptor() ([]byte, []int) {
 	return file_v3_reader_reader_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *GetRelationsRequest) GetObjectType() string {
+func (x *ListRelationsRequest) GetObjectType() string {
 	if x != nil {
 		return x.ObjectType
 	}
 	return ""
 }
 
-func (x *GetRelationsRequest) GetObjectId() string {
+func (x *ListRelationsRequest) GetObjectId() string {
 	if x != nil {
 		return x.ObjectId
 	}
 	return ""
 }
 
-func (x *GetRelationsRequest) GetRelation() string {
+func (x *ListRelationsRequest) GetRelation() string {
 	if x != nil {
 		return x.Relation
 	}
 	return ""
 }
 
-func (x *GetRelationsRequest) GetSubjectType() string {
+func (x *ListRelationsRequest) GetSubjectType() string {
 	if x != nil {
 		return x.SubjectType
 	}
 	return ""
 }
 
-func (x *GetRelationsRequest) GetSubjectId() string {
+func (x *ListRelationsRequest) GetSubjectId() string {
 	if x != nil {
 		return x.SubjectId
 	}
 	return ""
 }
 
-func (x *GetRelationsRequest) GetSubjectRelation() string {
+func (x *ListRelationsRequest) GetSubjectRelation() string {
 	if x != nil {
 		return x.SubjectRelation
 	}
 	return ""
 }
 
-func (x *GetRelationsRequest) GetWithObjects() bool {
+func (x *ListRelationsRequest) GetWithObjects() bool {
 	if x != nil {
 		return x.WithObjects
 	}
 	return false
 }
 
-func (x *GetRelationsRequest) GetWithEmptySubjectRelation() bool {
+func (x *ListRelationsRequest) GetWithEmptySubjectRelation() bool {
 	if x != nil {
 		return x.WithEmptySubjectRelation
 	}
 	return false
 }
 
-func (x *GetRelationsRequest) GetPage() *common.PaginationRequest {
+func (x *ListRelationsRequest) GetPage() *common.PaginationRequest {
 	if x != nil {
 		return x.Page
 	}
 	return nil
 }
 
-type GetRelationsResponse struct {
+type ListRelationsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// array of relation instances
 	Results []*common.Relation `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty"`
@@ -622,20 +622,20 @@ type GetRelationsResponse struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetRelationsResponse) Reset() {
-	*x = GetRelationsResponse{}
+func (x *ListRelationsResponse) Reset() {
+	*x = ListRelationsResponse{}
 	mi := &file_v3_reader_reader_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetRelationsResponse) String() string {
+func (x *ListRelationsResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetRelationsResponse) ProtoMessage() {}
+func (*ListRelationsResponse) ProtoMessage() {}
 
-func (x *GetRelationsResponse) ProtoReflect() protoreflect.Message {
+func (x *ListRelationsResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_v3_reader_reader_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -647,26 +647,26 @@ func (x *GetRelationsResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetRelationsResponse.ProtoReflect.Descriptor instead.
-func (*GetRelationsResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use ListRelationsResponse.ProtoReflect.Descriptor instead.
+func (*ListRelationsResponse) Descriptor() ([]byte, []int) {
 	return file_v3_reader_reader_proto_rawDescGZIP(), []int{9}
 }
 
-func (x *GetRelationsResponse) GetResults() []*common.Relation {
+func (x *ListRelationsResponse) GetResults() []*common.Relation {
 	if x != nil {
 		return x.Results
 	}
 	return nil
 }
 
-func (x *GetRelationsResponse) GetObjects() map[string]*common.Object {
+func (x *ListRelationsResponse) GetObjects() map[string]*common.Object {
 	if x != nil {
 		return x.Objects
 	}
 	return nil
 }
 
-func (x *GetRelationsResponse) GetPage() *common.PaginationResponse {
+func (x *ListRelationsResponse) GetPage() *common.PaginationResponse {
 	if x != nil {
 		return x.Page
 	}
@@ -1423,8 +1423,8 @@ const file_v3_reader_reader_proto_rawDesc = "" +
 	"\aobjects\x18\x02 \x03(\v2<.aserto.directory.reader.v3.GetRelationResponse.ObjectsEntryB\x06\xe2A\x01\x03\x18\x00R\aobjects\x1a^\n" +
 	"\fObjectsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x128\n" +
-	"\x05value\x18\x02 \x01(\v2\".aserto.directory.common.v3.ObjectR\x05value:\x028\x01\"\xd2\x03\n" +
-	"\x13GetRelationsRequest\x12(\n" +
+	"\x05value\x18\x02 \x01(\v2\".aserto.directory.common.v3.ObjectR\x05value:\x028\x01\"\xd3\x03\n" +
+	"\x14ListRelationsRequest\x12(\n" +
 	"\vobject_type\x18\x01 \x01(\tB\x06\xe2A\x01\x01\x18\x00R\vobject_type\x12$\n" +
 	"\tobject_id\x18\x02 \x01(\tB\x06\xe2A\x01\x01\x18\x00R\tobject_id\x12\"\n" +
 	"\brelation\x18\x03 \x01(\tB\x06\xe2A\x01\x01\x18\x00R\brelation\x12*\n" +
@@ -1435,10 +1435,10 @@ const file_v3_reader_reader_proto_rawDesc = "" +
 	"\x10subject_relation\x18\x06 \x01(\tB\x06\xe2A\x01\x01\x18\x00R\x10subject_relation\x12*\n" +
 	"\fwith_objects\x18\a \x01(\bB\x06\xe2A\x01\x01\x18\x00R\fwith_objects\x12H\n" +
 	"\x1bwith_empty_subject_relation\x18\b \x01(\bB\x06\xe2A\x01\x01\x18\x00R\x1bwith_empty_subject_relation\x12I\n" +
-	"\x04page\x18\t \x01(\v2-.aserto.directory.common.v3.PaginationRequestB\x06\xe2A\x01\x01\x18\x00R\x04page\"\xeb\x02\n" +
-	"\x14GetRelationsResponse\x12F\n" +
-	"\aresults\x18\x01 \x03(\v2$.aserto.directory.common.v3.RelationB\x06\xe2A\x01\x03\x18\x00R\aresults\x12_\n" +
-	"\aobjects\x18\x02 \x03(\v2=.aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntryB\x06\xe2A\x01\x03\x18\x00R\aobjects\x12J\n" +
+	"\x04page\x18\t \x01(\v2-.aserto.directory.common.v3.PaginationRequestB\x06\xe2A\x01\x01\x18\x00R\x04page\"\xed\x02\n" +
+	"\x15ListRelationsResponse\x12F\n" +
+	"\aresults\x18\x01 \x03(\v2$.aserto.directory.common.v3.RelationB\x06\xe2A\x01\x03\x18\x00R\aresults\x12`\n" +
+	"\aobjects\x18\x02 \x03(\v2>.aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntryB\x06\xe2A\x01\x03\x18\x00R\aobjects\x12J\n" +
 	"\x04page\x18\t \x01(\v2..aserto.directory.common.v3.PaginationResponseB\x06\xe2A\x01\x03\x18\x00R\x04page\x1a^\n" +
 	"\fObjectsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x128\n" +
@@ -1502,7 +1502,7 @@ const file_v3_reader_reader_proto_rawDesc = "" +
 	"\x10GetGraphResponse\x12N\n" +
 	"\aresults\x18\x02 \x03(\v2,.aserto.directory.common.v3.ObjectIdentifierB\x06\xe2A\x01\x03\x18\x00R\aresults\x12A\n" +
 	"\vexplanation\x18\x03 \x01(\v2\x17.google.protobuf.StructB\x06\xe2A\x01\x03\x18\x00R\vexplanation\x12\x1c\n" +
-	"\x05trace\x18\x04 \x03(\tB\x06\xe2A\x01\x03\x18\x00R\x05traceJ\x04\b\x01\x10\x022\xe0\x14\n" +
+	"\x05trace\x18\x04 \x03(\tB\x06\xe2A\x01\x03\x18\x00R\x05traceJ\x04\b\x01\x10\x022\xe3\x14\n" +
 	"\x06Reader\x12\xb5\x02\n" +
 	"\tGetObject\x12,.aserto.directory.reader.v3.GetObjectRequest\x1a-.aserto.directory.reader.v3.GetObjectResponse\"\xca\x01\xfaP\x89\x01\n" +
 	"\tdirectory\n" +
@@ -1516,8 +1516,8 @@ const file_v3_reader_reader_proto_rawDesc = "" +
 	"\vGetRelation\x12..aserto.directory.reader.v3.GetRelationRequest\x1a/.aserto.directory.reader.v3.GetRelationResponse\"\xb8\x01\xfaP\x8f\x01\n" +
 	"\tdirectory\n" +
 	"\x03get\n" +
-	"\brelation\x12\x15Get relation instance\x1a:Returns single relation instance, optionally with objects.* directory.reader.v3.relation.get\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/v3/directory/relation\x88\x02\x00\x12\x9b\x02\n" +
-	"\fGetRelations\x12/.aserto.directory.reader.v3.GetRelationsRequest\x1a0.aserto.directory.reader.v3.GetRelationsResponse\"\xa7\x01\xfaP~\n" +
+	"\brelation\x12\x15Get relation instance\x1a:Returns single relation instance, optionally with objects.* directory.reader.v3.relation.get\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/v3/directory/relation\x88\x02\x00\x12\x9e\x02\n" +
+	"\rListRelations\x120.aserto.directory.reader.v3.ListRelationsRequest\x1a1.aserto.directory.reader.v3.ListRelationsResponse\"\xa7\x01\xfaP~\n" +
 	"\tdirectory\n" +
 	"\x04list\n" +
 	"\brelation\x12\x18List relations instances\x1a#Returns list of relation instances.*\"directory.reader.v3.relations.list\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/v3/directory/relations\x88\x02\x00\x12\xdc\x01\n" +
@@ -1586,8 +1586,8 @@ var file_v3_reader_reader_proto_goTypes = []any{
 	(*ListObjectsResponse)(nil),       // 5: aserto.directory.reader.v3.ListObjectsResponse
 	(*GetRelationRequest)(nil),        // 6: aserto.directory.reader.v3.GetRelationRequest
 	(*GetRelationResponse)(nil),       // 7: aserto.directory.reader.v3.GetRelationResponse
-	(*GetRelationsRequest)(nil),       // 8: aserto.directory.reader.v3.GetRelationsRequest
-	(*GetRelationsResponse)(nil),      // 9: aserto.directory.reader.v3.GetRelationsResponse
+	(*ListRelationsRequest)(nil),      // 8: aserto.directory.reader.v3.ListRelationsRequest
+	(*ListRelationsResponse)(nil),     // 9: aserto.directory.reader.v3.ListRelationsResponse
 	(*CheckRequest)(nil),              // 10: aserto.directory.reader.v3.CheckRequest
 	(*CheckResponse)(nil),             // 11: aserto.directory.reader.v3.CheckResponse
 	(*ChecksRequest)(nil),             // 12: aserto.directory.reader.v3.ChecksRequest
@@ -1599,7 +1599,7 @@ var file_v3_reader_reader_proto_goTypes = []any{
 	(*GetGraphRequest)(nil),           // 18: aserto.directory.reader.v3.GetGraphRequest
 	(*GetGraphResponse)(nil),          // 19: aserto.directory.reader.v3.GetGraphResponse
 	nil,                               // 20: aserto.directory.reader.v3.GetRelationResponse.ObjectsEntry
-	nil,                               // 21: aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry
+	nil,                               // 21: aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry
 	(*common.Object)(nil),             // 22: aserto.directory.common.v3.Object
 	(*common.Relation)(nil),           // 23: aserto.directory.common.v3.Relation
 	(*common.ObjectIdentifier)(nil),   // 24: aserto.directory.common.v3.ObjectIdentifier
@@ -1617,10 +1617,10 @@ var file_v3_reader_reader_proto_depIdxs = []int32{
 	26, // 6: aserto.directory.reader.v3.ListObjectsResponse.page:type_name -> aserto.directory.common.v3.PaginationResponse
 	23, // 7: aserto.directory.reader.v3.GetRelationResponse.result:type_name -> aserto.directory.common.v3.Relation
 	20, // 8: aserto.directory.reader.v3.GetRelationResponse.objects:type_name -> aserto.directory.reader.v3.GetRelationResponse.ObjectsEntry
-	25, // 9: aserto.directory.reader.v3.GetRelationsRequest.page:type_name -> aserto.directory.common.v3.PaginationRequest
-	23, // 10: aserto.directory.reader.v3.GetRelationsResponse.results:type_name -> aserto.directory.common.v3.Relation
-	21, // 11: aserto.directory.reader.v3.GetRelationsResponse.objects:type_name -> aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry
-	26, // 12: aserto.directory.reader.v3.GetRelationsResponse.page:type_name -> aserto.directory.common.v3.PaginationResponse
+	25, // 9: aserto.directory.reader.v3.ListRelationsRequest.page:type_name -> aserto.directory.common.v3.PaginationRequest
+	23, // 10: aserto.directory.reader.v3.ListRelationsResponse.results:type_name -> aserto.directory.common.v3.Relation
+	21, // 11: aserto.directory.reader.v3.ListRelationsResponse.objects:type_name -> aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry
+	26, // 12: aserto.directory.reader.v3.ListRelationsResponse.page:type_name -> aserto.directory.common.v3.PaginationResponse
 	27, // 13: aserto.directory.reader.v3.CheckResponse.context:type_name -> google.protobuf.Struct
 	10, // 14: aserto.directory.reader.v3.ChecksRequest.default:type_name -> aserto.directory.reader.v3.CheckRequest
 	10, // 15: aserto.directory.reader.v3.ChecksRequest.checks:type_name -> aserto.directory.reader.v3.CheckRequest
@@ -1628,12 +1628,12 @@ var file_v3_reader_reader_proto_depIdxs = []int32{
 	24, // 17: aserto.directory.reader.v3.GetGraphResponse.results:type_name -> aserto.directory.common.v3.ObjectIdentifier
 	27, // 18: aserto.directory.reader.v3.GetGraphResponse.explanation:type_name -> google.protobuf.Struct
 	22, // 19: aserto.directory.reader.v3.GetRelationResponse.ObjectsEntry.value:type_name -> aserto.directory.common.v3.Object
-	22, // 20: aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry.value:type_name -> aserto.directory.common.v3.Object
+	22, // 20: aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry.value:type_name -> aserto.directory.common.v3.Object
 	0,  // 21: aserto.directory.reader.v3.Reader.GetObject:input_type -> aserto.directory.reader.v3.GetObjectRequest
 	2,  // 22: aserto.directory.reader.v3.Reader.GetObjectMany:input_type -> aserto.directory.reader.v3.GetObjectManyRequest
 	4,  // 23: aserto.directory.reader.v3.Reader.ListObjects:input_type -> aserto.directory.reader.v3.ListObjectsRequest
 	6,  // 24: aserto.directory.reader.v3.Reader.GetRelation:input_type -> aserto.directory.reader.v3.GetRelationRequest
-	8,  // 25: aserto.directory.reader.v3.Reader.GetRelations:input_type -> aserto.directory.reader.v3.GetRelationsRequest
+	8,  // 25: aserto.directory.reader.v3.Reader.ListRelations:input_type -> aserto.directory.reader.v3.ListRelationsRequest
 	10, // 26: aserto.directory.reader.v3.Reader.Check:input_type -> aserto.directory.reader.v3.CheckRequest
 	12, // 27: aserto.directory.reader.v3.Reader.Checks:input_type -> aserto.directory.reader.v3.ChecksRequest
 	14, // 28: aserto.directory.reader.v3.Reader.CheckPermission:input_type -> aserto.directory.reader.v3.CheckPermissionRequest
@@ -1643,7 +1643,7 @@ var file_v3_reader_reader_proto_depIdxs = []int32{
 	3,  // 32: aserto.directory.reader.v3.Reader.GetObjectMany:output_type -> aserto.directory.reader.v3.GetObjectManyResponse
 	5,  // 33: aserto.directory.reader.v3.Reader.ListObjects:output_type -> aserto.directory.reader.v3.ListObjectsResponse
 	7,  // 34: aserto.directory.reader.v3.Reader.GetRelation:output_type -> aserto.directory.reader.v3.GetRelationResponse
-	9,  // 35: aserto.directory.reader.v3.Reader.GetRelations:output_type -> aserto.directory.reader.v3.GetRelationsResponse
+	9,  // 35: aserto.directory.reader.v3.Reader.ListRelations:output_type -> aserto.directory.reader.v3.ListRelationsResponse
 	11, // 36: aserto.directory.reader.v3.Reader.Check:output_type -> aserto.directory.reader.v3.CheckResponse
 	13, // 37: aserto.directory.reader.v3.Reader.Checks:output_type -> aserto.directory.reader.v3.ChecksResponse
 	15, // 38: aserto.directory.reader.v3.Reader.CheckPermission:output_type -> aserto.directory.reader.v3.CheckPermissionResponse

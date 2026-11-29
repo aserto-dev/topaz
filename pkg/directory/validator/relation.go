@@ -114,7 +114,7 @@ func GetRelationRequest(msg *dsr3.GetRelationRequest) error {
 	return nil
 }
 
-func GetRelationsRequest(msg *dsr3.GetRelationsRequest) error {
+func ListRelationsRequest(msg *dsr3.ListRelationsRequest) error {
 	if msg == nil {
 		return nil
 	}

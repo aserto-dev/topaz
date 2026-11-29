@@ -46,8 +46,8 @@ func GetRelation(i *dsr.GetRelationRequest) *relations {
 	return &relations{r, relation{r.SafeRelation}}
 }
 
-func GetRelations(i *dsr.GetRelationsRequest) *relations {
-	r := safe.GetRelations(i)
+func GetRelations(i *dsr.ListRelationsRequest) *relations {
+	r := safe.ListRelations(i)
 	return &relations{r, relation{r.SafeRelation}}
 }
 

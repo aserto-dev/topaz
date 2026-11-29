@@ -50,7 +50,7 @@ func GetRelation(i *dsr3.GetRelationRequest) *SafeRelations {
 	}
 }
 
-func GetRelations(i *dsr3.GetRelationsRequest) *SafeRelations {
+func ListRelations(i *dsr3.ListRelationsRequest) *SafeRelations {
 	return &SafeRelations{
 		&SafeRelation{
 			RelationIdentifier: &dsc3.RelationIdentifier{

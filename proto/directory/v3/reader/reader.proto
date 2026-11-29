@@ -126,7 +126,7 @@ service Reader {
   }
 
   // list relations
-  rpc GetRelations(GetRelationsRequest) returns (GetRelationsResponse) {
+  rpc ListRelations(ListRelationsRequest) returns (ListRelationsResponse) {
     option (google.api.http) = {get: "/api/v3/directory/relations"};
     option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_operation) = {
       tags: [
@@ -408,7 +408,7 @@ message GetRelationResponse {
   ];
 }
 
-message GetRelationsRequest {
+message ListRelationsRequest {
   // object type identifier (optional)
   string object_type = 1 [
     json_name = "object_type",
@@ -465,7 +465,7 @@ message GetRelationsRequest {
   ];
 }
 
-message GetRelationsResponse {
+message ListRelationsResponse {
   // array of relation instances
   repeated aserto.directory.common.v3.Relation results = 1 [
     json_name = "results",

@@ -22,7 +22,7 @@ func RegisterRelations(fnName string, dr func() (reader.ReaderClient, error)) (*
 			Memoize: true,
 		},
 		func(bctx rego.BuiltinContext, op1 *ast.Term) (*ast.Term, error) {
-			var args reader.GetRelationsRequest
+			var args reader.ListRelationsRequest
 
 			dsr, err := dr()
 			if err != nil {
@@ -35,16 +35,16 @@ func RegisterRelations(fnName string, dr func() (reader.ReaderClient, error)) (*
 				return nil, err
 			}
 
-			if proto.Equal(&args, &reader.GetRelationsRequest{}) {
+			if proto.Equal(&args, &reader.ListRelationsRequest{}) {
 				return relationsTemplate()
 			}
 
 			args.Page = &common.PaginationRequest{Size: builtins.MaxPaginationSize, Token: ""}
 
-			resp := &reader.GetRelationsResponse{}
+			resp := &reader.ListRelationsResponse{}
 
 			for {
-				r, err := dsr.GetRelations(bctx.Context, &args)
+				r, err := dsr.ListRelations(bctx.Context, &args)
 				if err != nil {
 					builtins.TraceError(&bctx, fnName, err)
 					return nil, err
