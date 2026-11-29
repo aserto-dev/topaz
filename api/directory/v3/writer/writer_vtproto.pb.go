@@ -8,10 +8,8 @@ import (
 	fmt "fmt"
 	common "github.com/aserto-dev/topaz/api/directory/v3/common"
 	protohelpers "github.com/planetscale/vtprotobuf/protohelpers"
-	emptypb1 "github.com/planetscale/vtprotobuf/types/known/emptypb"
 	proto "google.golang.org/protobuf/proto"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	io "io"
 )
 
@@ -150,7 +148,6 @@ func (m *DeleteObjectResponse) CloneVT() *DeleteObjectResponse {
 		return (*DeleteObjectResponse)(nil)
 	}
 	r := new(DeleteObjectResponse)
-	r.Result = (*emptypb.Empty)((*emptypb1.Empty)(m.Result).CloneVT())
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
 		copy(r.unknownFields, m.unknownFields)
@@ -223,7 +220,6 @@ func (m *DeleteRelationResponse) CloneVT() *DeleteRelationResponse {
 		return (*DeleteRelationResponse)(nil)
 	}
 	r := new(DeleteRelationResponse)
-	r.Result = (*emptypb.Empty)((*emptypb1.Empty)(m.Result).CloneVT())
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
 		copy(r.unknownFields, m.unknownFields)
@@ -491,9 +487,6 @@ func (this *DeleteObjectResponse) EqualVT(that *DeleteObjectResponse) bool {
 	} else if this == nil || that == nil {
 		return false
 	}
-	if !(*emptypb1.Empty)(this.Result).EqualVT((*emptypb1.Empty)(that.Result)) {
-		return false
-	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
@@ -580,9 +573,6 @@ func (this *DeleteRelationResponse) EqualVT(that *DeleteRelationResponse) bool {
 	if this == that {
 		return true
 	} else if this == nil || that == nil {
-		return false
-	}
-	if !(*emptypb1.Empty)(this.Result).EqualVT((*emptypb1.Empty)(that.Result)) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -1138,16 +1128,6 @@ func (m *DeleteObjectResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) 
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
-	if m.Result != nil {
-		size, err := (*emptypb1.Empty)(m.Result).MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
-		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
-		i--
-		dAtA[i] = 0xa
-	}
 	return len(dAtA) - i, nil
 }
 
@@ -1341,16 +1321,6 @@ func (m *DeleteRelationResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error
 	if m.unknownFields != nil {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
-	}
-	if m.Result != nil {
-		size, err := (*emptypb1.Empty)(m.Result).MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
-		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
-		i--
-		dAtA[i] = 0xa
 	}
 	return len(dAtA) - i, nil
 }
@@ -1758,10 +1728,6 @@ func (m *DeleteObjectResponse) SizeVT() (n int) {
 	}
 	var l int
 	_ = l
-	if m.Result != nil {
-		l = (*emptypb1.Empty)(m.Result).SizeVT()
-		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
-	}
 	n += len(m.unknownFields)
 	return n
 }
@@ -1834,10 +1800,6 @@ func (m *DeleteRelationResponse) SizeVT() (n int) {
 	}
 	var l int
 	_ = l
-	if m.Result != nil {
-		l = (*emptypb1.Empty)(m.Result).SizeVT()
-		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
-	}
 	n += len(m.unknownFields)
 	return n
 }
@@ -2586,42 +2548,6 @@ func (m *DeleteObjectResponse) UnmarshalVT(dAtA []byte) error {
 			return fmt.Errorf("proto: DeleteObjectResponse: illegal tag %d (wire type %d)", fieldNum, wire)
 		}
 		switch fieldNum {
-		case 1:
-			if wireType != 2 {
-				return fmt.Errorf("proto: wrong wireType = %d for field Result", wireType)
-			}
-			var msglen int
-			for shift := uint(0); ; shift += 7 {
-				if shift >= 64 {
-					return protohelpers.ErrIntOverflow
-				}
-				if iNdEx >= l {
-					return io.ErrUnexpectedEOF
-				}
-				b := dAtA[iNdEx]
-				iNdEx++
-				msglen |= int(b&0x7F) << shift
-				if b < 0x80 {
-					break
-				}
-			}
-			if msglen < 0 {
-				return protohelpers.ErrInvalidLength
-			}
-			postIndex := iNdEx + msglen
-			if postIndex < 0 {
-				return protohelpers.ErrInvalidLength
-			}
-			if postIndex > l {
-				return io.ErrUnexpectedEOF
-			}
-			if m.Result == nil {
-				m.Result = &emptypb.Empty{}
-			}
-			if err := (*emptypb1.Empty)(m.Result).UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
-			}
-			iNdEx = postIndex
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])
@@ -3090,42 +3016,6 @@ func (m *DeleteRelationResponse) UnmarshalVT(dAtA []byte) error {
 			return fmt.Errorf("proto: DeleteRelationResponse: illegal tag %d (wire type %d)", fieldNum, wire)
 		}
 		switch fieldNum {
-		case 1:
-			if wireType != 2 {
-				return fmt.Errorf("proto: wrong wireType = %d for field Result", wireType)
-			}
-			var msglen int
-			for shift := uint(0); ; shift += 7 {
-				if shift >= 64 {
-					return protohelpers.ErrIntOverflow
-				}
-				if iNdEx >= l {
-					return io.ErrUnexpectedEOF
-				}
-				b := dAtA[iNdEx]
-				iNdEx++
-				msglen |= int(b&0x7F) << shift
-				if b < 0x80 {
-					break
-				}
-			}
-			if msglen < 0 {
-				return protohelpers.ErrInvalidLength
-			}
-			postIndex := iNdEx + msglen
-			if postIndex < 0 {
-				return protohelpers.ErrInvalidLength
-			}
-			if postIndex > l {
-				return io.ErrUnexpectedEOF
-			}
-			if m.Result == nil {
-				m.Result = &emptypb.Empty{}
-			}
-			if err := (*emptypb1.Empty)(m.Result).UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
-			}
-			iNdEx = postIndex
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])

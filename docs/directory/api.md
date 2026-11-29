@@ -945,11 +945,6 @@ Relation identifier
 
 
 
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| result | [google.protobuf.Empty](#google-protobuf-Empty) |  | empty result |
-
-
 
 
 
@@ -978,11 +973,6 @@ Relation identifier
 
 ### DeleteRelationResponse
 
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| result | [google.protobuf.Empty](#google-protobuf-Empty) |  | empty result |
 
 
 

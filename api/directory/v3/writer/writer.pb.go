@@ -12,7 +12,6 @@ import (
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -393,9 +392,7 @@ func (x *DeleteObjectRequest) GetWithRelations() bool {
 }
 
 type DeleteObjectResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// empty result
-	Result        *emptypb.Empty `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -428,13 +425,6 @@ func (x *DeleteObjectResponse) ProtoReflect() protoreflect.Message {
 // Deprecated: Use DeleteObjectResponse.ProtoReflect.Descriptor instead.
 func (*DeleteObjectResponse) Descriptor() ([]byte, []int) {
 	return file_v3_writer_writer_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *DeleteObjectResponse) GetResult() *emptypb.Empty {
-	if x != nil {
-		return x.Result
-	}
-	return nil
 }
 
 type SetRelationRequest struct {
@@ -618,9 +608,7 @@ func (x *DeleteRelationRequest) GetSubjectRelation() string {
 }
 
 type DeleteRelationResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// empty result
-	Result        *emptypb.Empty `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -653,13 +641,6 @@ func (x *DeleteRelationResponse) ProtoReflect() protoreflect.Message {
 // Deprecated: Use DeleteRelationResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRelationResponse) Descriptor() ([]byte, []int) {
 	return file_v3_writer_writer_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *DeleteRelationResponse) GetResult() *emptypb.Empty {
-	if x != nil {
-		return x.Result
-	}
-	return nil
 }
 
 type ImportRequest struct {
@@ -1011,7 +992,7 @@ var File_v3_writer_writer_proto protoreflect.FileDescriptor
 
 const file_v3_writer_writer_proto_rawDesc = "" +
 	"\n" +
-	"\x16v3/writer/writer.proto\x12\x1aaserto.directory.writer.v3\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a.protoc-gen-openapiv3/options/annotations.proto\x1a\x16v3/common/common.proto\"0\n" +
+	"\x16v3/writer/writer.proto\x12\x1aaserto.directory.writer.v3\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a.protoc-gen-openapiv3/options/annotations.proto\x1a\x16v3/common/common.proto\"0\n" +
 	"\x12SetManifestRequest\x12\x1a\n" +
 	"\x04data\x18\x01 \x01(\fB\x06\xe2A\x01\x02\x18\x00R\x04data\"_\n" +
 	"\x13SetManifestResponse\x12H\n" +
@@ -1025,9 +1006,8 @@ const file_v3_writer_writer_proto_rawDesc = "" +
 	"\x13DeleteObjectRequest\x12(\n" +
 	"\vobject_type\x18\x01 \x01(\tB\x06\xe2A\x01\x02\x18\x00R\vobject_type\x12$\n" +
 	"\tobject_id\x18\x02 \x01(\tB\x06\xe2A\x01\x02\x18\x00R\tobject_id\x12.\n" +
-	"\x0ewith_relations\x18\x03 \x01(\bB\x06\xe2A\x01\x01\x18\x00R\x0ewith_relations\"N\n" +
-	"\x14DeleteObjectResponse\x126\n" +
-	"\x06result\x18\x01 \x01(\v2\x16.google.protobuf.EmptyB\x06\xe2A\x01\x03\x18\x00R\x06result\"^\n" +
+	"\x0ewith_relations\x18\x03 \x01(\bB\x06\xe2A\x01\x01\x18\x00R\x0ewith_relations\"$\n" +
+	"\x14DeleteObjectResponseJ\x04\b\x01\x10\x02R\x06result\"^\n" +
 	"\x12SetRelationRequest\x12H\n" +
 	"\brelation\x18\x01 \x01(\v2$.aserto.directory.common.v3.RelationB\x06\xe2A\x01\x02\x18\x00R\brelation\"[\n" +
 	"\x13SetRelationResponse\x12D\n" +
@@ -1040,9 +1020,8 @@ const file_v3_writer_writer_proto_rawDesc = "" +
 	"\n" +
 	"subject_id\x18\x05 \x01(\tB\x06\xe2A\x01\x02\x18\x00R\n" +
 	"subject_id\x122\n" +
-	"\x10subject_relation\x18\x06 \x01(\tB\x06\xe2A\x01\x01\x18\x00R\x10subject_relation\"P\n" +
-	"\x16DeleteRelationResponse\x126\n" +
-	"\x06result\x18\x01 \x01(\v2\x16.google.protobuf.EmptyB\x06\xe2A\x01\x03\x18\x00R\x06result\"\xee\x01\n" +
+	"\x10subject_relation\x18\x06 \x01(\tB\x06\xe2A\x01\x01\x18\x00R\x10subject_relation\"&\n" +
+	"\x16DeleteRelationResponseJ\x04\b\x01\x10\x02R\x06result\"\xee\x01\n" +
 	"\rImportRequest\x12D\n" +
 	"\aop_code\x18\x01 \x01(\x0e2\".aserto.directory.writer.v3.OpcodeB\x06\xe2A\x01\x02\x18\x00R\aop_code\x12D\n" +
 	"\x06object\x18\x05 \x01(\v2\".aserto.directory.common.v3.ObjectB\x06\xe2A\x01\x01\x18\x00H\x00R\x06object\x12J\n" +
@@ -1154,44 +1133,41 @@ var file_v3_writer_writer_proto_goTypes = []any{
 	(*ImportStatus)(nil),           // 16: aserto.directory.writer.v3.ImportStatus
 	(*common.Manifest)(nil),        // 17: aserto.directory.common.v3.Manifest
 	(*common.Object)(nil),          // 18: aserto.directory.common.v3.Object
-	(*emptypb.Empty)(nil),          // 19: google.protobuf.Empty
-	(*common.Relation)(nil),        // 20: aserto.directory.common.v3.Relation
+	(*common.Relation)(nil),        // 19: aserto.directory.common.v3.Relation
 }
 var file_v3_writer_writer_proto_depIdxs = []int32{
 	17, // 0: aserto.directory.writer.v3.SetManifestResponse.manifest:type_name -> aserto.directory.common.v3.Manifest
 	18, // 1: aserto.directory.writer.v3.SetObjectRequest.object:type_name -> aserto.directory.common.v3.Object
 	18, // 2: aserto.directory.writer.v3.SetObjectResponse.result:type_name -> aserto.directory.common.v3.Object
-	19, // 3: aserto.directory.writer.v3.DeleteObjectResponse.result:type_name -> google.protobuf.Empty
-	20, // 4: aserto.directory.writer.v3.SetRelationRequest.relation:type_name -> aserto.directory.common.v3.Relation
-	20, // 5: aserto.directory.writer.v3.SetRelationResponse.result:type_name -> aserto.directory.common.v3.Relation
-	19, // 6: aserto.directory.writer.v3.DeleteRelationResponse.result:type_name -> google.protobuf.Empty
-	0,  // 7: aserto.directory.writer.v3.ImportRequest.op_code:type_name -> aserto.directory.writer.v3.Opcode
-	18, // 8: aserto.directory.writer.v3.ImportRequest.object:type_name -> aserto.directory.common.v3.Object
-	20, // 9: aserto.directory.writer.v3.ImportRequest.relation:type_name -> aserto.directory.common.v3.Relation
-	15, // 10: aserto.directory.writer.v3.ImportResponse.object:type_name -> aserto.directory.writer.v3.ImportCounter
-	15, // 11: aserto.directory.writer.v3.ImportResponse.relation:type_name -> aserto.directory.writer.v3.ImportCounter
-	16, // 12: aserto.directory.writer.v3.ImportResponse.status:type_name -> aserto.directory.writer.v3.ImportStatus
-	15, // 13: aserto.directory.writer.v3.ImportResponse.counter:type_name -> aserto.directory.writer.v3.ImportCounter
-	13, // 14: aserto.directory.writer.v3.ImportStatus.req:type_name -> aserto.directory.writer.v3.ImportRequest
-	1,  // 15: aserto.directory.writer.v3.Writer.SetManifest:input_type -> aserto.directory.writer.v3.SetManifestRequest
-	3,  // 16: aserto.directory.writer.v3.Writer.DeleteManifest:input_type -> aserto.directory.writer.v3.DeleteManifestRequest
-	5,  // 17: aserto.directory.writer.v3.Writer.SetObject:input_type -> aserto.directory.writer.v3.SetObjectRequest
-	7,  // 18: aserto.directory.writer.v3.Writer.DeleteObject:input_type -> aserto.directory.writer.v3.DeleteObjectRequest
-	9,  // 19: aserto.directory.writer.v3.Writer.SetRelation:input_type -> aserto.directory.writer.v3.SetRelationRequest
-	11, // 20: aserto.directory.writer.v3.Writer.DeleteRelation:input_type -> aserto.directory.writer.v3.DeleteRelationRequest
-	13, // 21: aserto.directory.writer.v3.Writer.Import:input_type -> aserto.directory.writer.v3.ImportRequest
-	2,  // 22: aserto.directory.writer.v3.Writer.SetManifest:output_type -> aserto.directory.writer.v3.SetManifestResponse
-	4,  // 23: aserto.directory.writer.v3.Writer.DeleteManifest:output_type -> aserto.directory.writer.v3.DeleteManifestResponse
-	6,  // 24: aserto.directory.writer.v3.Writer.SetObject:output_type -> aserto.directory.writer.v3.SetObjectResponse
-	8,  // 25: aserto.directory.writer.v3.Writer.DeleteObject:output_type -> aserto.directory.writer.v3.DeleteObjectResponse
-	10, // 26: aserto.directory.writer.v3.Writer.SetRelation:output_type -> aserto.directory.writer.v3.SetRelationResponse
-	12, // 27: aserto.directory.writer.v3.Writer.DeleteRelation:output_type -> aserto.directory.writer.v3.DeleteRelationResponse
-	14, // 28: aserto.directory.writer.v3.Writer.Import:output_type -> aserto.directory.writer.v3.ImportResponse
-	22, // [22:29] is the sub-list for method output_type
-	15, // [15:22] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	19, // 3: aserto.directory.writer.v3.SetRelationRequest.relation:type_name -> aserto.directory.common.v3.Relation
+	19, // 4: aserto.directory.writer.v3.SetRelationResponse.result:type_name -> aserto.directory.common.v3.Relation
+	0,  // 5: aserto.directory.writer.v3.ImportRequest.op_code:type_name -> aserto.directory.writer.v3.Opcode
+	18, // 6: aserto.directory.writer.v3.ImportRequest.object:type_name -> aserto.directory.common.v3.Object
+	19, // 7: aserto.directory.writer.v3.ImportRequest.relation:type_name -> aserto.directory.common.v3.Relation
+	15, // 8: aserto.directory.writer.v3.ImportResponse.object:type_name -> aserto.directory.writer.v3.ImportCounter
+	15, // 9: aserto.directory.writer.v3.ImportResponse.relation:type_name -> aserto.directory.writer.v3.ImportCounter
+	16, // 10: aserto.directory.writer.v3.ImportResponse.status:type_name -> aserto.directory.writer.v3.ImportStatus
+	15, // 11: aserto.directory.writer.v3.ImportResponse.counter:type_name -> aserto.directory.writer.v3.ImportCounter
+	13, // 12: aserto.directory.writer.v3.ImportStatus.req:type_name -> aserto.directory.writer.v3.ImportRequest
+	1,  // 13: aserto.directory.writer.v3.Writer.SetManifest:input_type -> aserto.directory.writer.v3.SetManifestRequest
+	3,  // 14: aserto.directory.writer.v3.Writer.DeleteManifest:input_type -> aserto.directory.writer.v3.DeleteManifestRequest
+	5,  // 15: aserto.directory.writer.v3.Writer.SetObject:input_type -> aserto.directory.writer.v3.SetObjectRequest
+	7,  // 16: aserto.directory.writer.v3.Writer.DeleteObject:input_type -> aserto.directory.writer.v3.DeleteObjectRequest
+	9,  // 17: aserto.directory.writer.v3.Writer.SetRelation:input_type -> aserto.directory.writer.v3.SetRelationRequest
+	11, // 18: aserto.directory.writer.v3.Writer.DeleteRelation:input_type -> aserto.directory.writer.v3.DeleteRelationRequest
+	13, // 19: aserto.directory.writer.v3.Writer.Import:input_type -> aserto.directory.writer.v3.ImportRequest
+	2,  // 20: aserto.directory.writer.v3.Writer.SetManifest:output_type -> aserto.directory.writer.v3.SetManifestResponse
+	4,  // 21: aserto.directory.writer.v3.Writer.DeleteManifest:output_type -> aserto.directory.writer.v3.DeleteManifestResponse
+	6,  // 22: aserto.directory.writer.v3.Writer.SetObject:output_type -> aserto.directory.writer.v3.SetObjectResponse
+	8,  // 23: aserto.directory.writer.v3.Writer.DeleteObject:output_type -> aserto.directory.writer.v3.DeleteObjectResponse
+	10, // 24: aserto.directory.writer.v3.Writer.SetRelation:output_type -> aserto.directory.writer.v3.SetRelationResponse
+	12, // 25: aserto.directory.writer.v3.Writer.DeleteRelation:output_type -> aserto.directory.writer.v3.DeleteRelationResponse
+	14, // 26: aserto.directory.writer.v3.Writer.Import:output_type -> aserto.directory.writer.v3.ImportResponse
+	20, // [20:27] is the sub-list for method output_type
+	13, // [13:20] is the sub-list for method input_type
+	13, // [13:13] is the sub-list for extension type_name
+	13, // [13:13] is the sub-list for extension extendee
+	0,  // [0:13] is the sub-list for field type_name
 }
 
 func init() { file_v3_writer_writer_proto_init() }

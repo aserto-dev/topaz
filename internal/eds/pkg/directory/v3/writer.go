@@ -15,7 +15,6 @@ import (
 
 	"github.com/rs/zerolog"
 	bolt "go.etcd.io/bbolt"
-	"google.golang.org/protobuf/types/known/emptypb"
 )
 
 type Writer struct {
@@ -142,8 +141,6 @@ func (s *Writer) DeleteObject(ctx context.Context, req *dsw.DeleteObjectRequest)
 			}
 		}
 
-		resp.Result = &emptypb.Empty{}
-
 		return nil
 	})
 
@@ -253,8 +250,6 @@ func (s *Writer) DeleteRelation(ctx context.Context, req *dsw.DeleteRelationRequ
 		if err := bdb.Delete(ctx, tx, bdb.RelationsSubPath, rid.SubKey()); err != nil {
 			return err
 		}
-
-		resp.Result = &emptypb.Empty{}
 
 		return nil
 	})

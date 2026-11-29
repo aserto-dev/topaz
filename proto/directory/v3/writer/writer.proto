@@ -4,7 +4,6 @@ package aserto.directory.writer.v3;
 
 import "google/api/annotations.proto";
 import "google/api/field_behavior.proto";
-import "google/protobuf/empty.proto";
 import "protoc-gen-openapiv3/options/annotations.proto";
 import "v3/common/common.proto";
 
@@ -255,12 +254,8 @@ message DeleteObjectRequest {
 }
 
 message DeleteObjectResponse {
-  // empty result
-  google.protobuf.Empty result = 1 [
-    json_name = "result",
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    deprecated = false
-  ];
+  reserved 1;
+  reserved "result";
 }
 
 message SetRelationRequest {
@@ -321,12 +316,8 @@ message DeleteRelationRequest {
 }
 
 message DeleteRelationResponse {
-  // empty result
-  google.protobuf.Empty result = 1 [
-    json_name = "result",
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    deprecated = false
-  ];
+  reserved 1;
+  reserved "result";
 }
 
 message ImportRequest {
