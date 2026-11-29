@@ -330,6 +330,8 @@ proto-build: ${TMP_BUF_DIR} ${TMP_OAI_DIR}
 		cd $$ROOT/proto/$$mod; \
 		echo -e "$(ATTN_COLOR)==> $@ $$mod buf dep update$(NO_COLOR)"; \
 		${EXT_BIN_DIR}/buf dep update; \
+		echo -e "$(ATTN_COLOR)==> $@ $$mod buf format $(NO_COLOR)"; \
+		${EXT_BIN_DIR}/buf format . -w; \
 		echo -e "$(ATTN_COLOR)==> $@ $$mod buf lint $(NO_COLOR)"; \
 		${EXT_BIN_DIR}/buf lint; \
 		echo -e "$(ATTN_COLOR)==> $@ $$mod buf build --output ${TMP_BUF_DIR}/$$mod.openapi.bin$(NO_COLOR)"; \
