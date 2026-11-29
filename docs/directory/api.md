@@ -46,8 +46,6 @@
   
 - [v3/openapi/openapi.proto](#v3_openapi_openapi-proto)
 - [v3/reader/reader.proto](#v3_reader_reader-proto)
-    - [CheckRelationRequest](#aserto-directory-reader-v3-CheckRelationRequest)
-    - [CheckRelationResponse](#aserto-directory-reader-v3-CheckRelationResponse)
     - [CheckRequest](#aserto-directory-reader-v3-CheckRequest)
     - [CheckResponse](#aserto-directory-reader-v3-CheckResponse)
     - [ChecksRequest](#aserto-directory-reader-v3-ChecksRequest)
@@ -608,42 +606,6 @@ Relation identifier
 
 
 
-<a name="aserto-directory-reader-v3-CheckRelationRequest"></a>
-
-### CheckRelationRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| object_type | [string](#string) |  | object type identifier |
-| object_id | [string](#string) |  | object instance identifier |
-| relation | [string](#string) |  | relation name |
-| subject_type | [string](#string) |  | subject type identifier |
-| subject_id | [string](#string) |  | subject instance identifier |
-| trace | [bool](#bool) |  | collect trace information (optional) |
-
-
-
-
-
-
-<a name="aserto-directory-reader-v3-CheckRelationResponse"></a>
-
-### CheckRelationResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| check | [bool](#bool) |  | check result |
-| trace | [string](#string) | repeated | trace information |
-
-
-
-
-
-
 <a name="aserto-directory-reader-v3-CheckRequest"></a>
 
 ### CheckRequest
@@ -975,7 +937,6 @@ Relation identifier
 | ListRelations | [ListRelationsRequest](#aserto-directory-reader-v3-ListRelationsRequest) | [ListRelationsResponse](#aserto-directory-reader-v3-ListRelationsResponse) | list relations |
 | Check | [CheckRequest](#aserto-directory-reader-v3-CheckRequest) | [CheckResponse](#aserto-directory-reader-v3-CheckResponse) | check if subject has relation or permission with object |
 | Checks | [ChecksRequest](#aserto-directory-reader-v3-ChecksRequest) | [ChecksResponse](#aserto-directory-reader-v3-ChecksResponse) | checks validates a set of check requests in a single roundtrip |
-| CheckRelation | [CheckRelationRequest](#aserto-directory-reader-v3-CheckRelationRequest) | [CheckRelationResponse](#aserto-directory-reader-v3-CheckRelationResponse) | check relation (deprecated, use the check method) Deprecated: use directory.reader.v3.Check() |
 | GetGraph | [GetGraphRequest](#aserto-directory-reader-v3-GetGraphRequest) | [GetGraphResponse](#aserto-directory-reader-v3-GetGraphResponse) | get object relationship graph |
 
  

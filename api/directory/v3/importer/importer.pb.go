@@ -424,7 +424,7 @@ var File_v3_importer_importer_proto protoreflect.FileDescriptor
 
 const file_v3_importer_importer_proto_rawDesc = "" +
 	"\n" +
-	"\x1av3/importer/importer.proto\x12\x1caserto.directory.importer.v3\x1a\x16v3/common/common.proto\x1a\x1fgoogle/api/field_behavior.proto\"\xf0\x01\n" +
+	"\x1av3/importer/importer.proto\x12\x1caserto.directory.importer.v3\x1a\x1fgoogle/api/field_behavior.proto\x1a\x16v3/common/common.proto\"\xf0\x01\n" +
 	"\rImportRequest\x12F\n" +
 	"\aop_code\x18\x01 \x01(\x0e2$.aserto.directory.importer.v3.OpcodeB\x06\xe2A\x01\x02\x18\x00R\aop_code\x12D\n" +
 	"\x06object\x18\x05 \x01(\v2\".aserto.directory.common.v3.ObjectB\x06\xe2A\x01\x01\x18\x00H\x00R\x06object\x12J\n" +

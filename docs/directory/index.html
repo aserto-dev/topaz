@@ -349,14 +349,6 @@
             <ul>
               
                 <li>
-                  <a href="#aserto.directory.reader.v3.CheckRelationRequest"><span class="badge">M</span>CheckRelationRequest</a>
-                </li>
-              
-                <li>
-                  <a href="#aserto.directory.reader.v3.CheckRelationResponse"><span class="badge">M</span>CheckRelationResponse</a>
-                </li>
-              
-                <li>
                   <a href="#aserto.directory.reader.v3.CheckRequest"><span class="badge">M</span>CheckRequest</a>
                 </li>
               
@@ -1687,96 +1679,6 @@
       <p></p>
 
       
-        <h3 id="aserto.directory.reader.v3.CheckRelationRequest">CheckRelationRequest</h3>
-        <p></p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>object_type</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>object type identifier </p></td>
-                </tr>
-              
-                <tr>
-                  <td>object_id</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>object instance identifier </p></td>
-                </tr>
-              
-                <tr>
-                  <td>relation</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>relation name </p></td>
-                </tr>
-              
-                <tr>
-                  <td>subject_type</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>subject type identifier </p></td>
-                </tr>
-              
-                <tr>
-                  <td>subject_id</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>subject instance identifier </p></td>
-                </tr>
-              
-                <tr>
-                  <td>trace</td>
-                  <td><a href="#bool">bool</a></td>
-                  <td></td>
-                  <td><p>collect trace information (optional) </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="aserto.directory.reader.v3.CheckRelationResponse">CheckRelationResponse</h3>
-        <p></p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>check</td>
-                  <td><a href="#bool">bool</a></td>
-                  <td></td>
-                  <td><p>check result </p></td>
-                </tr>
-              
-                <tr>
-                  <td>trace</td>
-                  <td><a href="#string">string</a></td>
-                  <td>repeated</td>
-                  <td><p>trace information </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
         <h3 id="aserto.directory.reader.v3.CheckRequest">CheckRequest</h3>
         <p></p>
 
@@ -2560,14 +2462,6 @@
               </tr>
             
               <tr>
-                <td>CheckRelation</td>
-                <td><a href="#aserto.directory.reader.v3.CheckRelationRequest">CheckRelationRequest</a></td>
-                <td><a href="#aserto.directory.reader.v3.CheckRelationResponse">CheckRelationResponse</a></td>
-                <td><p>check relation (deprecated, use the check method)
-Deprecated: use directory.reader.v3.Check()</p></td>
-              </tr>
-            
-              <tr>
                 <td>GetGraph</td>
                 <td><a href="#aserto.directory.reader.v3.GetGraphRequest">GetGraphRequest</a></td>
                 <td><a href="#aserto.directory.reader.v3.GetGraphResponse">GetGraphResponse</a></td>
@@ -2577,27 +2471,6 @@ Deprecated: use directory.reader.v3.Check()</p></td>
           </tbody>
         </table>
 
-        
-          
-          
-          <h4>Methods with deprecated option</h4>
-          <table>
-            <thead>
-              <tr>
-                <td>Method Name</td>
-                <td>Option</td>
-              </tr>
-            </thead>
-            <tbody>
-            
-              <tr>
-                <td>CheckRelation</td>
-                <td><p>true</p></td>
-              </tr>
-            
-            </tbody>
-          </table>
-          
         
           
           
@@ -2669,16 +2542,6 @@ Deprecated: use directory.reader.v3.Check()</p></td>
                 <td>Checks</td>
                 <td>POST</td>
                 <td>/api/v3/directory/checks</td>
-                <td>*</td>
-              </tr>
-              
-            
-              
-              
-              <tr>
-                <td>CheckRelation</td>
-                <td>POST</td>
-                <td>/api/v3/directory/check/relation</td>
                 <td>*</td>
               </tr>
               

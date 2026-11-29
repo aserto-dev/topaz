@@ -16,9 +16,7 @@ import (
 	"github.com/samber/lo"
 	bolt "go.etcd.io/bbolt"
 	"google.golang.org/grpc"
-	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
-	"google.golang.org/grpc/status"
 )
 
 type Reader struct {
@@ -351,11 +349,6 @@ func (s *Reader) Checks(ctx context.Context, req *dsr.ChecksRequest) (*dsr.Check
 	}
 
 	return resp, nil
-}
-
-// CheckRelation is obsolete, use Check instead.
-func (s *Reader) CheckRelation(_ context.Context, _ *dsr.CheckRelationRequest) (*dsr.CheckRelationResponse, error) {
-	return &dsr.CheckRelationResponse{}, status.Error(codes.Unimplemented, "check relation is obsolete, use check instead")
 }
 
 // GetGraph, return graph of connected objects and relations for requested anchor subject/object.
