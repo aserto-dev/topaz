@@ -4,7 +4,6 @@ import (
 	"context"
 	"net/http"
 
-	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
 	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
@@ -64,10 +63,6 @@ func (e *EdgeDir) GetGRPCRegistrations(services ...string) builder.GRPCRegistrat
 
 		if lo.Contains(services, writerService) {
 			dsw.RegisterWriterServer(server, e.dir.Writer3())
-		}
-
-		if lo.Contains(services, importerService) {
-			dsi.RegisterImporterServer(server, e.dir.Importer3())
 		}
 	}
 }

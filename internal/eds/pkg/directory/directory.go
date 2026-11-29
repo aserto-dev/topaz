@@ -6,7 +6,6 @@ import (
 	"sync"
 	"time"
 
-	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
 	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
@@ -37,14 +36,13 @@ type Config struct {
 }
 
 type Directory struct {
-	config    *Config
-	logger    *zerolog.Logger
-	store     *bdb.BoltDB
-	importer3 dsi.ImporterServer
-	model3    dsm.ModelServer
-	reader3   dsr.ReaderServer
-	writer3   dsw.WriterServer
-	access1   dsa.AccessServer
+	config  *Config
+	logger  *zerolog.Logger
+	store   *bdb.BoltDB
+	model3  dsm.ModelServer
+	reader3 dsr.ReaderServer
+	writer3 dsw.WriterServer
+	access1 dsa.AccessServer
 }
 
 var (
@@ -111,19 +109,17 @@ func newDirectory(_ context.Context, config *Config, logger *zerolog.Logger) (*D
 
 	reader3 := v3.NewReader(logger, store)
 	writer3 := v3.NewWriter(logger, store)
-	importer3 := v3.NewImporter(logger, store)
 
 	access1 := v3.NewAccess(logger, reader3)
 
 	dir := &Directory{
-		config:    config,
-		logger:    &newLogger,
-		store:     store,
-		model3:    v3.NewModel(logger, store),
-		reader3:   reader3,
-		writer3:   writer3,
-		importer3: importer3,
-		access1:   access1,
+		config:  config,
+		logger:  &newLogger,
+		store:   store,
+		model3:  v3.NewModel(logger, store),
+		reader3: reader3,
+		writer3: writer3,
+		access1: access1,
 	}
 
 	if err := store.LoadModel(); err != nil {
@@ -138,10 +134,6 @@ func (s *Directory) Close() {
 		s.store.Close()
 		s.store = nil
 	}
-}
-
-func (s *Directory) Importer3() dsi.ImporterServer {
-	return s.importer3
 }
 
 func (s *Directory) Model3() dsm.ModelServer {

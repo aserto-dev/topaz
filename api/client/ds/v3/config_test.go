@@ -41,7 +41,6 @@ func TestUnmarshalConfig(t *testing.T) {
 		}
 
 		assert.Nil(cfg.Config)
-		assert.Nil(cfg.Importer)
 		assert.NotNil(cfg.Reader)
 		assert.NotNil(cfg.Writer)
 		assert.Equal("localhost:9292", cfg.Reader.Address)
@@ -59,7 +58,6 @@ func TestUnmarshalConfig(t *testing.T) {
 		assert.NotNil(cfg.Config)
 		assert.NotNil(cfg.Reader)
 		assert.Nil(cfg.Writer)
-		assert.Nil(cfg.Importer)
 		assert.Equal("localhost:8282", cfg.Address)
 		assert.Equal("localhost:9292", cfg.Reader.Address)
 	})
@@ -80,7 +78,6 @@ func TestConnect(t *testing.T) {
 		assert.NotNil(dir)
 		assert.NotNil(dir.Reader)
 		assert.NotNil(dir.Writer)
-		assert.NotNil(dir.Importer)
 		assert.Equal(1, counter.Count)
 	})
 
@@ -99,7 +96,6 @@ func TestConnect(t *testing.T) {
 		assert.NotNil(dir)
 		assert.NotNil(dir.Reader)
 		assert.NotNil(dir.Writer)
-		assert.NotNil(dir.Importer)
 		assert.Equal(2, counter.Count)
 	})
 
@@ -117,7 +113,6 @@ func TestConnect(t *testing.T) {
 		assert.NotNil(dir)
 		assert.NotNil(dir.Reader)
 		assert.Nil(dir.Writer)
-		assert.Nil(dir.Importer)
 		assert.Equal(1, counter.Count)
 	})
 }

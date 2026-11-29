@@ -210,41 +210,6 @@
         
           
           <li>
-            <a href="#v3%2fimporter%2fimporter.proto">v3/importer/importer.proto</a>
-            <ul>
-              
-                <li>
-                  <a href="#aserto.directory.importer.v3.ImportCounter"><span class="badge">M</span>ImportCounter</a>
-                </li>
-              
-                <li>
-                  <a href="#aserto.directory.importer.v3.ImportRequest"><span class="badge">M</span>ImportRequest</a>
-                </li>
-              
-                <li>
-                  <a href="#aserto.directory.importer.v3.ImportResponse"><span class="badge">M</span>ImportResponse</a>
-                </li>
-              
-                <li>
-                  <a href="#aserto.directory.importer.v3.ImportStatus"><span class="badge">M</span>ImportStatus</a>
-                </li>
-              
-              
-                <li>
-                  <a href="#aserto.directory.importer.v3.Opcode"><span class="badge">E</span>Opcode</a>
-                </li>
-              
-              
-              
-                <li>
-                  <a href="#aserto.directory.importer.v3.Importer"><span class="badge">S</span>Importer</a>
-                </li>
-              
-            </ul>
-          </li>
-        
-          
-          <li>
             <a href="#v3%2fmigrate%2fmigrate.proto">v3/migrate/migrate.proto</a>
             <ul>
               
@@ -437,6 +402,22 @@
                 </li>
               
                 <li>
+                  <a href="#aserto.directory.writer.v3.ImportCounter"><span class="badge">M</span>ImportCounter</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.writer.v3.ImportRequest"><span class="badge">M</span>ImportRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.writer.v3.ImportResponse"><span class="badge">M</span>ImportResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.writer.v3.ImportStatus"><span class="badge">M</span>ImportStatus</a>
+                </li>
+              
+                <li>
                   <a href="#aserto.directory.writer.v3.SetObjectRequest"><span class="badge">M</span>SetObjectRequest</a>
                 </li>
               
@@ -452,6 +433,10 @@
                   <a href="#aserto.directory.writer.v3.SetRelationResponse"><span class="badge">M</span>SetRelationResponse</a>
                 </li>
               
+              
+                <li>
+                  <a href="#aserto.directory.writer.v3.Opcode"><span class="badge">E</span>Opcode</a>
+                </li>
               
               
               
@@ -818,273 +803,6 @@
       
 
       
-    
-      
-      <div class="file-heading">
-        <h2 id="v3/importer/importer.proto">v3/importer/importer.proto</h2><a href="#title">Top</a>
-      </div>
-      <p></p>
-
-      
-        <h3 id="aserto.directory.importer.v3.ImportCounter">ImportCounter</h3>
-        <p></p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>recv</td>
-                  <td><a href="#uint64">uint64</a></td>
-                  <td></td>
-                  <td><p>number of messages received </p></td>
-                </tr>
-              
-                <tr>
-                  <td>set</td>
-                  <td><a href="#uint64">uint64</a></td>
-                  <td></td>
-                  <td><p>number of messages with OPCODE_SET </p></td>
-                </tr>
-              
-                <tr>
-                  <td>delete</td>
-                  <td><a href="#uint64">uint64</a></td>
-                  <td></td>
-                  <td><p>number of messages with OPCODE_DELETE </p></td>
-                </tr>
-              
-                <tr>
-                  <td>error</td>
-                  <td><a href="#uint64">uint64</a></td>
-                  <td></td>
-                  <td><p>number of messages resulting in error </p></td>
-                </tr>
-              
-                <tr>
-                  <td>type</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>counter of type (object|relation) </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="aserto.directory.importer.v3.ImportRequest">ImportRequest</h3>
-        <p></p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>op_code</td>
-                  <td><a href="#aserto.directory.importer.v3.Opcode">Opcode</a></td>
-                  <td></td>
-                  <td><p>operation Opcode enum value </p></td>
-                </tr>
-              
-                <tr>
-                  <td>object</td>
-                  <td><a href="#aserto.directory.common.v3.Object">aserto.directory.common.v3.Object</a></td>
-                  <td></td>
-                  <td><p>object import message </p></td>
-                </tr>
-              
-                <tr>
-                  <td>relation</td>
-                  <td><a href="#aserto.directory.common.v3.Relation">aserto.directory.common.v3.Relation</a></td>
-                  <td></td>
-                  <td><p>relation import message </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="aserto.directory.importer.v3.ImportResponse">ImportResponse</h3>
-        <p></p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>object</td>
-                  <td><a href="#aserto.directory.importer.v3.ImportCounter">ImportCounter</a></td>
-                  <td></td>
-                  <td><p><strong>Deprecated.</strong> object import counter </p></td>
-                </tr>
-              
-                <tr>
-                  <td>relation</td>
-                  <td><a href="#aserto.directory.importer.v3.ImportCounter">ImportCounter</a></td>
-                  <td></td>
-                  <td><p><strong>Deprecated.</strong> relation import counter </p></td>
-                </tr>
-              
-                <tr>
-                  <td>status</td>
-                  <td><a href="#aserto.directory.importer.v3.ImportStatus">ImportStatus</a></td>
-                  <td></td>
-                  <td><p>import status message </p></td>
-                </tr>
-              
-                <tr>
-                  <td>counter</td>
-                  <td><a href="#aserto.directory.importer.v3.ImportCounter">ImportCounter</a></td>
-                  <td></td>
-                  <td><p>import counter per type </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-            
-            
-            <h4>Fields with deprecated option</h4>
-            <table>
-              <thead>
-                <tr>
-                  <td>Name</td>
-                  <td>Option</td>
-                </tr>
-              </thead>
-              <tbody>
-              
-                <tr>
-                  <td>object</td>
-                  <td><p>true</p></td>
-                </tr>
-              
-                <tr>
-                  <td>relation</td>
-                  <td><p>true</p></td>
-                </tr>
-              
-              </tbody>
-            </table>
-            
-          
-
-        
-      
-        <h3 id="aserto.directory.importer.v3.ImportStatus">ImportStatus</h3>
-        <p></p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>code</td>
-                  <td><a href="#uint32">uint32</a></td>
-                  <td></td>
-                  <td><p>gRPC status code (google.golang.org/grpc/codes) </p></td>
-                </tr>
-              
-                <tr>
-                  <td>msg</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>gRPC status message (google.golang.org/grpc/status) </p></td>
-                </tr>
-              
-                <tr>
-                  <td>req</td>
-                  <td><a href="#aserto.directory.importer.v3.ImportRequest">ImportRequest</a></td>
-                  <td></td>
-                  <td><p>req contains the original import request message </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-
-      
-        <h3 id="aserto.directory.importer.v3.Opcode">Opcode</h3>
-        <p></p>
-        <table class="enum-table">
-          <thead>
-            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
-          </thead>
-          <tbody>
-            
-              <tr>
-                <td>OPCODE_UNKNOWN</td>
-                <td>0</td>
-                <td><p></p></td>
-              </tr>
-            
-              <tr>
-                <td>OPCODE_SET</td>
-                <td>1</td>
-                <td><p></p></td>
-              </tr>
-            
-              <tr>
-                <td>OPCODE_DELETE</td>
-                <td>2</td>
-                <td><p></p></td>
-              </tr>
-            
-              <tr>
-                <td>OPCODE_DELETE_WITH_RELATIONS</td>
-                <td>3</td>
-                <td><p></p></td>
-              </tr>
-            
-          </tbody>
-        </table>
-      
-
-      
-
-      
-        <h3 id="aserto.directory.importer.v3.Importer">Importer</h3>
-        <p></p>
-        <table class="enum-table">
-          <thead>
-            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
-          </thead>
-          <tbody>
-            
-              <tr>
-                <td>Import</td>
-                <td><a href="#aserto.directory.importer.v3.ImportRequest">ImportRequest</a> stream</td>
-                <td><a href="#aserto.directory.importer.v3.ImportResponse">ImportResponse</a> stream</td>
-                <td><p>import stream of objects and relations</p></td>
-              </tr>
-            
-          </tbody>
-        </table>
-
-        
     
       
       <div class="file-heading">
@@ -2672,6 +2390,205 @@
 
         
       
+        <h3 id="aserto.directory.writer.v3.ImportCounter">ImportCounter</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>recv</td>
+                  <td><a href="#uint64">uint64</a></td>
+                  <td></td>
+                  <td><p>number of messages received </p></td>
+                </tr>
+              
+                <tr>
+                  <td>set</td>
+                  <td><a href="#uint64">uint64</a></td>
+                  <td></td>
+                  <td><p>number of messages with OPCODE_SET </p></td>
+                </tr>
+              
+                <tr>
+                  <td>delete</td>
+                  <td><a href="#uint64">uint64</a></td>
+                  <td></td>
+                  <td><p>number of messages with OPCODE_DELETE </p></td>
+                </tr>
+              
+                <tr>
+                  <td>error</td>
+                  <td><a href="#uint64">uint64</a></td>
+                  <td></td>
+                  <td><p>number of messages resulting in error </p></td>
+                </tr>
+              
+                <tr>
+                  <td>type</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>counter of type (object|relation) </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.writer.v3.ImportRequest">ImportRequest</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>op_code</td>
+                  <td><a href="#aserto.directory.writer.v3.Opcode">Opcode</a></td>
+                  <td></td>
+                  <td><p>operation Opcode enum value </p></td>
+                </tr>
+              
+                <tr>
+                  <td>object</td>
+                  <td><a href="#aserto.directory.common.v3.Object">aserto.directory.common.v3.Object</a></td>
+                  <td></td>
+                  <td><p>object import message </p></td>
+                </tr>
+              
+                <tr>
+                  <td>relation</td>
+                  <td><a href="#aserto.directory.common.v3.Relation">aserto.directory.common.v3.Relation</a></td>
+                  <td></td>
+                  <td><p>relation import message </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.writer.v3.ImportResponse">ImportResponse</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>object</td>
+                  <td><a href="#aserto.directory.writer.v3.ImportCounter">ImportCounter</a></td>
+                  <td></td>
+                  <td><p><strong>Deprecated.</strong> object import counter </p></td>
+                </tr>
+              
+                <tr>
+                  <td>relation</td>
+                  <td><a href="#aserto.directory.writer.v3.ImportCounter">ImportCounter</a></td>
+                  <td></td>
+                  <td><p><strong>Deprecated.</strong> relation import counter </p></td>
+                </tr>
+              
+                <tr>
+                  <td>status</td>
+                  <td><a href="#aserto.directory.writer.v3.ImportStatus">ImportStatus</a></td>
+                  <td></td>
+                  <td><p>import status message </p></td>
+                </tr>
+              
+                <tr>
+                  <td>counter</td>
+                  <td><a href="#aserto.directory.writer.v3.ImportCounter">ImportCounter</a></td>
+                  <td></td>
+                  <td><p>import counter per type </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+            
+            
+            <h4>Fields with deprecated option</h4>
+            <table>
+              <thead>
+                <tr>
+                  <td>Name</td>
+                  <td>Option</td>
+                </tr>
+              </thead>
+              <tbody>
+              
+                <tr>
+                  <td>object</td>
+                  <td><p>true</p></td>
+                </tr>
+              
+                <tr>
+                  <td>relation</td>
+                  <td><p>true</p></td>
+                </tr>
+              
+              </tbody>
+            </table>
+            
+          
+
+        
+      
+        <h3 id="aserto.directory.writer.v3.ImportStatus">ImportStatus</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>code</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>gRPC status code (google.golang.org/grpc/codes) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>msg</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>gRPC status message (google.golang.org/grpc/status) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>req</td>
+                  <td><a href="#aserto.directory.writer.v3.ImportRequest">ImportRequest</a></td>
+                  <td></td>
+                  <td><p>req contains the original import request message </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="aserto.directory.writer.v3.SetObjectRequest">SetObjectRequest</h3>
         <p></p>
 
@@ -2770,6 +2687,41 @@
       
 
       
+        <h3 id="aserto.directory.writer.v3.Opcode">Opcode</h3>
+        <p></p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>OPCODE_UNKNOWN</td>
+                <td>0</td>
+                <td><p></p></td>
+              </tr>
+            
+              <tr>
+                <td>OPCODE_SET</td>
+                <td>1</td>
+                <td><p></p></td>
+              </tr>
+            
+              <tr>
+                <td>OPCODE_DELETE</td>
+                <td>2</td>
+                <td><p></p></td>
+              </tr>
+            
+              <tr>
+                <td>OPCODE_DELETE_WITH_RELATIONS</td>
+                <td>3</td>
+                <td><p></p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
 
       
 
@@ -2808,6 +2760,13 @@
                 <td><a href="#aserto.directory.writer.v3.DeleteRelationRequest">DeleteRelationRequest</a></td>
                 <td><a href="#aserto.directory.writer.v3.DeleteRelationResponse">DeleteRelationResponse</a></td>
                 <td><p>delete relation instance</p></td>
+              </tr>
+            
+              <tr>
+                <td>Import</td>
+                <td><a href="#aserto.directory.writer.v3.ImportRequest">ImportRequest</a> stream</td>
+                <td><a href="#aserto.directory.writer.v3.ImportResponse">ImportResponse</a> stream</td>
+                <td><p>import stream of objects and relations</p></td>
               </tr>
             
           </tbody>

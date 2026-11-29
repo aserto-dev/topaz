@@ -7,7 +7,6 @@ import (
 
 	"github.com/aserto-dev/topaz/api/client"
 	"github.com/aserto-dev/topaz/api/client/ds/internal"
-	dis "github.com/aserto-dev/topaz/api/directory/v3/importer"
 	dms "github.com/aserto-dev/topaz/api/directory/v3/model"
 	drs "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	dws "github.com/aserto-dev/topaz/api/directory/v3/writer"
@@ -27,9 +26,6 @@ type Config struct {
 	// Writer configuration.
 	Writer *client.Config `json:"writer"`
 
-	// Importer configuration.
-	Importer *client.Config `json:"importer"`
-
 	// Model configuration.
 	Model *client.Config `json:"model"`
 }
@@ -46,7 +42,7 @@ func (c *Config) Validate() error {
 	}
 
 	// At least one client config must be non-nil.
-	if allNil([]*client.Config{c.Config, c.Reader, c.Writer, c.Importer}) {
+	if allNil([]*client.Config{c.Config, c.Reader, c.Writer}) {
 		return ErrInvalidConfig
 	}
 
@@ -68,22 +64,16 @@ func connect(conns *internal.Connections, cfg *Config) (*Client, error) {
 		return nil, errors.Wrap(err, "writer connection failed")
 	}
 
-	importer, err := getConnection(conns, cfg.Importer, cfg.Config)
-	if err != nil {
-		return nil, errors.Wrap(err, "importer connection failed")
-	}
-
 	model, err := getConnection(conns, cfg.Model, cfg.Config)
 	if err != nil {
 		return nil, errors.Wrap(err, "model connection failed")
 	}
 
 	return &Client{
-		Reader:   newClient(reader, drs.NewReaderClient),
-		Writer:   newClient(writer, dws.NewWriterClient),
-		Importer: newClient(importer, dis.NewImporterClient),
-		Model:    newClient(model, dms.NewModelClient),
-		conns:    conns.AsSlice(),
+		Reader: newClient(reader, drs.NewReaderClient),
+		Writer: newClient(writer, dws.NewWriterClient),
+		Model:  newClient(model, dms.NewModelClient),
+		conns:  conns.AsSlice(),
 	}, nil
 }
 
