@@ -19,16 +19,15 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Reader_GetObject_FullMethodName       = "/aserto.directory.reader.v3.Reader/GetObject"
-	Reader_GetObjectMany_FullMethodName   = "/aserto.directory.reader.v3.Reader/GetObjectMany"
-	Reader_ListObjects_FullMethodName     = "/aserto.directory.reader.v3.Reader/ListObjects"
-	Reader_GetRelation_FullMethodName     = "/aserto.directory.reader.v3.Reader/GetRelation"
-	Reader_ListRelations_FullMethodName   = "/aserto.directory.reader.v3.Reader/ListRelations"
-	Reader_Check_FullMethodName           = "/aserto.directory.reader.v3.Reader/Check"
-	Reader_Checks_FullMethodName          = "/aserto.directory.reader.v3.Reader/Checks"
-	Reader_CheckPermission_FullMethodName = "/aserto.directory.reader.v3.Reader/CheckPermission"
-	Reader_CheckRelation_FullMethodName   = "/aserto.directory.reader.v3.Reader/CheckRelation"
-	Reader_GetGraph_FullMethodName        = "/aserto.directory.reader.v3.Reader/GetGraph"
+	Reader_GetObject_FullMethodName     = "/aserto.directory.reader.v3.Reader/GetObject"
+	Reader_GetObjectMany_FullMethodName = "/aserto.directory.reader.v3.Reader/GetObjectMany"
+	Reader_ListObjects_FullMethodName   = "/aserto.directory.reader.v3.Reader/ListObjects"
+	Reader_GetRelation_FullMethodName   = "/aserto.directory.reader.v3.Reader/GetRelation"
+	Reader_ListRelations_FullMethodName = "/aserto.directory.reader.v3.Reader/ListRelations"
+	Reader_Check_FullMethodName         = "/aserto.directory.reader.v3.Reader/Check"
+	Reader_Checks_FullMethodName        = "/aserto.directory.reader.v3.Reader/Checks"
+	Reader_CheckRelation_FullMethodName = "/aserto.directory.reader.v3.Reader/CheckRelation"
+	Reader_GetGraph_FullMethodName      = "/aserto.directory.reader.v3.Reader/GetGraph"
 )
 
 // ReaderClient is the client API for Reader service.
@@ -49,10 +48,6 @@ type ReaderClient interface {
 	Check(ctx context.Context, in *CheckRequest, opts ...grpc.CallOption) (*CheckResponse, error)
 	// checks validates a set of check requests in a single roundtrip
 	Checks(ctx context.Context, in *ChecksRequest, opts ...grpc.CallOption) (*ChecksResponse, error)
-	// Deprecated: Do not use.
-	// check permission (deprecated, use the check method)
-	// Deprecated: use directory.reader.v3.Check()
-	CheckPermission(ctx context.Context, in *CheckPermissionRequest, opts ...grpc.CallOption) (*CheckPermissionResponse, error)
 	// Deprecated: Do not use.
 	// check relation (deprecated, use the check method)
 	// Deprecated: use directory.reader.v3.Check()
@@ -140,17 +135,6 @@ func (c *readerClient) Checks(ctx context.Context, in *ChecksRequest, opts ...gr
 }
 
 // Deprecated: Do not use.
-func (c *readerClient) CheckPermission(ctx context.Context, in *CheckPermissionRequest, opts ...grpc.CallOption) (*CheckPermissionResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CheckPermissionResponse)
-	err := c.cc.Invoke(ctx, Reader_CheckPermission_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// Deprecated: Do not use.
 func (c *readerClient) CheckRelation(ctx context.Context, in *CheckRelationRequest, opts ...grpc.CallOption) (*CheckRelationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CheckRelationResponse)
@@ -190,10 +174,6 @@ type ReaderServer interface {
 	// checks validates a set of check requests in a single roundtrip
 	Checks(context.Context, *ChecksRequest) (*ChecksResponse, error)
 	// Deprecated: Do not use.
-	// check permission (deprecated, use the check method)
-	// Deprecated: use directory.reader.v3.Check()
-	CheckPermission(context.Context, *CheckPermissionRequest) (*CheckPermissionResponse, error)
-	// Deprecated: Do not use.
 	// check relation (deprecated, use the check method)
 	// Deprecated: use directory.reader.v3.Check()
 	CheckRelation(context.Context, *CheckRelationRequest) (*CheckRelationResponse, error)
@@ -228,9 +208,6 @@ func (UnimplementedReaderServer) Check(context.Context, *CheckRequest) (*CheckRe
 }
 func (UnimplementedReaderServer) Checks(context.Context, *ChecksRequest) (*ChecksResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Checks not implemented")
-}
-func (UnimplementedReaderServer) CheckPermission(context.Context, *CheckPermissionRequest) (*CheckPermissionResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CheckPermission not implemented")
 }
 func (UnimplementedReaderServer) CheckRelation(context.Context, *CheckRelationRequest) (*CheckRelationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckRelation not implemented")
@@ -384,24 +361,6 @@ func _Reader_Checks_Handler(srv interface{}, ctx context.Context, dec func(inter
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Reader_CheckPermission_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CheckPermissionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ReaderServer).CheckPermission(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Reader_CheckPermission_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ReaderServer).CheckPermission(ctx, req.(*CheckPermissionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _Reader_CheckRelation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CheckRelationRequest)
 	if err := dec(in); err != nil {
@@ -472,10 +431,6 @@ var Reader_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Checks",
 			Handler:    _Reader_Checks_Handler,
-		},
-		{
-			MethodName: "CheckPermission",
-			Handler:    _Reader_CheckPermission_Handler,
 		},
 		{
 			MethodName: "CheckRelation",

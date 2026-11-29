@@ -22,17 +22,16 @@ const (
 
 // Topaz Directory built-ins.
 const (
-	DSCheck           string = ds + dot + Check           // ds.check
-	DSChecks          string = ds + dot + Checks          // ds.checks
-	DSGraph           string = ds + dot + Graph           // ds.graph
-	DSObject          string = ds + dot + Object          // ds.object
-	DSRelation        string = ds + dot + Relation        // ds.relation
-	DSRelations       string = ds + dot + Relations       // ds.relations
-	DSResolve         string = ds + dot + Resolve         // ds.resolve
-	DSIdentity        string = ds + dot + Identity        // ds.identity (OBSOLETE, use `ds.resolve`)
-	DSUser            string = ds + dot + User            // ds.user (OBSOLETE, use `ds.object``)
-	DSCheckRelation   string = ds + dot + CheckRelation   // ds.check_relation (OBSOLETE, use `ds.check`)
-	DSCheckPermission string = ds + dot + CheckPermission // ds.check_permission (OBSOLETE, use `ds.check`)
+	DSCheck         string = ds + dot + Check         // ds.check
+	DSChecks        string = ds + dot + Checks        // ds.checks
+	DSGraph         string = ds + dot + Graph         // ds.graph
+	DSObject        string = ds + dot + Object        // ds.object
+	DSRelation      string = ds + dot + Relation      // ds.relation
+	DSRelations     string = ds + dot + Relations     // ds.relations
+	DSResolve       string = ds + dot + Resolve       // ds.resolve
+	DSIdentity      string = ds + dot + Identity      // ds.identity (OBSOLETE, use `ds.resolve`)
+	DSUser          string = ds + dot + User          // ds.user (OBSOLETE, use `ds.object``)
+	DSCheckRelation string = ds + dot + CheckRelation // ds.check_relation (OBSOLETE, use `ds.check`)
 )
 
 const (

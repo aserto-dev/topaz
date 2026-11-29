@@ -349,14 +349,6 @@
             <ul>
               
                 <li>
-                  <a href="#aserto.directory.reader.v3.CheckPermissionRequest"><span class="badge">M</span>CheckPermissionRequest</a>
-                </li>
-              
-                <li>
-                  <a href="#aserto.directory.reader.v3.CheckPermissionResponse"><span class="badge">M</span>CheckPermissionResponse</a>
-                </li>
-              
-                <li>
                   <a href="#aserto.directory.reader.v3.CheckRelationRequest"><span class="badge">M</span>CheckRelationRequest</a>
                 </li>
               
@@ -1695,96 +1687,6 @@
       <p></p>
 
       
-        <h3 id="aserto.directory.reader.v3.CheckPermissionRequest">CheckPermissionRequest</h3>
-        <p></p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>object_type</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>object type identifier </p></td>
-                </tr>
-              
-                <tr>
-                  <td>object_id</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>object instance identifier </p></td>
-                </tr>
-              
-                <tr>
-                  <td>permission</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>permission name </p></td>
-                </tr>
-              
-                <tr>
-                  <td>subject_type</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>subject type identifier </p></td>
-                </tr>
-              
-                <tr>
-                  <td>subject_id</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>subject instance identifier </p></td>
-                </tr>
-              
-                <tr>
-                  <td>trace</td>
-                  <td><a href="#bool">bool</a></td>
-                  <td></td>
-                  <td><p>collect trace information (optional) </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="aserto.directory.reader.v3.CheckPermissionResponse">CheckPermissionResponse</h3>
-        <p></p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>check</td>
-                  <td><a href="#bool">bool</a></td>
-                  <td></td>
-                  <td><p>check result </p></td>
-                </tr>
-              
-                <tr>
-                  <td>trace</td>
-                  <td><a href="#string">string</a></td>
-                  <td>repeated</td>
-                  <td><p>trace information </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
         <h3 id="aserto.directory.reader.v3.CheckRelationRequest">CheckRelationRequest</h3>
         <p></p>
 
@@ -2658,14 +2560,6 @@
               </tr>
             
               <tr>
-                <td>CheckPermission</td>
-                <td><a href="#aserto.directory.reader.v3.CheckPermissionRequest">CheckPermissionRequest</a></td>
-                <td><a href="#aserto.directory.reader.v3.CheckPermissionResponse">CheckPermissionResponse</a></td>
-                <td><p>check permission (deprecated, use the check method)
-Deprecated: use directory.reader.v3.Check()</p></td>
-              </tr>
-            
-              <tr>
                 <td>CheckRelation</td>
                 <td><a href="#aserto.directory.reader.v3.CheckRelationRequest">CheckRelationRequest</a></td>
                 <td><a href="#aserto.directory.reader.v3.CheckRelationResponse">CheckRelationResponse</a></td>
@@ -2695,11 +2589,6 @@ Deprecated: use directory.reader.v3.Check()</p></td>
               </tr>
             </thead>
             <tbody>
-            
-              <tr>
-                <td>CheckPermission</td>
-                <td><p>true</p></td>
-              </tr>
             
               <tr>
                 <td>CheckRelation</td>
@@ -2780,16 +2669,6 @@ Deprecated: use directory.reader.v3.Check()</p></td>
                 <td>Checks</td>
                 <td>POST</td>
                 <td>/api/v3/directory/checks</td>
-                <td>*</td>
-              </tr>
-              
-            
-              
-              
-              <tr>
-                <td>CheckPermission</td>
-                <td>POST</td>
-                <td>/api/v3/directory/check/permission</td>
                 <td>*</td>
               </tr>
               

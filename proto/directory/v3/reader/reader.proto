@@ -2,11 +2,11 @@ syntax = "proto3";
 
 package aserto.directory.reader.v3;
 
-import "v3/common/common.proto";
 import "google/api/annotations.proto";
 import "google/api/field_behavior.proto";
 import "google/protobuf/struct.proto";
 import "protoc-gen-openapiv3/options/annotations.proto";
+import "v3/common/common.proto";
 
 option go_package = "github.com/aserto-dev/topaz/api/directory/v3/reader;reader";
 option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_document) = {
@@ -57,7 +57,6 @@ option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_document) = {
 
   // extensions: {}
 };
-
 
 service Reader {
   // get object
@@ -189,30 +188,6 @@ service Reader {
       // extensions: {}
     };
     option deprecated = false;
-  }
-
-  // check permission (deprecated, use the check method)
-  // Deprecated: use directory.reader.v3.Check()
-  rpc CheckPermission(CheckPermissionRequest) returns (CheckPermissionResponse) {
-    option (google.api.http) = {
-      post: "/api/v3/directory/check/permission"
-      body: "*"
-    };
-    option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_operation) = {
-      tags: [
-        "directory",
-        "check",
-        "permission"
-      ]
-      summary: "Check permission"
-      description: "Returns check permission outcome."
-      // external_docs: {}
-      operation_id: "directory.reader.v3.check.permission"
-      deprecated: true
-      // servers: {}
-      // extensions: {}
-    };
-    option deprecated = true;
   }
 
   // check relation (deprecated, use the check method)
@@ -565,60 +540,6 @@ message ChecksResponse {
   // checks results array
   repeated CheckResponse checks = 1 [
     json_name = "checks",
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    deprecated = false
-  ];
-}
-
-message CheckPermissionRequest {
-  // object type identifier
-  string object_type = 1 [
-    json_name = "object_type",
-    (google.api.field_behavior) = REQUIRED,
-    deprecated = false
-  ];
-  // object instance identifier
-  string object_id = 2 [
-    json_name = "object_id",
-    (google.api.field_behavior) = REQUIRED,
-    deprecated = false
-  ];
-  // permission name
-  string permission = 3 [
-    json_name = "permission",
-    (google.api.field_behavior) = REQUIRED,
-    deprecated = false
-  ];
-  // subject type identifier
-  string subject_type = 4 [
-    json_name = "subject_type",
-    (google.api.field_behavior) = REQUIRED,
-    deprecated = false
-  ];
-  // subject instance identifier
-  string subject_id = 5 [
-    json_name = "subject_id",
-    (google.api.field_behavior) = REQUIRED,
-    deprecated = false
-  ];
-  // collect trace information (optional)
-  bool trace = 7 [
-    json_name = "trace",
-    (google.api.field_behavior) = OPTIONAL,
-    deprecated = false
-  ];
-}
-
-message CheckPermissionResponse {
-  // check result
-  bool check = 1 [
-    json_name = "check",
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    deprecated = false
-  ];
-  // trace information
-  repeated string trace = 2 [
-    json_name = "trace",
     (google.api.field_behavior) = OUTPUT_ONLY,
     deprecated = false
   ];
