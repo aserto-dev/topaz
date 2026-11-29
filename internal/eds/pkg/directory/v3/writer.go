@@ -32,6 +32,18 @@ func NewWriter(logger *zerolog.Logger, store *bdb.BoltDB) *Writer {
 	}
 }
 
+// SetManifest.
+func (s *Writer) SetManifest(ctx context.Context, req *dsw.SetManifestRequest) (*dsw.SetManifestResponse, error) {
+	resp := &dsw.SetManifestResponse{}
+	return resp, nil
+}
+
+// DeleteManifest.
+func (s *Writer) DeleteManifest(ctx context.Context, req *dsw.DeleteManifestRequest) (*dsw.DeleteManifestResponse, error) {
+	resp := &dsw.DeleteManifestResponse{}
+	return resp, nil
+}
+
 // SetObject.
 func (s *Writer) SetObject(ctx context.Context, req *dsw.SetObjectRequest) (*dsw.SetObjectResponse, error) {
 	resp := &dsw.SetObjectResponse{}

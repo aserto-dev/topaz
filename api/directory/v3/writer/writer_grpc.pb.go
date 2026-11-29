@@ -19,6 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	Writer_SetManifest_FullMethodName    = "/aserto.directory.writer.v3.Writer/SetManifest"
+	Writer_DeleteManifest_FullMethodName = "/aserto.directory.writer.v3.Writer/DeleteManifest"
 	Writer_SetObject_FullMethodName      = "/aserto.directory.writer.v3.Writer/SetObject"
 	Writer_DeleteObject_FullMethodName   = "/aserto.directory.writer.v3.Writer/DeleteObject"
 	Writer_SetRelation_FullMethodName    = "/aserto.directory.writer.v3.Writer/SetRelation"
@@ -30,6 +32,10 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type WriterClient interface {
+	// set manifest
+	SetManifest(ctx context.Context, in *SetManifestRequest, opts ...grpc.CallOption) (*SetManifestResponse, error)
+	// delete manifest
+	DeleteManifest(ctx context.Context, in *DeleteManifestRequest, opts ...grpc.CallOption) (*DeleteManifestResponse, error)
 	// set object instance
 	SetObject(ctx context.Context, in *SetObjectRequest, opts ...grpc.CallOption) (*SetObjectResponse, error)
 	// delete object instance
@@ -48,6 +54,26 @@ type writerClient struct {
 
 func NewWriterClient(cc grpc.ClientConnInterface) WriterClient {
 	return &writerClient{cc}
+}
+
+func (c *writerClient) SetManifest(ctx context.Context, in *SetManifestRequest, opts ...grpc.CallOption) (*SetManifestResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetManifestResponse)
+	err := c.cc.Invoke(ctx, Writer_SetManifest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *writerClient) DeleteManifest(ctx context.Context, in *DeleteManifestRequest, opts ...grpc.CallOption) (*DeleteManifestResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteManifestResponse)
+	err := c.cc.Invoke(ctx, Writer_DeleteManifest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *writerClient) SetObject(ctx context.Context, in *SetObjectRequest, opts ...grpc.CallOption) (*SetObjectResponse, error) {
@@ -107,6 +133,10 @@ type Writer_ImportClient = grpc.BidiStreamingClient[ImportRequest, ImportRespons
 // All implementations should embed UnimplementedWriterServer
 // for forward compatibility.
 type WriterServer interface {
+	// set manifest
+	SetManifest(context.Context, *SetManifestRequest) (*SetManifestResponse, error)
+	// delete manifest
+	DeleteManifest(context.Context, *DeleteManifestRequest) (*DeleteManifestResponse, error)
 	// set object instance
 	SetObject(context.Context, *SetObjectRequest) (*SetObjectResponse, error)
 	// delete object instance
@@ -126,6 +156,12 @@ type WriterServer interface {
 // pointer dereference when methods are called.
 type UnimplementedWriterServer struct{}
 
+func (UnimplementedWriterServer) SetManifest(context.Context, *SetManifestRequest) (*SetManifestResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetManifest not implemented")
+}
+func (UnimplementedWriterServer) DeleteManifest(context.Context, *DeleteManifestRequest) (*DeleteManifestResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteManifest not implemented")
+}
 func (UnimplementedWriterServer) SetObject(context.Context, *SetObjectRequest) (*SetObjectResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetObject not implemented")
 }
@@ -159,6 +195,42 @@ func RegisterWriterServer(s grpc.ServiceRegistrar, srv WriterServer) {
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&Writer_ServiceDesc, srv)
+}
+
+func _Writer_SetManifest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetManifestRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WriterServer).SetManifest(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Writer_SetManifest_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WriterServer).SetManifest(ctx, req.(*SetManifestRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Writer_DeleteManifest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteManifestRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WriterServer).DeleteManifest(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Writer_DeleteManifest_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WriterServer).DeleteManifest(ctx, req.(*DeleteManifestRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _Writer_SetObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -247,6 +319,14 @@ var Writer_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "aserto.directory.writer.v3.Writer",
 	HandlerType: (*WriterServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "SetManifest",
+			Handler:    _Writer_SetManifest_Handler,
+		},
+		{
+			MethodName: "DeleteManifest",
+			Handler:    _Writer_DeleteManifest_Handler,
+		},
 		{
 			MethodName: "SetObject",
 			Handler:    _Writer_SetObject_Handler,

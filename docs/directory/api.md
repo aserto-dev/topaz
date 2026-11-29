@@ -4,6 +4,8 @@
 ## Table of Contents
 
 - [v3/common/common.proto](#v3_common_common-proto)
+    - [Manifest](#aserto-directory-common-v3-Manifest)
+    - [Model](#aserto-directory-common-v3-Model)
     - [Object](#aserto-directory-common-v3-Object)
     - [ObjectIdentifier](#aserto-directory-common-v3-ObjectIdentifier)
     - [PaginationRequest](#aserto-directory-common-v3-PaginationRequest)
@@ -36,6 +38,10 @@
     - [ExportResponse](#aserto-directory-reader-v3-ExportResponse)
     - [GetGraphRequest](#aserto-directory-reader-v3-GetGraphRequest)
     - [GetGraphResponse](#aserto-directory-reader-v3-GetGraphResponse)
+    - [GetManifestRequest](#aserto-directory-reader-v3-GetManifestRequest)
+    - [GetManifestResponse](#aserto-directory-reader-v3-GetManifestResponse)
+    - [GetModelRequest](#aserto-directory-reader-v3-GetModelRequest)
+    - [GetModelResponse](#aserto-directory-reader-v3-GetModelResponse)
     - [GetObjectManyRequest](#aserto-directory-reader-v3-GetObjectManyRequest)
     - [GetObjectManyResponse](#aserto-directory-reader-v3-GetObjectManyResponse)
     - [GetObjectRequest](#aserto-directory-reader-v3-GetObjectRequest)
@@ -54,6 +60,8 @@
     - [Reader](#aserto-directory-reader-v3-Reader)
   
 - [v3/writer/writer.proto](#v3_writer_writer-proto)
+    - [DeleteManifestRequest](#aserto-directory-writer-v3-DeleteManifestRequest)
+    - [DeleteManifestResponse](#aserto-directory-writer-v3-DeleteManifestResponse)
     - [DeleteObjectRequest](#aserto-directory-writer-v3-DeleteObjectRequest)
     - [DeleteObjectResponse](#aserto-directory-writer-v3-DeleteObjectResponse)
     - [DeleteRelationRequest](#aserto-directory-writer-v3-DeleteRelationRequest)
@@ -62,6 +70,8 @@
     - [ImportRequest](#aserto-directory-writer-v3-ImportRequest)
     - [ImportResponse](#aserto-directory-writer-v3-ImportResponse)
     - [ImportStatus](#aserto-directory-writer-v3-ImportStatus)
+    - [SetManifestRequest](#aserto-directory-writer-v3-SetManifestRequest)
+    - [SetManifestResponse](#aserto-directory-writer-v3-SetManifestResponse)
     - [SetObjectRequest](#aserto-directory-writer-v3-SetObjectRequest)
     - [SetObjectResponse](#aserto-directory-writer-v3-SetObjectResponse)
     - [SetRelationRequest](#aserto-directory-writer-v3-SetRelationRequest)
@@ -79,6 +89,40 @@
 <p align="right"><a href="#top">Top</a></p>
 
 ## v3/common/common.proto
+
+
+
+<a name="aserto-directory-common-v3-Manifest"></a>
+
+### Manifest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| data | [bytes](#bytes) |  | manifest content |
+| updated_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | last updated timestamp (UTC) |
+| etag | [string](#string) |  | object instance etag (optional) |
+
+
+
+
+
+
+<a name="aserto-directory-common-v3-Model"></a>
+
+### Model
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| model | [google.protobuf.Struct](#google-protobuf-Struct) |  | model |
+| updated_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | last updated timestamp (UTC) |
+| etag | [string](#string) |  | object instance etag (optional) |
+
+
+
 
 
 
@@ -553,6 +597,56 @@ Relation identifier
 
 
 
+<a name="aserto-directory-reader-v3-GetManifestRequest"></a>
+
+### GetManifestRequest
+
+
+
+
+
+
+
+<a name="aserto-directory-reader-v3-GetManifestResponse"></a>
+
+### GetManifestResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| manifest | [aserto.directory.common.v3.Manifest](#aserto-directory-common-v3-Manifest) |  | manifest |
+
+
+
+
+
+
+<a name="aserto-directory-reader-v3-GetModelRequest"></a>
+
+### GetModelRequest
+
+
+
+
+
+
+
+<a name="aserto-directory-reader-v3-GetModelResponse"></a>
+
+### GetModelResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| model | [aserto.directory.common.v3.Model](#aserto-directory-common-v3-Model) |  | model |
+
+
+
+
+
+
 <a name="aserto-directory-reader-v3-GetObjectManyRequest"></a>
 
 ### GetObjectManyRequest
@@ -785,6 +879,8 @@ Relation identifier
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
+| GetManifest | [GetManifestRequest](#aserto-directory-reader-v3-GetManifestRequest) | [GetManifestResponse](#aserto-directory-reader-v3-GetManifestResponse) | get manifest |
+| GetModel | [GetModelRequest](#aserto-directory-reader-v3-GetModelRequest) | [GetModelResponse](#aserto-directory-reader-v3-GetModelResponse) | get model |
 | GetObject | [GetObjectRequest](#aserto-directory-reader-v3-GetObjectRequest) | [GetObjectResponse](#aserto-directory-reader-v3-GetObjectResponse) | get object |
 | GetObjectMany | [GetObjectManyRequest](#aserto-directory-reader-v3-GetObjectManyRequest) | [GetObjectManyResponse](#aserto-directory-reader-v3-GetObjectManyResponse) | get multiple objects |
 | ListObjects | [ListObjectsRequest](#aserto-directory-reader-v3-ListObjectsRequest) | [ListObjectsResponse](#aserto-directory-reader-v3-ListObjectsResponse) | list objects |
@@ -803,6 +899,26 @@ Relation identifier
 <p align="right"><a href="#top">Top</a></p>
 
 ## v3/writer/writer.proto
+
+
+
+<a name="aserto-directory-writer-v3-DeleteManifestRequest"></a>
+
+### DeleteManifestRequest
+
+
+
+
+
+
+
+<a name="aserto-directory-writer-v3-DeleteManifestResponse"></a>
+
+### DeleteManifestResponse
+
+
+
+
 
 
 
@@ -944,6 +1060,36 @@ Relation identifier
 
 
 
+<a name="aserto-directory-writer-v3-SetManifestRequest"></a>
+
+### SetManifestRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| data | [bytes](#bytes) |  | manifest data |
+
+
+
+
+
+
+<a name="aserto-directory-writer-v3-SetManifestResponse"></a>
+
+### SetManifestResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| manifest | [aserto.directory.common.v3.Manifest](#aserto-directory-common-v3-Manifest) |  | manifest |
+
+
+
+
+
+
 <a name="aserto-directory-writer-v3-SetObjectRequest"></a>
 
 ### SetObjectRequest
@@ -1031,6 +1177,8 @@ Relation identifier
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
+| SetManifest | [SetManifestRequest](#aserto-directory-writer-v3-SetManifestRequest) | [SetManifestResponse](#aserto-directory-writer-v3-SetManifestResponse) | set manifest |
+| DeleteManifest | [DeleteManifestRequest](#aserto-directory-writer-v3-DeleteManifestRequest) | [DeleteManifestResponse](#aserto-directory-writer-v3-DeleteManifestResponse) | delete manifest |
 | SetObject | [SetObjectRequest](#aserto-directory-writer-v3-SetObjectRequest) | [SetObjectResponse](#aserto-directory-writer-v3-SetObjectResponse) | set object instance |
 | DeleteObject | [DeleteObjectRequest](#aserto-directory-writer-v3-DeleteObjectRequest) | [DeleteObjectResponse](#aserto-directory-writer-v3-DeleteObjectResponse) | delete object instance |
 | SetRelation | [SetRelationRequest](#aserto-directory-writer-v3-SetRelationRequest) | [SetRelationResponse](#aserto-directory-writer-v3-SetRelationResponse) | set relation instance |

@@ -19,6 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	Reader_GetManifest_FullMethodName   = "/aserto.directory.reader.v3.Reader/GetManifest"
+	Reader_GetModel_FullMethodName      = "/aserto.directory.reader.v3.Reader/GetModel"
 	Reader_GetObject_FullMethodName     = "/aserto.directory.reader.v3.Reader/GetObject"
 	Reader_GetObjectMany_FullMethodName = "/aserto.directory.reader.v3.Reader/GetObjectMany"
 	Reader_ListObjects_FullMethodName   = "/aserto.directory.reader.v3.Reader/ListObjects"
@@ -34,6 +36,10 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ReaderClient interface {
+	// get manifest
+	GetManifest(ctx context.Context, in *GetManifestRequest, opts ...grpc.CallOption) (*GetManifestResponse, error)
+	// get model
+	GetModel(ctx context.Context, in *GetModelRequest, opts ...grpc.CallOption) (*GetModelResponse, error)
 	// get object
 	GetObject(ctx context.Context, in *GetObjectRequest, opts ...grpc.CallOption) (*GetObjectResponse, error)
 	// get multiple objects
@@ -60,6 +66,26 @@ type readerClient struct {
 
 func NewReaderClient(cc grpc.ClientConnInterface) ReaderClient {
 	return &readerClient{cc}
+}
+
+func (c *readerClient) GetManifest(ctx context.Context, in *GetManifestRequest, opts ...grpc.CallOption) (*GetManifestResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetManifestResponse)
+	err := c.cc.Invoke(ctx, Reader_GetManifest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *readerClient) GetModel(ctx context.Context, in *GetModelRequest, opts ...grpc.CallOption) (*GetModelResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetModelResponse)
+	err := c.cc.Invoke(ctx, Reader_GetModel_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *readerClient) GetObject(ctx context.Context, in *GetObjectRequest, opts ...grpc.CallOption) (*GetObjectResponse, error) {
@@ -165,6 +191,10 @@ type Reader_ExportClient = grpc.ServerStreamingClient[ExportResponse]
 // All implementations should embed UnimplementedReaderServer
 // for forward compatibility.
 type ReaderServer interface {
+	// get manifest
+	GetManifest(context.Context, *GetManifestRequest) (*GetManifestResponse, error)
+	// get model
+	GetModel(context.Context, *GetModelRequest) (*GetModelResponse, error)
 	// get object
 	GetObject(context.Context, *GetObjectRequest) (*GetObjectResponse, error)
 	// get multiple objects
@@ -192,6 +222,12 @@ type ReaderServer interface {
 // pointer dereference when methods are called.
 type UnimplementedReaderServer struct{}
 
+func (UnimplementedReaderServer) GetManifest(context.Context, *GetManifestRequest) (*GetManifestResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetManifest not implemented")
+}
+func (UnimplementedReaderServer) GetModel(context.Context, *GetModelRequest) (*GetModelResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetModel not implemented")
+}
 func (UnimplementedReaderServer) GetObject(context.Context, *GetObjectRequest) (*GetObjectResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetObject not implemented")
 }
@@ -237,6 +273,42 @@ func RegisterReaderServer(s grpc.ServiceRegistrar, srv ReaderServer) {
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&Reader_ServiceDesc, srv)
+}
+
+func _Reader_GetManifest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetManifestRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ReaderServer).GetManifest(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Reader_GetManifest_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ReaderServer).GetManifest(ctx, req.(*GetManifestRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Reader_GetModel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetModelRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ReaderServer).GetModel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Reader_GetModel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ReaderServer).GetModel(ctx, req.(*GetModelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _Reader_GetObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -401,6 +473,14 @@ var Reader_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "aserto.directory.reader.v3.Reader",
 	HandlerType: (*ReaderServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetManifest",
+			Handler:    _Reader_GetManifest_Handler,
+		},
+		{
+			MethodName: "GetModel",
+			Handler:    _Reader_GetModel_Handler,
+		},
 		{
 			MethodName: "GetObject",
 			Handler:    _Reader_GetObject_Handler,

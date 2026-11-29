@@ -33,6 +33,18 @@ func NewReader(logger *zerolog.Logger, store *bdb.BoltDB) *Reader {
 	}
 }
 
+// GetManifest.
+func (s *Reader) GetManifest(ctx context.Context, req *dsr.GetManifestRequest) (*dsr.GetManifestResponse, error) {
+	resp := &dsr.GetManifestResponse{Manifest: &dsc.Manifest{}}
+	return resp, nil
+}
+
+// GetModel.
+func (s *Reader) GetModel(ctx context.Context, req *dsr.GetModelRequest) (*dsr.GetModelResponse, error) {
+	resp := &dsr.GetModelResponse{Model: &dsc.Model{}}
+	return resp, nil
+}
+
 // GetObject, get single object instance.
 func (s *Reader) GetObject(ctx context.Context, req *dsr.GetObjectRequest) (*dsr.GetObjectResponse, error) {
 	resp := &dsr.GetObjectResponse{}
