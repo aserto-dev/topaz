@@ -15,7 +15,7 @@ CONTAINER_NAME="topaz-${CONFIG_NAME}"
 CONTAINER="${CONTAINER_REGISTRY}/${CONTAINER_IMAGE}:${CONTAINER_TAG}"
 LOCAL_CONFIG_FILE="${HOME}/.config/topaz/cfg/${CONFIG_NAME}"
 
-[ ! -f "${LOCAL_CONFIG_FILE}" ] && echo "Error: local config file ${LOCAL_CONFIG_FILE} not found."
+[ ! -f "${LOCAL_CONFIG_FILE}.yaml" ] && echo "Error: local config file ${LOCAL_CONFIG_FILE}.yaml not found."
 
 echo "run config ${CONFIG_NAME}"
 
