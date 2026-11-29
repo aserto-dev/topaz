@@ -6,7 +6,6 @@ import (
 	"sync"
 	"time"
 
-	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
 	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
 	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
@@ -41,7 +40,6 @@ type Directory struct {
 	config    *Config
 	logger    *zerolog.Logger
 	store     *bdb.BoltDB
-	exporter3 dse.ExporterServer
 	importer3 dsi.ImporterServer
 	model3    dsm.ModelServer
 	reader3   dsr.ReaderServer
@@ -113,7 +111,6 @@ func newDirectory(_ context.Context, config *Config, logger *zerolog.Logger) (*D
 
 	reader3 := v3.NewReader(logger, store)
 	writer3 := v3.NewWriter(logger, store)
-	exporter3 := v3.NewExporter(logger, store)
 	importer3 := v3.NewImporter(logger, store)
 
 	access1 := v3.NewAccess(logger, reader3)
@@ -125,7 +122,6 @@ func newDirectory(_ context.Context, config *Config, logger *zerolog.Logger) (*D
 		model3:    v3.NewModel(logger, store),
 		reader3:   reader3,
 		writer3:   writer3,
-		exporter3: exporter3,
 		importer3: importer3,
 		access1:   access1,
 	}
@@ -142,10 +138,6 @@ func (s *Directory) Close() {
 		s.store.Close()
 		s.store = nil
 	}
-}
-
-func (s *Directory) Exporter3() dse.ExporterServer {
-	return s.exporter3
 }
 
 func (s *Directory) Importer3() dsi.ImporterServer {

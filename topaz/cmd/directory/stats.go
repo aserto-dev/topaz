@@ -7,7 +7,7 @@ import (
 	"io"
 	"os"
 
-	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
+	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	"github.com/aserto-dev/topaz/internal/azm/stats"
 	dsc "github.com/aserto-dev/topaz/topaz/clients/directory"
 	"github.com/aserto-dev/topaz/topaz/jsonx"
@@ -29,8 +29,8 @@ func (cmd *StatsCmd) Run(ctx context.Context) error {
 		return errors.Wrap(err, "failed to get directory client")
 	}
 
-	stream, err := client.Exporter.Export(ctx, &dse.ExportRequest{
-		Options: uint32(dse.Option_OPTION_DATA + dse.Option_OPTION_STATS),
+	stream, err := client.Reader.Export(ctx, &dsr.ExportRequest{
+		Options: uint32(dsr.Option_OPTION_DATA + dsr.Option_OPTION_STATS),
 	})
 	if err != nil {
 		return err
@@ -48,7 +48,7 @@ func (cmd *StatsCmd) Run(ctx context.Context) error {
 			return err
 		}
 
-		if m, ok := msg.GetMsg().(*dse.ExportResponse_Stats); ok {
+		if m, ok := msg.GetMsg().(*dsr.ExportResponse_Stats); ok {
 			pbStats = m.Stats
 		}
 	}

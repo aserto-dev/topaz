@@ -11,14 +11,6 @@
     - [Relation](#aserto-directory-common-v3-Relation)
     - [RelationIdentifier](#aserto-directory-common-v3-RelationIdentifier)
   
-- [v3/exporter/exporter.proto](#v3_exporter_exporter-proto)
-    - [ExportRequest](#aserto-directory-exporter-v3-ExportRequest)
-    - [ExportResponse](#aserto-directory-exporter-v3-ExportResponse)
-  
-    - [Option](#aserto-directory-exporter-v3-Option)
-  
-    - [Exporter](#aserto-directory-exporter-v3-Exporter)
-  
 - [v3/importer/importer.proto](#v3_importer_importer-proto)
     - [ImportCounter](#aserto-directory-importer-v3-ImportCounter)
     - [ImportRequest](#aserto-directory-importer-v3-ImportRequest)
@@ -50,6 +42,8 @@
     - [CheckResponse](#aserto-directory-reader-v3-CheckResponse)
     - [ChecksRequest](#aserto-directory-reader-v3-ChecksRequest)
     - [ChecksResponse](#aserto-directory-reader-v3-ChecksResponse)
+    - [ExportRequest](#aserto-directory-reader-v3-ExportRequest)
+    - [ExportResponse](#aserto-directory-reader-v3-ExportResponse)
     - [GetGraphRequest](#aserto-directory-reader-v3-GetGraphRequest)
     - [GetGraphResponse](#aserto-directory-reader-v3-GetGraphResponse)
     - [GetObjectManyRequest](#aserto-directory-reader-v3-GetObjectManyRequest)
@@ -64,6 +58,8 @@
     - [ListRelationsRequest](#aserto-directory-reader-v3-ListRelationsRequest)
     - [ListRelationsResponse](#aserto-directory-reader-v3-ListRelationsResponse)
     - [ListRelationsResponse.ObjectsEntry](#aserto-directory-reader-v3-ListRelationsResponse-ObjectsEntry)
+  
+    - [Option](#aserto-directory-reader-v3-Option)
   
     - [Reader](#aserto-directory-reader-v3-Reader)
   
@@ -135,7 +131,7 @@ Pagination request
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| size | [int32](#int32) |  | requested page size, valid value between 1-100 rows (optional, default 100) |
+| size | [int32](#int32) |  | requested page size, valid value between 1-1000 rows (optional, default 100) |
 | token | [string](#string) |  | pagination start token (optional, default &#34;&#34;) |
 
 
@@ -205,80 +201,6 @@ Relation identifier
  
 
  
-
- 
-
-
-
-<a name="v3_exporter_exporter-proto"></a>
-<p align="right"><a href="#top">Top</a></p>
-
-## v3/exporter/exporter.proto
-
-
-
-<a name="aserto-directory-exporter-v3-ExportRequest"></a>
-
-### ExportRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| options | [uint32](#uint32) |  | data export options mask |
-| start_from | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | start export from timestamp (UTC) |
-
-
-
-
-
-
-<a name="aserto-directory-exporter-v3-ExportResponse"></a>
-
-### ExportResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| object | [aserto.directory.common.v3.Object](#aserto-directory-common-v3-Object) |  | object instance (data) |
-| relation | [aserto.directory.common.v3.Relation](#aserto-directory-common-v3-Relation) |  | relation instance (data) |
-| stats | [google.protobuf.Struct](#google-protobuf-Struct) |  | object and/or relation stats (no data) |
-
-
-
-
-
- 
-
-
-<a name="aserto-directory-exporter-v3-Option"></a>
-
-### Option
-
-
-| Name | Number | Description |
-| ---- | ------ | ----------- |
-| OPTION_UNKNOWN | 0 | nothing selected (default initialization value) |
-| OPTION_DATA_OBJECTS | 8 | object instances |
-| OPTION_DATA_RELATIONS | 16 | relation instances |
-| OPTION_DATA | 24 | all data = OPTION_DATA_OBJECTS | OPTION_DATA_RELATIONS |
-| OPTION_STATS | 64 | stats |
-
-
- 
-
- 
-
-
-<a name="aserto-directory-exporter-v3-Exporter"></a>
-
-### Exporter
-
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| Export | [ExportRequest](#aserto-directory-exporter-v3-ExportRequest) | [ExportResponse](#aserto-directory-exporter-v3-ExportResponse) stream | export objects and relations as a stream |
 
  
 
@@ -674,6 +596,39 @@ Relation identifier
 
 
 
+<a name="aserto-directory-reader-v3-ExportRequest"></a>
+
+### ExportRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| options | [uint32](#uint32) |  | data export options mask |
+| start_from | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | start export from timestamp (UTC) |
+
+
+
+
+
+
+<a name="aserto-directory-reader-v3-ExportResponse"></a>
+
+### ExportResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| object | [aserto.directory.common.v3.Object](#aserto-directory-common-v3-Object) |  | object instance (data) |
+| relation | [aserto.directory.common.v3.Relation](#aserto-directory-common-v3-Relation) |  | relation instance (data) |
+| stats | [google.protobuf.Struct](#google-protobuf-Struct) |  | object and/or relation stats (no data) |
+
+
+
+
+
+
 <a name="aserto-directory-reader-v3-GetGraphRequest"></a>
 
 ### GetGraphRequest
@@ -918,6 +873,21 @@ Relation identifier
 
  
 
+
+<a name="aserto-directory-reader-v3-Option"></a>
+
+### Option
+
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| OPTION_UNKNOWN | 0 | nothing selected (default initialization value) |
+| OPTION_DATA_OBJECTS | 8 | object instances |
+| OPTION_DATA_RELATIONS | 16 | relation instances |
+| OPTION_DATA | 24 | all data = OPTION_DATA_OBJECTS | OPTION_DATA_RELATIONS |
+| OPTION_STATS | 64 | stats |
+
+
  
 
  
@@ -938,6 +908,7 @@ Relation identifier
 | Check | [CheckRequest](#aserto-directory-reader-v3-CheckRequest) | [CheckResponse](#aserto-directory-reader-v3-CheckResponse) | check if subject has relation or permission with object |
 | Checks | [ChecksRequest](#aserto-directory-reader-v3-ChecksRequest) | [ChecksResponse](#aserto-directory-reader-v3-ChecksResponse) | checks validates a set of check requests in a single roundtrip |
 | GetGraph | [GetGraphRequest](#aserto-directory-reader-v3-GetGraphRequest) | [GetGraphResponse](#aserto-directory-reader-v3-GetGraphResponse) | get object relationship graph |
+| Export | [ExportRequest](#aserto-directory-reader-v3-ExportRequest) | [ExportResponse](#aserto-directory-reader-v3-ExportResponse) stream | export objects and relations as a stream |
 
  
 

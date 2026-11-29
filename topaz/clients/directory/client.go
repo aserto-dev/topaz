@@ -5,7 +5,6 @@ import (
 	"time"
 
 	client "github.com/aserto-dev/topaz/api/client"
-	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
 	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
 	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
@@ -35,7 +34,6 @@ type Client struct {
 	Reader   dsr.ReaderClient
 	Writer   dsw.WriterClient
 	Importer dsi.ImporterClient
-	Exporter dse.ExporterClient
 	Access   dsa.AccessClient
 }
 
@@ -46,7 +44,6 @@ func New(conn *grpc.ClientConn) *Client {
 		Reader:   dsr.NewReaderClient(conn),
 		Writer:   dsw.NewWriterClient(conn),
 		Importer: dsi.NewImporterClient(conn),
-		Exporter: dse.NewExporterClient(conn),
 		Access:   dsa.NewAccessClient(conn),
 	}
 }

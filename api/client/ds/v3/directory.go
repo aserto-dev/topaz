@@ -3,7 +3,6 @@ package ds
 import (
 	"github.com/aserto-dev/topaz/api/client"
 	"github.com/aserto-dev/topaz/api/client/internal/hosted"
-	des "github.com/aserto-dev/topaz/api/directory/v3/exporter"
 	dis "github.com/aserto-dev/topaz/api/directory/v3/importer"
 	dms "github.com/aserto-dev/topaz/api/directory/v3/model"
 	drs "github.com/aserto-dev/topaz/api/directory/v3/reader"
@@ -23,9 +22,6 @@ type Client struct {
 
 	// Client for the directory importer service.
 	Importer dis.ImporterClient
-
-	// Client for the directory exporter service.
-	Exporter des.ExporterClient
 
 	// Client for the directory model service.
 	Model dms.ModelClient
@@ -53,7 +49,6 @@ func New(opts ...client.ConnectionOption) (*Client, error) {
 		Reader:   drs.NewReaderClient(conn),
 		Writer:   dws.NewWriterClient(conn),
 		Importer: dis.NewImporterClient(conn),
-		Exporter: des.NewExporterClient(conn),
 		Model:    dms.NewModelClient(conn),
 		conns:    []*grpc.ClientConn{conn},
 	}, nil
@@ -65,7 +60,6 @@ func FromConnection(conn *grpc.ClientConn) *Client {
 		Reader:   drs.NewReaderClient(conn),
 		Writer:   dws.NewWriterClient(conn),
 		Importer: dis.NewImporterClient(conn),
-		Exporter: des.NewExporterClient(conn),
 		Model:    dms.NewModelClient(conn),
 		conns:    []*grpc.ClientConn{conn},
 	}

@@ -4,30 +4,15 @@ import (
 	"encoding/json"
 
 	dsc "github.com/aserto-dev/topaz/api/directory/v3/common"
-	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
+	dse "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/ds"
 	"github.com/aserto-dev/topaz/pkg/directory/pb"
 
-	"github.com/rs/zerolog"
 	bolt "go.etcd.io/bbolt"
 )
 
-type Exporter struct {
-	logger *zerolog.Logger
-	store  *bdb.BoltDB
-}
-
-var _ dse.ExporterServer = (*Exporter)(nil)
-
-func NewExporter(logger *zerolog.Logger, store *bdb.BoltDB) *Exporter {
-	return &Exporter{
-		logger: logger,
-		store:  store,
-	}
-}
-
-func (s *Exporter) Export(req *dse.ExportRequest, stream dse.Exporter_ExportServer) error {
+func (s *Reader) Export(req *dse.ExportRequest, stream dse.Reader_ExportServer) error {
 	logger := s.logger.With().Str("method", "Export").Interface("req", req).Logger()
 
 	err := s.store.DB().View(func(tx *bolt.Tx) error {
@@ -61,7 +46,7 @@ func (s *Exporter) Export(req *dse.ExportRequest, stream dse.Exporter_ExportServ
 	return err
 }
 
-func exportObjects(tx *bolt.Tx, stream dse.Exporter_ExportServer) error {
+func exportObjects(tx *bolt.Tx, stream dse.Reader_ExportServer) error {
 	iter, err := bdb.NewScanIterator[dsc.Object](stream.Context(), tx, bdb.ObjectsPath)
 	if err != nil {
 		return err
@@ -77,7 +62,7 @@ func exportObjects(tx *bolt.Tx, stream dse.Exporter_ExportServer) error {
 	return nil
 }
 
-func exportRelations(tx *bolt.Tx, stream dse.Exporter_ExportServer) error {
+func exportRelations(tx *bolt.Tx, stream dse.Reader_ExportServer) error {
 	iter, err := bdb.NewScanIterator[dsc.Relation](stream.Context(), tx, bdb.RelationsObjPath)
 	if err != nil {
 		return err
@@ -92,7 +77,7 @@ func exportRelations(tx *bolt.Tx, stream dse.Exporter_ExportServer) error {
 	return nil
 }
 
-func exportStats(tx *bolt.Tx, stream dse.Exporter_ExportServer, opts uint32) error {
+func exportStats(tx *bolt.Tx, stream dse.Reader_ExportServer, opts uint32) error {
 	stats := ds.NewStats()
 
 	// object stats.

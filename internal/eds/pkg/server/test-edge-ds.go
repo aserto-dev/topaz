@@ -4,7 +4,6 @@ import (
 	"context"
 	"net"
 
-	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
 	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
 	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
@@ -29,7 +28,6 @@ type ClientV3 struct {
 	Reader   dsr.ReaderClient
 	Writer   dsw.WriterClient
 	Importer dsi.ImporterClient
-	Exporter dse.ExporterClient
 }
 
 const bufferSize int = 1024 * 1024
@@ -53,7 +51,6 @@ func NewTestEdgeServer(ctx context.Context, logger *zerolog.Logger, cfg *directo
 	dsm.RegisterModelServer(s, edgeDirServer.Model3())
 	dsr.RegisterReaderServer(s, edgeDirServer.Reader3())
 	dsw.RegisterWriterServer(s, edgeDirServer.Writer3())
-	dse.RegisterExporterServer(s, edgeDirServer.Exporter3())
 	dsi.RegisterImporterServer(s, edgeDirServer.Importer3())
 
 	go func() {
@@ -80,7 +77,6 @@ func NewTestEdgeServer(ctx context.Context, logger *zerolog.Logger, cfg *directo
 			Reader:   dsr.NewReaderClient(conn),
 			Writer:   dsw.NewWriterClient(conn),
 			Importer: dsi.NewImporterClient(conn),
-			Exporter: dse.NewExporterClient(conn),
 		},
 	}
 

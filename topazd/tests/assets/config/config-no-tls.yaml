@@ -190,10 +190,10 @@ api:
         write_timeout: 2s
         idle_timeout: 30s
 
-    exporter:
-      grpc:
-        listen_address: "0.0.0.0:9292"
-        fqdn: ""
+    # exporter:
+    #   grpc:
+    #     listen_address: "0.0.0.0:9292"
+    #     fqdn: ""
 
     importer:
       needs:

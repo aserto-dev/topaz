@@ -4,7 +4,6 @@ import (
 	"context"
 	"net/http"
 
-	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
 	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
 	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
@@ -26,7 +25,6 @@ const (
 	modelService    = "model"
 	readerService   = "reader"
 	writerService   = "writer"
-	exporterService = "exporter"
 	importerService = "importer"
 	accessService   = "access"
 )
@@ -50,7 +48,7 @@ func (e *EdgeDir) Close() {
 }
 
 func (e *EdgeDir) AvailableServices() []string {
-	return []string{modelService, readerService, writerService, exporterService, importerService, accessService}
+	return []string{modelService, readerService, writerService, importerService, accessService}
 }
 
 func (e *EdgeDir) GetGRPCRegistrations(services ...string) builder.GRPCRegistrations {
@@ -70,10 +68,6 @@ func (e *EdgeDir) GetGRPCRegistrations(services ...string) builder.GRPCRegistrat
 
 		if lo.Contains(services, importerService) {
 			dsi.RegisterImporterServer(server, e.dir.Importer3())
-		}
-
-		if lo.Contains(services, exporterService) {
-			dse.RegisterExporterServer(server, e.dir.Exporter3())
 		}
 	}
 }

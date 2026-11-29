@@ -4,7 +4,6 @@ import (
 	"context"
 	"net"
 
-	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
 	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
 	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
@@ -41,7 +40,6 @@ func NewServer(ctx context.Context, logger *zerolog.Logger, cfg *directory.Confi
 	dsm.RegisterModelServer(s, inProcDirectory.Model3())
 	dsr.RegisterReaderServer(s, inProcDirectory.Reader3())
 	dsw.RegisterWriterServer(s, inProcDirectory.Writer3())
-	dse.RegisterExporterServer(s, inProcDirectory.Exporter3())
 	dsi.RegisterImporterServer(s, inProcDirectory.Importer3())
 
 	go func() {
