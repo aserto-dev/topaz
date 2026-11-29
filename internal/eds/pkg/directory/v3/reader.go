@@ -123,11 +123,11 @@ func (s *Reader) GetObjectMany(ctx context.Context, req *dsr.GetObjectManyReques
 	return resp, err
 }
 
-// GetObjects, gets (all) object instances, optionally filtered by object type, as a paginated array of objects.
-func (s *Reader) GetObjects(ctx context.Context, req *dsr.GetObjectsRequest) (*dsr.GetObjectsResponse, error) {
-	resp := &dsr.GetObjectsResponse{Results: []*dsc.Object{}, Page: &dsc.PaginationResponse{}}
+// ListObjects, gets (all) object instances, optionally filtered by object type, as a paginated array of objects.
+func (s *Reader) ListObjects(ctx context.Context, req *dsr.ListObjectsRequest) (*dsr.ListObjectsResponse, error) {
+	resp := &dsr.ListObjectsResponse{Results: []*dsc.Object{}, Page: &dsc.PaginationResponse{}}
 
-	if err := validator.GetObjectsRequest(req); err != nil {
+	if err := validator.ListObjectsRequest(req); err != nil {
 		return resp, err
 	}
 

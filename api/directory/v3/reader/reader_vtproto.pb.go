@@ -111,11 +111,11 @@ func (m *GetObjectManyResponse) CloneMessageVT() proto.Message {
 	return m.CloneVT()
 }
 
-func (m *GetObjectsRequest) CloneVT() *GetObjectsRequest {
+func (m *ListObjectsRequest) CloneVT() *ListObjectsRequest {
 	if m == nil {
-		return (*GetObjectsRequest)(nil)
+		return (*ListObjectsRequest)(nil)
 	}
-	r := new(GetObjectsRequest)
+	r := new(ListObjectsRequest)
 	r.ObjectType = m.ObjectType
 	r.Page = m.Page.CloneVT()
 	if len(m.unknownFields) > 0 {
@@ -125,15 +125,15 @@ func (m *GetObjectsRequest) CloneVT() *GetObjectsRequest {
 	return r
 }
 
-func (m *GetObjectsRequest) CloneMessageVT() proto.Message {
+func (m *ListObjectsRequest) CloneMessageVT() proto.Message {
 	return m.CloneVT()
 }
 
-func (m *GetObjectsResponse) CloneVT() *GetObjectsResponse {
+func (m *ListObjectsResponse) CloneVT() *ListObjectsResponse {
 	if m == nil {
-		return (*GetObjectsResponse)(nil)
+		return (*ListObjectsResponse)(nil)
 	}
-	r := new(GetObjectsResponse)
+	r := new(ListObjectsResponse)
 	r.Page = m.Page.CloneVT()
 	if rhs := m.Results; rhs != nil {
 		tmpContainer := make([]*common.Object, len(rhs))
@@ -149,7 +149,7 @@ func (m *GetObjectsResponse) CloneVT() *GetObjectsResponse {
 	return r
 }
 
-func (m *GetObjectsResponse) CloneMessageVT() proto.Message {
+func (m *ListObjectsResponse) CloneMessageVT() proto.Message {
 	return m.CloneVT()
 }
 
@@ -616,7 +616,7 @@ func (this *GetObjectManyResponse) EqualMessageVT(thatMsg proto.Message) bool {
 	}
 	return this.EqualVT(that)
 }
-func (this *GetObjectsRequest) EqualVT(that *GetObjectsRequest) bool {
+func (this *ListObjectsRequest) EqualVT(that *ListObjectsRequest) bool {
 	if this == that {
 		return true
 	} else if this == nil || that == nil {
@@ -631,14 +631,14 @@ func (this *GetObjectsRequest) EqualVT(that *GetObjectsRequest) bool {
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
-func (this *GetObjectsRequest) EqualMessageVT(thatMsg proto.Message) bool {
-	that, ok := thatMsg.(*GetObjectsRequest)
+func (this *ListObjectsRequest) EqualMessageVT(thatMsg proto.Message) bool {
+	that, ok := thatMsg.(*ListObjectsRequest)
 	if !ok {
 		return false
 	}
 	return this.EqualVT(that)
 }
-func (this *GetObjectsResponse) EqualVT(that *GetObjectsResponse) bool {
+func (this *ListObjectsResponse) EqualVT(that *ListObjectsResponse) bool {
 	if this == that {
 		return true
 	} else if this == nil || that == nil {
@@ -667,8 +667,8 @@ func (this *GetObjectsResponse) EqualVT(that *GetObjectsResponse) bool {
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
-func (this *GetObjectsResponse) EqualMessageVT(thatMsg proto.Message) bool {
-	that, ok := thatMsg.(*GetObjectsResponse)
+func (this *ListObjectsResponse) EqualMessageVT(thatMsg proto.Message) bool {
+	that, ok := thatMsg.(*ListObjectsResponse)
 	if !ok {
 		return false
 	}
@@ -1394,7 +1394,7 @@ func (m *GetObjectManyResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error)
 	return len(dAtA) - i, nil
 }
 
-func (m *GetObjectsRequest) MarshalVT() (dAtA []byte, err error) {
+func (m *ListObjectsRequest) MarshalVT() (dAtA []byte, err error) {
 	if m == nil {
 		return nil, nil
 	}
@@ -1407,12 +1407,12 @@ func (m *GetObjectsRequest) MarshalVT() (dAtA []byte, err error) {
 	return dAtA[:n], nil
 }
 
-func (m *GetObjectsRequest) MarshalToVT(dAtA []byte) (int, error) {
+func (m *ListObjectsRequest) MarshalToVT(dAtA []byte) (int, error) {
 	size := m.SizeVT()
 	return m.MarshalToSizedBufferVT(dAtA[:size])
 }
 
-func (m *GetObjectsRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
+func (m *ListObjectsRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	if m == nil {
 		return 0, nil
 	}
@@ -1444,7 +1444,7 @@ func (m *GetObjectsRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	return len(dAtA) - i, nil
 }
 
-func (m *GetObjectsResponse) MarshalVT() (dAtA []byte, err error) {
+func (m *ListObjectsResponse) MarshalVT() (dAtA []byte, err error) {
 	if m == nil {
 		return nil, nil
 	}
@@ -1457,12 +1457,12 @@ func (m *GetObjectsResponse) MarshalVT() (dAtA []byte, err error) {
 	return dAtA[:n], nil
 }
 
-func (m *GetObjectsResponse) MarshalToVT(dAtA []byte) (int, error) {
+func (m *ListObjectsResponse) MarshalToVT(dAtA []byte) (int, error) {
 	size := m.SizeVT()
 	return m.MarshalToSizedBufferVT(dAtA[:size])
 }
 
-func (m *GetObjectsResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
+func (m *ListObjectsResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	if m == nil {
 		return 0, nil
 	}
@@ -2563,7 +2563,7 @@ func (m *GetObjectManyResponse) SizeVT() (n int) {
 	return n
 }
 
-func (m *GetObjectsRequest) SizeVT() (n int) {
+func (m *ListObjectsRequest) SizeVT() (n int) {
 	if m == nil {
 		return 0
 	}
@@ -2581,7 +2581,7 @@ func (m *GetObjectsRequest) SizeVT() (n int) {
 	return n
 }
 
-func (m *GetObjectsResponse) SizeVT() (n int) {
+func (m *ListObjectsResponse) SizeVT() (n int) {
 	if m == nil {
 		return 0
 	}
@@ -3430,7 +3430,7 @@ func (m *GetObjectManyResponse) UnmarshalVT(dAtA []byte) error {
 	}
 	return nil
 }
-func (m *GetObjectsRequest) UnmarshalVT(dAtA []byte) error {
+func (m *ListObjectsRequest) UnmarshalVT(dAtA []byte) error {
 	l := len(dAtA)
 	iNdEx := 0
 	for iNdEx < l {
@@ -3453,10 +3453,10 @@ func (m *GetObjectsRequest) UnmarshalVT(dAtA []byte) error {
 		fieldNum := int32(wire >> 3)
 		wireType := int(wire & 0x7)
 		if wireType == 4 {
-			return fmt.Errorf("proto: GetObjectsRequest: wiretype end group for non-group")
+			return fmt.Errorf("proto: ListObjectsRequest: wiretype end group for non-group")
 		}
 		if fieldNum <= 0 {
-			return fmt.Errorf("proto: GetObjectsRequest: illegal tag %d (wire type %d)", fieldNum, wire)
+			return fmt.Errorf("proto: ListObjectsRequest: illegal tag %d (wire type %d)", fieldNum, wire)
 		}
 		switch fieldNum {
 		case 1:
@@ -3549,7 +3549,7 @@ func (m *GetObjectsRequest) UnmarshalVT(dAtA []byte) error {
 	}
 	return nil
 }
-func (m *GetObjectsResponse) UnmarshalVT(dAtA []byte) error {
+func (m *ListObjectsResponse) UnmarshalVT(dAtA []byte) error {
 	l := len(dAtA)
 	iNdEx := 0
 	for iNdEx < l {
@@ -3572,10 +3572,10 @@ func (m *GetObjectsResponse) UnmarshalVT(dAtA []byte) error {
 		fieldNum := int32(wire >> 3)
 		wireType := int(wire & 0x7)
 		if wireType == 4 {
-			return fmt.Errorf("proto: GetObjectsResponse: wiretype end group for non-group")
+			return fmt.Errorf("proto: ListObjectsResponse: wiretype end group for non-group")
 		}
 		if fieldNum <= 0 {
-			return fmt.Errorf("proto: GetObjectsResponse: illegal tag %d (wire type %d)", fieldNum, wire)
+			return fmt.Errorf("proto: ListObjectsResponse: illegal tag %d (wire type %d)", fieldNum, wire)
 		}
 		switch fieldNum {
 		case 1:

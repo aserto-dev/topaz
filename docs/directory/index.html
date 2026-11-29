@@ -405,14 +405,6 @@
                 </li>
               
                 <li>
-                  <a href="#aserto.directory.reader.v3.GetObjectsRequest"><span class="badge">M</span>GetObjectsRequest</a>
-                </li>
-              
-                <li>
-                  <a href="#aserto.directory.reader.v3.GetObjectsResponse"><span class="badge">M</span>GetObjectsResponse</a>
-                </li>
-              
-                <li>
                   <a href="#aserto.directory.reader.v3.GetRelationRequest"><span class="badge">M</span>GetRelationRequest</a>
                 </li>
               
@@ -434,6 +426,14 @@
               
                 <li>
                   <a href="#aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry"><span class="badge">M</span>GetRelationsResponse.ObjectsEntry</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.ListObjectsRequest"><span class="badge">M</span>ListObjectsRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.ListObjectsResponse"><span class="badge">M</span>ListObjectsResponse</a>
                 </li>
               
               
@@ -2255,68 +2255,6 @@
 
         
       
-        <h3 id="aserto.directory.reader.v3.GetObjectsRequest">GetObjectsRequest</h3>
-        <p></p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>object_type</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>object type identifier (optional) </p></td>
-                </tr>
-              
-                <tr>
-                  <td>page</td>
-                  <td><a href="#aserto.directory.common.v3.PaginationRequest">aserto.directory.common.v3.PaginationRequest</a></td>
-                  <td></td>
-                  <td><p>pagination request (optional) </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
-        <h3 id="aserto.directory.reader.v3.GetObjectsResponse">GetObjectsResponse</h3>
-        <p></p>
-
-        
-          <table class="field-table">
-            <thead>
-              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
-            </thead>
-            <tbody>
-              
-                <tr>
-                  <td>results</td>
-                  <td><a href="#aserto.directory.common.v3.Object">aserto.directory.common.v3.Object</a></td>
-                  <td>repeated</td>
-                  <td><p>array of object instances </p></td>
-                </tr>
-              
-                <tr>
-                  <td>page</td>
-                  <td><a href="#aserto.directory.common.v3.PaginationResponse">aserto.directory.common.v3.PaginationResponse</a></td>
-                  <td></td>
-                  <td><p>pagination response </p></td>
-                </tr>
-              
-            </tbody>
-          </table>
-
-          
-
-        
-      
         <h3 id="aserto.directory.reader.v3.GetRelationRequest">GetRelationRequest</h3>
         <p></p>
 
@@ -2594,6 +2532,68 @@
 
         
       
+        <h3 id="aserto.directory.reader.v3.ListObjectsRequest">ListObjectsRequest</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>object_type</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>object type identifier (optional) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>page</td>
+                  <td><a href="#aserto.directory.common.v3.PaginationRequest">aserto.directory.common.v3.PaginationRequest</a></td>
+                  <td></td>
+                  <td><p>pagination request (optional) </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.ListObjectsResponse">ListObjectsResponse</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>results</td>
+                  <td><a href="#aserto.directory.common.v3.Object">aserto.directory.common.v3.Object</a></td>
+                  <td>repeated</td>
+                  <td><p>array of object instances </p></td>
+                </tr>
+              
+                <tr>
+                  <td>page</td>
+                  <td><a href="#aserto.directory.common.v3.PaginationResponse">aserto.directory.common.v3.PaginationResponse</a></td>
+                  <td></td>
+                  <td><p>pagination response </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
 
       
 
@@ -2623,9 +2623,9 @@
               </tr>
             
               <tr>
-                <td>GetObjects</td>
-                <td><a href="#aserto.directory.reader.v3.GetObjectsRequest">GetObjectsRequest</a></td>
-                <td><a href="#aserto.directory.reader.v3.GetObjectsResponse">GetObjectsResponse</a></td>
+                <td>ListObjects</td>
+                <td><a href="#aserto.directory.reader.v3.ListObjectsRequest">ListObjectsRequest</a></td>
+                <td><a href="#aserto.directory.reader.v3.ListObjectsResponse">ListObjectsResponse</a></td>
                 <td><p>list objects</p></td>
               </tr>
             
@@ -2737,7 +2737,7 @@ Deprecated: use directory.reader.v3.Check()</p></td>
               
               
               <tr>
-                <td>GetObjects</td>
+                <td>ListObjects</td>
                 <td>GET</td>
                 <td>/api/v3/directory/objects</td>
                 <td></td>

@@ -60,14 +60,14 @@
     - [GetObjectManyResponse](#aserto-directory-reader-v3-GetObjectManyResponse)
     - [GetObjectRequest](#aserto-directory-reader-v3-GetObjectRequest)
     - [GetObjectResponse](#aserto-directory-reader-v3-GetObjectResponse)
-    - [GetObjectsRequest](#aserto-directory-reader-v3-GetObjectsRequest)
-    - [GetObjectsResponse](#aserto-directory-reader-v3-GetObjectsResponse)
     - [GetRelationRequest](#aserto-directory-reader-v3-GetRelationRequest)
     - [GetRelationResponse](#aserto-directory-reader-v3-GetRelationResponse)
     - [GetRelationResponse.ObjectsEntry](#aserto-directory-reader-v3-GetRelationResponse-ObjectsEntry)
     - [GetRelationsRequest](#aserto-directory-reader-v3-GetRelationsRequest)
     - [GetRelationsResponse](#aserto-directory-reader-v3-GetRelationsResponse)
     - [GetRelationsResponse.ObjectsEntry](#aserto-directory-reader-v3-GetRelationsResponse-ObjectsEntry)
+    - [ListObjectsRequest](#aserto-directory-reader-v3-ListObjectsRequest)
+    - [ListObjectsResponse](#aserto-directory-reader-v3-ListObjectsResponse)
   
     - [Reader](#aserto-directory-reader-v3-Reader)
   
@@ -852,38 +852,6 @@ Relation identifier
 
 
 
-<a name="aserto-directory-reader-v3-GetObjectsRequest"></a>
-
-### GetObjectsRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| object_type | [string](#string) |  | object type identifier (optional) |
-| page | [aserto.directory.common.v3.PaginationRequest](#aserto-directory-common-v3-PaginationRequest) |  | pagination request (optional) |
-
-
-
-
-
-
-<a name="aserto-directory-reader-v3-GetObjectsResponse"></a>
-
-### GetObjectsResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| results | [aserto.directory.common.v3.Object](#aserto-directory-common-v3-Object) | repeated | array of object instances |
-| page | [aserto.directory.common.v3.PaginationResponse](#aserto-directory-common-v3-PaginationResponse) |  | pagination response |
-
-
-
-
-
-
 <a name="aserto-directory-reader-v3-GetRelationRequest"></a>
 
 ### GetRelationRequest
@@ -992,6 +960,38 @@ Relation identifier
 
 
 
+
+<a name="aserto-directory-reader-v3-ListObjectsRequest"></a>
+
+### ListObjectsRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| object_type | [string](#string) |  | object type identifier (optional) |
+| page | [aserto.directory.common.v3.PaginationRequest](#aserto-directory-common-v3-PaginationRequest) |  | pagination request (optional) |
+
+
+
+
+
+
+<a name="aserto-directory-reader-v3-ListObjectsResponse"></a>
+
+### ListObjectsResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| results | [aserto.directory.common.v3.Object](#aserto-directory-common-v3-Object) | repeated | array of object instances |
+| page | [aserto.directory.common.v3.PaginationResponse](#aserto-directory-common-v3-PaginationResponse) |  | pagination response |
+
+
+
+
+
  
 
  
@@ -1008,7 +1008,7 @@ Relation identifier
 | ----------- | ------------ | ------------- | ------------|
 | GetObject | [GetObjectRequest](#aserto-directory-reader-v3-GetObjectRequest) | [GetObjectResponse](#aserto-directory-reader-v3-GetObjectResponse) | get object |
 | GetObjectMany | [GetObjectManyRequest](#aserto-directory-reader-v3-GetObjectManyRequest) | [GetObjectManyResponse](#aserto-directory-reader-v3-GetObjectManyResponse) | get multiple objects |
-| GetObjects | [GetObjectsRequest](#aserto-directory-reader-v3-GetObjectsRequest) | [GetObjectsResponse](#aserto-directory-reader-v3-GetObjectsResponse) | list objects |
+| ListObjects | [ListObjectsRequest](#aserto-directory-reader-v3-ListObjectsRequest) | [ListObjectsResponse](#aserto-directory-reader-v3-ListObjectsResponse) | list objects |
 | GetRelation | [GetRelationRequest](#aserto-directory-reader-v3-GetRelationRequest) | [GetRelationResponse](#aserto-directory-reader-v3-GetRelationResponse) | get relation |
 | GetRelations | [GetRelationsRequest](#aserto-directory-reader-v3-GetRelationsRequest) | [GetRelationsResponse](#aserto-directory-reader-v3-GetRelationsResponse) | list relations |
 | Check | [CheckRequest](#aserto-directory-reader-v3-CheckRequest) | [CheckResponse](#aserto-directory-reader-v3-CheckResponse) | check if subject has relation or permission with object |

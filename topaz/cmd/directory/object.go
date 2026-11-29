@@ -140,8 +140,8 @@ type ListObjectsCmd struct {
 	clients.RequestArgs
 	dsc.Config
 
-	req  reader.GetObjectsRequest
-	resp reader.GetObjectsResponse
+	req  reader.ListObjectsRequest
+	resp reader.ListObjectsResponse
 }
 
 func (cmd *ListObjectsCmd) BeforeReset(ctx *kong.Context) error {
@@ -158,7 +158,7 @@ func (cmd *ListObjectsCmd) Run(ctx context.Context) error {
 		return err
 	}
 
-	if err := cmd.Invoke(ctx, reader.Reader_GetObjects_FullMethodName, &cmd.req, &cmd.resp); err != nil {
+	if err := cmd.Invoke(ctx, reader.Reader_ListObjects_FullMethodName, &cmd.req, &cmd.resp); err != nil {
 		return err
 	}
 
@@ -166,7 +166,7 @@ func (cmd *ListObjectsCmd) Run(ctx context.Context) error {
 }
 
 func (cmd *ListObjectsCmd) template() proto.Message {
-	return &reader.GetObjectsRequest{
+	return &reader.ListObjectsRequest{
 		ObjectType: "",
 		Page:       &common.PaginationRequest{Size: x.MaxPaginationSize, Token: ""},
 	}

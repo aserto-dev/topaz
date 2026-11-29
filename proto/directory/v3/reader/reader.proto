@@ -86,7 +86,7 @@ service Reader {
   }
 
   // list objects
-  rpc GetObjects(GetObjectsRequest) returns (GetObjectsResponse) {
+  rpc ListObjects(ListObjectsRequest) returns (ListObjectsResponse) {
     option (google.api.http) = {get: "/api/v3/directory/objects"};
     option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_operation) = {
       tags: [
@@ -318,7 +318,7 @@ message GetObjectManyResponse {
   ];
 }
 
-message GetObjectsRequest {
+message ListObjectsRequest {
   // object type identifier (optional)
   string object_type = 1 [
     json_name = "object_type",
@@ -333,7 +333,7 @@ message GetObjectsRequest {
   ];
 }
 
-message GetObjectsResponse {
+message ListObjectsResponse {
   // array of object instances
   repeated aserto.directory.common.v3.Object results = 1 [
     json_name = "results",

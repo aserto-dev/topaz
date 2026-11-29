@@ -62,7 +62,7 @@ func GetObjectRequest(msg *dsr3.GetObjectRequest) error {
 	return nil
 }
 
-func GetObjectsRequest(msg *dsr3.GetObjectsRequest) error {
+func ListObjectsRequest(msg *dsr3.ListObjectsRequest) error {
 	if msg == nil {
 		return nil
 	}

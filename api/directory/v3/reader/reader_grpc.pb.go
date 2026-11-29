@@ -21,7 +21,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	Reader_GetObject_FullMethodName       = "/aserto.directory.reader.v3.Reader/GetObject"
 	Reader_GetObjectMany_FullMethodName   = "/aserto.directory.reader.v3.Reader/GetObjectMany"
-	Reader_GetObjects_FullMethodName      = "/aserto.directory.reader.v3.Reader/GetObjects"
+	Reader_ListObjects_FullMethodName     = "/aserto.directory.reader.v3.Reader/ListObjects"
 	Reader_GetRelation_FullMethodName     = "/aserto.directory.reader.v3.Reader/GetRelation"
 	Reader_GetRelations_FullMethodName    = "/aserto.directory.reader.v3.Reader/GetRelations"
 	Reader_Check_FullMethodName           = "/aserto.directory.reader.v3.Reader/Check"
@@ -40,7 +40,7 @@ type ReaderClient interface {
 	// get multiple objects
 	GetObjectMany(ctx context.Context, in *GetObjectManyRequest, opts ...grpc.CallOption) (*GetObjectManyResponse, error)
 	// list objects
-	GetObjects(ctx context.Context, in *GetObjectsRequest, opts ...grpc.CallOption) (*GetObjectsResponse, error)
+	ListObjects(ctx context.Context, in *ListObjectsRequest, opts ...grpc.CallOption) (*ListObjectsResponse, error)
 	// get relation
 	GetRelation(ctx context.Context, in *GetRelationRequest, opts ...grpc.CallOption) (*GetRelationResponse, error)
 	// list relations
@@ -89,10 +89,10 @@ func (c *readerClient) GetObjectMany(ctx context.Context, in *GetObjectManyReque
 	return out, nil
 }
 
-func (c *readerClient) GetObjects(ctx context.Context, in *GetObjectsRequest, opts ...grpc.CallOption) (*GetObjectsResponse, error) {
+func (c *readerClient) ListObjects(ctx context.Context, in *ListObjectsRequest, opts ...grpc.CallOption) (*ListObjectsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetObjectsResponse)
-	err := c.cc.Invoke(ctx, Reader_GetObjects_FullMethodName, in, out, cOpts...)
+	out := new(ListObjectsResponse)
+	err := c.cc.Invoke(ctx, Reader_ListObjects_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -180,7 +180,7 @@ type ReaderServer interface {
 	// get multiple objects
 	GetObjectMany(context.Context, *GetObjectManyRequest) (*GetObjectManyResponse, error)
 	// list objects
-	GetObjects(context.Context, *GetObjectsRequest) (*GetObjectsResponse, error)
+	ListObjects(context.Context, *ListObjectsRequest) (*ListObjectsResponse, error)
 	// get relation
 	GetRelation(context.Context, *GetRelationRequest) (*GetRelationResponse, error)
 	// list relations
@@ -214,8 +214,8 @@ func (UnimplementedReaderServer) GetObject(context.Context, *GetObjectRequest) (
 func (UnimplementedReaderServer) GetObjectMany(context.Context, *GetObjectManyRequest) (*GetObjectManyResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetObjectMany not implemented")
 }
-func (UnimplementedReaderServer) GetObjects(context.Context, *GetObjectsRequest) (*GetObjectsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetObjects not implemented")
+func (UnimplementedReaderServer) ListObjects(context.Context, *ListObjectsRequest) (*ListObjectsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListObjects not implemented")
 }
 func (UnimplementedReaderServer) GetRelation(context.Context, *GetRelationRequest) (*GetRelationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetRelation not implemented")
@@ -294,20 +294,20 @@ func _Reader_GetObjectMany_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Reader_GetObjects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetObjectsRequest)
+func _Reader_ListObjects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListObjectsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ReaderServer).GetObjects(ctx, in)
+		return srv.(ReaderServer).ListObjects(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Reader_GetObjects_FullMethodName,
+		FullMethod: Reader_ListObjects_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ReaderServer).GetObjects(ctx, req.(*GetObjectsRequest))
+		return srv.(ReaderServer).ListObjects(ctx, req.(*ListObjectsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -454,8 +454,8 @@ var Reader_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Reader_GetObjectMany_Handler,
 		},
 		{
-			MethodName: "GetObjects",
-			Handler:    _Reader_GetObjects_Handler,
+			MethodName: "ListObjects",
+			Handler:    _Reader_ListObjects_Handler,
 		},
 		{
 			MethodName: "GetRelation",
