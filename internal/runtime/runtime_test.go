@@ -252,7 +252,7 @@ func TestRemoteBundleV1(t *testing.T) {
 				Bundles: map[string]*bundle.Source{
 					"testbundle": {
 						Service:  "ghcr",
-						Resource: "ghcr.io/aserto-policies/policy-rebac:latest",
+						Resource: "ghcr.io/gertd/policy-rebac:latest",
 						Persist:  false,
 						Config: download.Config{
 							Polling: testPollingConfig(),

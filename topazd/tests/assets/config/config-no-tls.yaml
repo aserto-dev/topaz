@@ -253,7 +253,7 @@ opa:
     bundles:
       test:
         service: ghcr
-        resource: "ghcr.io/aserto-policies/policy-rebac:latest"
+        resource: "ghcr.io/gertd/policy-rebac:latest"
         persist: false
         config:
           polling:
@@ -273,7 +273,7 @@ opa:
         policy_info:
           policy_name: 'rebac'
           registry_service: 'ghcr.io'
-          registry_image: 'aserto-policies/policy-rebac'
+          registry_image: 'gertd/policy-rebac'
           registry_tag: 'latest'
           digest: ''
           

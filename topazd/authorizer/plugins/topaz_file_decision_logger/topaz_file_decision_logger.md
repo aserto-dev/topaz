@@ -20,7 +20,7 @@ opa:
         policy_info:
           policy_name: 'rebac'
           registry_service: 'ghcr.io'
-          registry_image: 'aserto-policies/policy-rebac'
+          registry_image: 'gertd/policy-rebac'
           registry_tag: 'latest'
           digest: ''
 ```
@@ -43,7 +43,7 @@ opa:
           policy_name: "rebac"
           instance_label: ""
           registry_service: "ghcr.io"
-          registry_image: "aserto-policies/policy-rebac"
+          registry_image: "gertd/policy-rebac"
           registry_tag: "latest"
           digest: ""
 
