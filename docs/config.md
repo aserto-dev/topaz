@@ -90,7 +90,7 @@ topaz config info
 
 You can create a new configuration using the `topaz` CLI and use it as a template.
 
-`topaz config new --name my-topaz --resource ghcr.io/aserto-policies/policy-rebac:latest --policy rebac --stdout` 
+`topaz config new --name my-topaz --resource ghcr.io/gertd/policy-rebac:latest --policy rebac --stdout` 
 
 The resulting config file looks like this:
 
@@ -420,7 +420,7 @@ opa:
     bundles:
       rebac:
         service: policy-registry
-        resource: "ghcr.io/aserto-policies/policy-rebac:latest"
+        resource: "ghcr.io/gertd/policy-rebac:latest"
         persist: false
         config:
           polling:

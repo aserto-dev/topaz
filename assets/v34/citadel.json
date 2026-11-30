@@ -5,7 +5,7 @@
         "manifest": "citadel/manifest.yaml",
         "policy": {
             "name": "citadel",
-            "resource": "ghcr.io/aserto-policies/policy-rebac:latest"
+            "resource": "ghcr.io/gertd/policy-rebac:latest"
         },
         "idp_data": [
             "citadel/citadel_objects.jsonl",
