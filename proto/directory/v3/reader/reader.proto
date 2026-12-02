@@ -265,6 +265,12 @@ message GetManifestResponse {
     (google.api.field_behavior) = OUTPUT_ONLY,
     deprecated = false
   ];
+  // metadata
+  aserto.directory.common.v3.Metadata metadata = 11 [
+    json_name = "metadata",
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    deprecated = false
+  ];
 }
 
 message GetModelRequest {}

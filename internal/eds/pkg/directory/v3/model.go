@@ -54,10 +54,6 @@ func NewModel(logger *zerolog.Logger, store *bdb.BoltDB) *Model {
 var _ = dsm.ModelServer(&Model{})
 
 func (s *Model) GetManifest(req *dsm.GetManifestRequest, stream dsm.Model_GetManifestServer) error {
-	if err := validator.GetManifestRequest(req); err != nil {
-		return err
-	}
-
 	md := &dsm.Metadata{UpdatedAt: timestamppb.Now(), Etag: ""}
 
 	modelErr := s.store.DB().View(func(tx *bolt.Tx) error {
@@ -152,10 +148,6 @@ func (s *Model) SetManifest(stream dsm.Model_SetManifestServer) error {
 		Etag:      strconv.FormatUint(h.Sum64(), 10),
 	}
 
-	if err := validator.Metadata(md); err != nil {
-		return err
-	}
-
 	m, err := manifest.Load(bytes.NewReader(data.Bytes()))
 	if err != nil {
 		return derr.ErrInvalidArgument.Msg(err.Error())
@@ -174,9 +166,6 @@ func (s *Model) SetManifest(stream dsm.Model_SetManifestServer) error {
 
 func (s *Model) DeleteManifest(ctx context.Context, req *dsm.DeleteManifestRequest) (*dsm.DeleteManifestResponse, error) {
 	resp := &dsm.DeleteManifestResponse{}
-	if err := validator.DeleteManifestRequest(req); err != nil {
-		return resp, err
-	}
 
 	h := fnv.New64a()
 	h.Reset()

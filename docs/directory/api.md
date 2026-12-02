@@ -5,6 +5,7 @@
 
 - [v3/common/common.proto](#v3_common_common-proto)
     - [Manifest](#aserto-directory-common-v3-Manifest)
+    - [Metadata](#aserto-directory-common-v3-Metadata)
     - [Model](#aserto-directory-common-v3-Model)
     - [Object](#aserto-directory-common-v3-Object)
     - [ObjectIdentifier](#aserto-directory-common-v3-ObjectIdentifier)
@@ -14,6 +15,7 @@
     - [RelationIdentifier](#aserto-directory-common-v3-RelationIdentifier)
   
 - [v3/migrate/migrate.proto](#v3_migrate_migrate-proto)
+    - [Body33](#aserto-directory-migrate-v3-Body33)
     - [Object33](#aserto-directory-migrate-v3-Object33)
   
 - [v3/model/model.proto](#v3_model_model-proto)
@@ -101,6 +103,20 @@
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | data | [bytes](#bytes) |  | manifest content |
+
+
+
+
+
+
+<a name="aserto-directory-common-v3-Metadata"></a>
+
+### Metadata
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
 | updated_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | last updated timestamp (UTC) |
 | etag | [string](#string) |  | object instance etag (optional) |
 
@@ -117,9 +133,7 @@
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| model | [google.protobuf.Struct](#google-protobuf-Struct) |  | model |
-| updated_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | last updated timestamp (UTC) |
-| etag | [string](#string) |  | object instance etag (optional) |
+| data | [google.protobuf.Struct](#google-protobuf-Struct) |  | model |
 
 
 
@@ -250,6 +264,21 @@ Relation identifier
 <p align="right"><a href="#top">Top</a></p>
 
 ## v3/migrate/migrate.proto
+
+
+
+<a name="aserto-directory-migrate-v3-Body33"></a>
+
+### Body33
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| data | [bytes](#bytes) |  | manifest content |
+
+
+
 
 
 
@@ -616,6 +645,7 @@ Relation identifier
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | manifest | [aserto.directory.common.v3.Manifest](#aserto-directory-common-v3-Manifest) |  | manifest |
+| metadata | [aserto.directory.common.v3.Metadata](#aserto-directory-common-v3-Metadata) |  | metadata |
 
 
 
@@ -1074,6 +1104,7 @@ Relation identifier
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | manifest | [aserto.directory.common.v3.Manifest](#aserto-directory-common-v3-Manifest) |  | manifest |
+| metadata | [aserto.directory.common.v3.Metadata](#aserto-directory-common-v3-Metadata) |  | metadata |
 
 
 

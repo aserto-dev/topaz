@@ -13,7 +13,6 @@ import (
 	manifest "github.com/aserto-dev/topaz/internal/azm/v3"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/ds"
 	"github.com/aserto-dev/topaz/pkg/directory/derr"
-	"github.com/aserto-dev/topaz/pkg/directory/validator"
 
 	"github.com/pkg/errors"
 	bolt "go.etcd.io/bbolt"
@@ -99,10 +98,6 @@ func (s *Sync) setManifest(ctx context.Context, remoteBuf []byte) (*model.Model,
 	md := &dsm.Metadata{
 		UpdatedAt: timestamppb.Now(),
 		Etag:      strconv.FormatUint(h.Sum64(), 10),
-	}
-
-	if err := validator.Metadata(md); err != nil {
-		return nil, err
 	}
 
 	m, err := manifest.Load(bytes.NewReader(remoteBuf))

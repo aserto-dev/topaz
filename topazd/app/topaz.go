@@ -321,6 +321,11 @@ func (e *Topaz) validateConfig() error {
 	for key := range e.Configuration.APIConfig.Services {
 		validKey := false
 
+		if lo.Contains(obsoleteServices, key) {
+			e.Logger.Info().Msgf("SKIPPED obsolete service entry %s", key)
+			continue
+		}
+
 		for _, service := range e.Services {
 			if lo.Contains(service.AvailableServices(), key) {
 				validKey = true
@@ -335,3 +340,5 @@ func (e *Topaz) validateConfig() error {
 
 	return nil
 }
+
+var obsoleteServices = []string{"exporter", "importer"}

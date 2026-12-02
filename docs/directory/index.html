@@ -183,6 +183,10 @@
                 </li>
               
                 <li>
+                  <a href="#aserto.directory.common.v3.Metadata"><span class="badge">M</span>Metadata</a>
+                </li>
+              
+                <li>
                   <a href="#aserto.directory.common.v3.Model"><span class="badge">M</span>Model</a>
                 </li>
               
@@ -220,6 +224,10 @@
           <li>
             <a href="#v3%2fmigrate%2fmigrate.proto">v3/migrate/migrate.proto</a>
             <ul>
+              
+                <li>
+                  <a href="#aserto.directory.migrate.v3.Body33"><span class="badge">M</span>Body33</a>
+                </li>
               
                 <li>
                   <a href="#aserto.directory.migrate.v3.Object33"><span class="badge">M</span>Object33</a>
@@ -516,6 +524,23 @@
                   <td><p>manifest content </p></td>
                 </tr>
               
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.common.v3.Metadata">Metadata</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
                 <tr>
                   <td>updated_at</td>
                   <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
@@ -548,24 +573,10 @@
             <tbody>
               
                 <tr>
-                  <td>model</td>
+                  <td>data</td>
                   <td><a href="#google.protobuf.Struct">google.protobuf.Struct</a></td>
                   <td></td>
                   <td><p>model </p></td>
-                </tr>
-              
-                <tr>
-                  <td>updated_at</td>
-                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
-                  <td></td>
-                  <td><p>last updated timestamp (UTC) </p></td>
-                </tr>
-              
-                <tr>
-                  <td>etag</td>
-                  <td><a href="#string">string</a></td>
-                  <td></td>
-                  <td><p>object instance etag (optional) </p></td>
                 </tr>
               
             </tbody>
@@ -926,6 +937,30 @@
       </div>
       <p></p>
 
+      
+        <h3 id="aserto.directory.migrate.v3.Body33">Body33</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>data</td>
+                  <td><a href="#bytes">bytes</a></td>
+                  <td></td>
+                  <td><p>manifest content </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
       
         <h3 id="aserto.directory.migrate.v3.Object33">Object33</h3>
         <p></p>
@@ -1709,6 +1744,13 @@
                   <td><a href="#aserto.directory.common.v3.Manifest">aserto.directory.common.v3.Manifest</a></td>
                   <td></td>
                   <td><p>manifest </p></td>
+                </tr>
+              
+                <tr>
+                  <td>metadata</td>
+                  <td><a href="#aserto.directory.common.v3.Metadata">aserto.directory.common.v3.Metadata</a></td>
+                  <td></td>
+                  <td><p>metadata </p></td>
                 </tr>
               
             </tbody>
@@ -2820,6 +2862,13 @@
                   <td><a href="#aserto.directory.common.v3.Manifest">aserto.directory.common.v3.Manifest</a></td>
                   <td></td>
                   <td><p>manifest </p></td>
+                </tr>
+              
+                <tr>
+                  <td>metadata</td>
+                  <td><a href="#aserto.directory.common.v3.Metadata">aserto.directory.common.v3.Metadata</a></td>
+                  <td></td>
+                  <td><p>metadata </p></td>
                 </tr>
               
             </tbody>
