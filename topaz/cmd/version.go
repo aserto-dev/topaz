@@ -42,7 +42,7 @@ func (cmd *VersionCmd) Run(ctx context.Context) error {
 
 	if !dc.ImageExists(image) {
 		cc.Con().Warn().Msg("!!! container image %q does not exist locally", image)
-		cc.Con().Msg("!!! run 'topaz install' to download")
+		cc.Con().Msg("!!! run 'topaz update' to download")
 
 		return nil
 	}
