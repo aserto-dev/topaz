@@ -7,7 +7,6 @@ import (
 	"github.com/open-policy-agent/opa/v1/ast"
 	"github.com/open-policy-agent/opa/v1/rego"
 	"github.com/open-policy-agent/opa/v1/types"
-	"google.golang.org/protobuf/proto"
 )
 
 // RegisterEvaluations
@@ -19,6 +18,10 @@ func RegisterEvaluations(fnName string, ac func() (access.AccessClient, error)) 
 			Memoize: true,
 		},
 		func(bctx rego.BuiltinContext, op1 *ast.Term) (*ast.Term, error) {
+			if op1.StringLength() == emptyObjectLen && op1.String() == emptyObjectStr {
+				return evaluationsTemplate()
+			}
+
 			var args access.EvaluationsRequest
 
 			acr, err := ac()
@@ -30,10 +33,6 @@ func RegisterEvaluations(fnName string, ac func() (access.AccessClient, error)) 
 			if err := ast.As(op1.Value, &args); err != nil {
 				builtins.TraceError(&bctx, fnName, err)
 				return nil, err
-			}
-
-			if proto.Equal(&args, &access.EvaluationsRequest{}) {
-				return evaluationsTemplate()
 			}
 
 			resp, err := acr.Evaluations(bctx.Context, &args)
