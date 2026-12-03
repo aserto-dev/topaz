@@ -40,7 +40,7 @@ func RegisterRelations(fnName string, dr func() (reader.ReaderClient, error)) (*
 				return nil, err
 			}
 
-			args.Page = &common.PaginationRequest{Size: paging.MaxPageSize, Token: ""}
+			args.Page = &common.PaginationRequest{Size: paging.DefaultPageSize, Token: ""}
 
 			resp := &reader.GetRelationsResponse{}
 
