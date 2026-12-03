@@ -6,7 +6,7 @@ import (
 
 	dsc "github.com/aserto-dev/topaz/api/directory/v3/common"
 	"github.com/aserto-dev/topaz/internal/azm/graph"
-	"github.com/aserto-dev/topaz/internal/eds/pkg/x"
+	"github.com/aserto-dev/topaz/internal/azm/paging"
 	"github.com/pkg/errors"
 	"github.com/rs/zerolog/log"
 	bolt "go.etcd.io/bbolt"
@@ -58,7 +58,7 @@ func WithKeyFilter(filter []byte) ScanOption {
 }
 
 func NewScanIterator[T any, M Message[T]](ctx context.Context, tx *bolt.Tx, path Path, opts ...ScanOption) (*ScanIterator[T, M], error) {
-	args := &ScanArgs{startToken: nil, keyFilter: nil, pageSize: x.MaxPageSize}
+	args := &ScanArgs{startToken: nil, keyFilter: nil, pageSize: paging.DefaultPageSize}
 	for _, opt := range opts {
 		opt(args)
 	}

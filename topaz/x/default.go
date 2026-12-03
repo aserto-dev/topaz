@@ -7,9 +7,3 @@ const (
 	TopazTmplV33URL string = "https://topaz.sh/assets/templates/templates-v33.json"
 	DefTopazTmplURL string = TopazTmplV33URL
 )
-
-const (
-	MinPaginationSize int32 = 0
-	MaxPaginationSize int32 = 100
-	DefPaginationSize int32 = MaxPaginationSize
-)

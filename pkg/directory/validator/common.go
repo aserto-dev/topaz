@@ -1,20 +1,17 @@
 package validator
 
 import (
-	"errors"
-
 	dsc3 "github.com/aserto-dev/topaz/api/directory/v3/common"
+	"github.com/aserto-dev/topaz/internal/azm/paging"
 )
-
-var ErrPaginationSize = errors.New("pagination size must be >= 1 and <= 100")
 
 func PaginationRequest(msg *dsc3.PaginationRequest) error {
 	if msg == nil {
 		return nil
 	}
 
-	if msg.GetSize() < 1 || msg.GetSize() > 100 {
-		return ErrPaginationSize
+	if err := paging.CheckPageSize(msg.GetSize()); err != nil {
+		return err
 	}
 
 	return nil
