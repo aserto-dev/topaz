@@ -4,8 +4,13 @@ import (
 	"bytes"
 	"encoding/base64"
 	"encoding/gob"
+	"fmt"
+	"net/http"
 
 	"github.com/aserto-dev/topaz/pkg/directory/derr"
+	cerr "github.com/aserto-dev/topaz/pkg/errors"
+
+	"google.golang.org/grpc/codes"
 )
 
 const (
@@ -14,7 +19,7 @@ const (
 	// MinPageSize minimum pagination page size.
 	MinPageSize = int32(1)
 	// MaxPageSize maximum pagination page size.
-	MaxPageSize = int32(100)
+	MaxPageSize = int32(1000)
 	// ServerSetPageSize .
 	ServerSetPageSize = int32(0)
 	// SingleResultSet (INTERNAL USE ONLY).
@@ -22,6 +27,19 @@ const (
 	// TotalsOnlyResultSet .
 	TotalsOnlyResultSet = int32(-2)
 )
+
+var errPaginationSizeMsg string = fmt.Sprintf("pagination size must be >= %d and <= %d, default=%d", MinPageSize, MaxPageSize, DefaultPageSize)
+
+var ErrPaginationSize = cerr.NewAsertoError("E11000", codes.InvalidArgument, http.StatusBadRequest, errPaginationSizeMsg)
+
+// CheckPageSize, used by PaginationRequest validator.
+func CheckPageSize(input int32) error {
+	if input < MinPageSize || input > MaxPageSize {
+		return ErrPaginationSize.Msgf("current=%d", input)
+	}
+
+	return nil
+}
 
 // PageSize validator.
 func PageSize(input int32) int32 {

@@ -8,11 +8,11 @@ import (
 	"github.com/aserto-dev/topaz/api/directory/v3/common"
 	"github.com/aserto-dev/topaz/api/directory/v3/reader"
 	"github.com/aserto-dev/topaz/api/directory/v3/writer"
+	"github.com/aserto-dev/topaz/internal/azm/paging"
 	"github.com/aserto-dev/topaz/topaz/clients"
 	dsc "github.com/aserto-dev/topaz/topaz/clients/directory"
 	"github.com/aserto-dev/topaz/topaz/fflag"
 	"github.com/aserto-dev/topaz/topaz/jsonx"
-	"github.com/aserto-dev/topaz/topaz/x"
 
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
@@ -168,6 +168,6 @@ func (cmd *ListObjectsCmd) Run(ctx context.Context) error {
 func (cmd *ListObjectsCmd) template() proto.Message {
 	return &reader.GetObjectsRequest{
 		ObjectType: "",
-		Page:       &common.PaginationRequest{Size: x.MaxPaginationSize, Token: ""},
+		Page:       &common.PaginationRequest{Size: paging.MaxPageSize, Token: ""},
 	}
 }

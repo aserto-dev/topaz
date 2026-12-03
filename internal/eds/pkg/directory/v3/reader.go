@@ -5,9 +5,9 @@ import (
 
 	dsc "github.com/aserto-dev/topaz/api/directory/v3/common"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
+	"github.com/aserto-dev/topaz/internal/azm/paging"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/ds"
-	"github.com/aserto-dev/topaz/internal/eds/pkg/x"
 	"github.com/aserto-dev/topaz/internal/headers"
 	"github.com/aserto-dev/topaz/pkg/directory/validator"
 
@@ -132,7 +132,7 @@ func (s *Reader) GetObjects(ctx context.Context, req *dsr.GetObjectsRequest) (*d
 	}
 
 	if req.GetPage() == nil {
-		req.Page = &dsc.PaginationRequest{Size: x.MaxPageSize}
+		req.Page = &dsc.PaginationRequest{Size: paging.DefaultPageSize}
 	}
 
 	opts := []bdb.ScanOption{
@@ -241,7 +241,7 @@ func (s *Reader) GetRelations(ctx context.Context, req *dsr.GetRelationsRequest)
 	}
 
 	if req.GetPage() == nil {
-		req.Page = &dsc.PaginationRequest{Size: x.MaxPageSize}
+		req.Page = &dsc.PaginationRequest{Size: paging.DefaultPageSize}
 	}
 
 	getRelations := ds.GetRelations(req)

@@ -5,6 +5,7 @@ import (
 
 	"github.com/aserto-dev/topaz/api/directory/v3/common"
 	"github.com/aserto-dev/topaz/api/directory/v3/reader"
+	"github.com/aserto-dev/topaz/internal/azm/paging"
 	"github.com/aserto-dev/topaz/internal/builtins"
 
 	"github.com/open-policy-agent/opa/v1/ast"
@@ -22,6 +23,10 @@ func RegisterRelations(fnName string, dr func() (reader.ReaderClient, error)) (*
 			Memoize: true,
 		},
 		func(bctx rego.BuiltinContext, op1 *ast.Term) (*ast.Term, error) {
+			if op1.StringLength() == emptyObjectLen && op1.String() == emptyObjectStr {
+				return relationsTemplate()
+			}
+
 			var args reader.GetRelationsRequest
 
 			dsr, err := dr()
@@ -35,11 +40,7 @@ func RegisterRelations(fnName string, dr func() (reader.ReaderClient, error)) (*
 				return nil, err
 			}
 
-			if proto.Equal(&args, &reader.GetRelationsRequest{}) {
-				return relationsTemplate()
-			}
-
-			args.Page = &common.PaginationRequest{Size: builtins.MaxPaginationSize, Token: ""}
+			args.Page = &common.PaginationRequest{Size: paging.MaxPageSize, Token: ""}
 
 			resp := &reader.GetRelationsResponse{}
 

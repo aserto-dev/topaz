@@ -1,13 +1,13 @@
 package az
 
 import (
+	"github.com/aserto-dev/topaz/internal/azm/paging"
 	"github.com/aserto-dev/topaz/internal/builtins"
 	"github.com/authzen/access.go/api/access/v1"
 
 	"github.com/open-policy-agent/opa/v1/ast"
 	"github.com/open-policy-agent/opa/v1/rego"
 	"github.com/open-policy-agent/opa/v1/types"
-	"google.golang.org/protobuf/proto"
 )
 
 // RegisterResourceSearch.
@@ -19,6 +19,10 @@ func RegisterResourceSearch(fnName string, ac func() (access.AccessClient, error
 			Memoize: true,
 		},
 		func(bctx rego.BuiltinContext, op1 *ast.Term) (*ast.Term, error) {
+			if op1.StringLength() == emptyObjectLen && op1.String() == emptyObjectStr {
+				return resourceSearchTemplate()
+			}
+
 			var args access.ResourceSearchRequest
 
 			acr, err := ac()
@@ -30,10 +34,6 @@ func RegisterResourceSearch(fnName string, ac func() (access.AccessClient, error
 			if err := ast.As(op1.Value, &args); err != nil {
 				builtins.TraceError(&bctx, fnName, err)
 				return nil, err
-			}
-
-			if proto.Equal(&args, &access.ResourceSearchRequest{}) {
-				return resourceSearchTemplate()
 			}
 
 			resp, err := acr.ResourceSearch(bctx.Context, &args)
@@ -54,7 +54,7 @@ func resourceSearchTemplate() (*ast.Term, error) {
 		"resource": map[string]any{"type": "", "id": "", "properties": map[string]any{}},
 		"context":  map[string]any{},
 		"page": map[string]any{
-			"limit": defPageLimit,
+			"limit": paging.DefaultPageSize,
 			"token": "",
 		},
 	}

@@ -8,7 +8,8 @@ import (
 )
 
 const (
-	defPageLimit int = 100
+	emptyObjectStr string = "{}"
+	emptyObjectLen int    = len(emptyObjectStr)
 )
 
 // RegisterAccessBuiltins register the AuthZen Access Service built-ins.
