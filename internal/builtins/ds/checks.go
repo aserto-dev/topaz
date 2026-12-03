@@ -12,7 +12,6 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/protojson"
-	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 )
 
@@ -24,6 +23,10 @@ func RegisterChecks(fnName string, dr func() (reader.ReaderClient, error)) (*reg
 			Memoize: true,
 		},
 		func(bctx rego.BuiltinContext, op1 *ast.Term) (*ast.Term, error) {
+			if op1.StringLength() == emptyObjectLen && op1.String() == emptyObjectStr {
+				return checksTemplate()
+			}
+
 			var args reader.ChecksRequest
 
 			dsr, err := dr()
@@ -35,10 +38,6 @@ func RegisterChecks(fnName string, dr func() (reader.ReaderClient, error)) (*reg
 			if err := ast.As(op1.Value, &args); err != nil {
 				builtins.TraceError(&bctx, fnName, err)
 				return nil, err
-			}
-
-			if proto.Equal(&args, &reader.ChecksRequest{}) {
-				return checksTemplate()
 			}
 
 			if args.GetDefault() == nil {

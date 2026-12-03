@@ -20,6 +20,10 @@ func RegisterIdentity(fnName string, dr func() (reader.ReaderClient, error)) (*r
 			Memoize: true,
 		},
 		func(bctx rego.BuiltinContext, op1 *ast.Term) (*ast.Term, error) {
+			if op1.StringLength() == emptyObjectLen && op1.String() == emptyObjectStr {
+				return identityTemplate()
+			}
+
 			var args struct {
 				ID string `json:"id"`
 			}
@@ -33,10 +37,6 @@ func RegisterIdentity(fnName string, dr func() (reader.ReaderClient, error)) (*r
 			if err := ast.As(op1.Value, &args); err != nil {
 				builtins.TraceError(&bctx, fnName, err)
 				return nil, err
-			}
-
-			if args.ID == "" {
-				return identityTemplate()
 			}
 
 			user, err := directory.ResolveIdentity(bctx.Context, dsr, args.ID)

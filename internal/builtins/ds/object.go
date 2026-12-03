@@ -12,7 +12,6 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/protojson"
-	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 )
 
@@ -24,6 +23,10 @@ func RegisterObject(fnName string, dr func() (reader.ReaderClient, error)) (*reg
 			Memoize: true,
 		},
 		func(bctx rego.BuiltinContext, op1 *ast.Term) (*ast.Term, error) {
+			if op1.StringLength() == emptyObjectLen && op1.String() == emptyObjectStr {
+				return objectTemplate()
+			}
+
 			var (
 				args struct {
 					ObjectType    string `json:"object_type,omitempty"` // v3 object_type
@@ -48,10 +51,6 @@ func RegisterObject(fnName string, dr func() (reader.ReaderClient, error)) (*reg
 				ObjectType:    args.ObjectType,
 				ObjectId:      args.ObjectID,
 				WithRelations: args.WithRelations,
-			}
-
-			if proto.Equal(req, &reader.GetObjectRequest{}) {
-				return objectTemplate()
 			}
 
 			resp, err := dsr.GetObject(bctx.Context, req)

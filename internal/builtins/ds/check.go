@@ -7,7 +7,6 @@ import (
 	"github.com/open-policy-agent/opa/v1/ast"
 	"github.com/open-policy-agent/opa/v1/rego"
 	"github.com/open-policy-agent/opa/v1/types"
-	"google.golang.org/protobuf/proto"
 )
 
 // RegisterCheck - ds.check.
@@ -18,6 +17,10 @@ func RegisterCheck(fnName string, dr func() (reader.ReaderClient, error)) (*rego
 			Memoize: true,
 		},
 		func(bctx rego.BuiltinContext, op1 *ast.Term) (*ast.Term, error) {
+			if op1.StringLength() == emptyObjectLen && op1.String() == emptyObjectStr {
+				return checkTemplate()
+			}
+
 			var args reader.CheckRequest
 
 			dsr, err := dr()
@@ -31,7 +34,7 @@ func RegisterCheck(fnName string, dr func() (reader.ReaderClient, error)) (*rego
 				return nil, err
 			}
 
-			if proto.Equal(&args, &reader.CheckRequest{}) {
+			if op1.StringLength() == emptyObjectLen && op1.String() == emptyObjectStr {
 				return checkTemplate()
 			}
 

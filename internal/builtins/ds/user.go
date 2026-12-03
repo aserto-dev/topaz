@@ -23,6 +23,10 @@ func RegisterUser(fnName string, dr func() (reader.ReaderClient, error)) (*rego.
 			Memoize: true,
 		},
 		func(bctx rego.BuiltinContext, op1 *ast.Term) (*ast.Term, error) {
+			if op1.StringLength() == emptyObjectLen && op1.String() == emptyObjectStr {
+				return userTemplate()
+			}
+
 			var args struct {
 				ID string `json:"id"`
 			}
@@ -35,10 +39,6 @@ func RegisterUser(fnName string, dr func() (reader.ReaderClient, error)) (*rego.
 
 			if err := ast.As(op1.Value, &args); err != nil {
 				return nil, err
-			}
-
-			if args.ID == "" {
-				return userTemplate()
 			}
 
 			resp, err := dsr.GetObject(bctx.Context, &reader.GetObjectRequest{

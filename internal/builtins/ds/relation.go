@@ -22,6 +22,10 @@ func RegisterRelation(fnName string, dr func() (reader.ReaderClient, error)) (*r
 			Memoize: true,
 		},
 		func(bctx rego.BuiltinContext, op1 *ast.Term) (*ast.Term, error) {
+			if op1.StringLength() == emptyObjectLen && op1.String() == emptyObjectStr {
+				return relationTemplate()
+			}
+
 			var args reader.GetRelationRequest
 
 			dsr, err := dr()
@@ -33,10 +37,6 @@ func RegisterRelation(fnName string, dr func() (reader.ReaderClient, error)) (*r
 			if err := ast.As(op1.Value, &args); err != nil {
 				builtins.TraceError(&bctx, fnName, err)
 				return nil, err
-			}
-
-			if proto.Equal(&args, &reader.GetRelationRequest{}) {
-				return relationTemplate()
 			}
 
 			resp, err := dsr.GetRelation(bctx.Context, &args)

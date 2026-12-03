@@ -9,7 +9,6 @@ import (
 	"github.com/open-policy-agent/opa/v1/ast"
 	"github.com/open-policy-agent/opa/v1/rego"
 	"github.com/open-policy-agent/opa/v1/types"
-	"google.golang.org/protobuf/proto"
 )
 
 // RegisterGraph - ds.graph.
@@ -20,6 +19,10 @@ func RegisterGraph(fnName string, dr func() (reader.ReaderClient, error)) (*rego
 			Memoize: true,
 		},
 		func(bctx rego.BuiltinContext, op1 *ast.Term) (*ast.Term, error) {
+			if op1.StringLength() == emptyObjectLen && op1.String() == emptyObjectStr {
+				return graphTemplate()
+			}
+
 			var args reader.GetGraphRequest
 
 			dsr, err := dr()
@@ -31,10 +34,6 @@ func RegisterGraph(fnName string, dr func() (reader.ReaderClient, error)) (*rego
 			if err := ast.As(op1.Value, &args); err != nil {
 				builtins.TraceError(&bctx, fnName, err)
 				return nil, err
-			}
-
-			if proto.Equal(&args, &reader.GetGraphRequest{}) {
-				return graphTemplate()
 			}
 
 			resp, err := dsr.GetGraph(bctx.Context, &args)

@@ -7,6 +7,11 @@ import (
 	"github.com/open-policy-agent/opa/v1/rego"
 )
 
+const (
+	emptyObjectStr string = "{}"
+	emptyObjectLen int    = len(emptyObjectStr)
+)
+
 // RegisterDirectoryBuiltins register Topaz Directory Service builtins.
 func RegisterDirectoryBuiltins(dsClient func() (reader.ReaderClient, error)) {
 	rego.RegisterBuiltin1(RegisterObject(builtins.DSObject, dsClient))
