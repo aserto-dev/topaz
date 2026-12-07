@@ -5,7 +5,6 @@ package aserto.directory.writer.v3;
 import "google/api/annotations.proto";
 import "google/api/field_behavior.proto";
 import "google/protobuf/empty.proto";
-import "google/rpc/status.proto";
 import "protoc-gen-openapiv3/options/annotations.proto";
 import "v3/common/common.proto";
 
@@ -356,12 +355,6 @@ message BatchWriteResponse {
     // delete relation message
     DeleteRelationResponse delete_relation = 4 [
       json_name = "delete_relation",
-      (google.api.field_behavior) = OPTIONAL,
-      deprecated = false
-    ];
-    // error
-    google.rpc.Status error = 20 [
-      json_name = "error",
       (google.api.field_behavior) = OPTIONAL,
       deprecated = false
     ];

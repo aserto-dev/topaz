@@ -9,7 +9,6 @@ import (
 	common "github.com/aserto-dev/topaz/api/directory/v3/common"
 	protohelpers "github.com/planetscale/vtprotobuf/protohelpers"
 	emptypb1 "github.com/planetscale/vtprotobuf/types/known/emptypb"
-	status "google.golang.org/genproto/googleapis/rpc/status"
 	proto "google.golang.org/protobuf/proto"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
@@ -323,21 +322,6 @@ func (m *BatchWriteResponse_DeleteRelation) CloneVT() isBatchWriteResponse_Msg {
 	}
 	r := new(BatchWriteResponse_DeleteRelation)
 	r.DeleteRelation = m.DeleteRelation.CloneVT()
-	return r
-}
-
-func (m *BatchWriteResponse_Error) CloneVT() isBatchWriteResponse_Msg {
-	if m == nil {
-		return (*BatchWriteResponse_Error)(nil)
-	}
-	r := new(BatchWriteResponse_Error)
-	if rhs := m.Error; rhs != nil {
-		if vtpb, ok := interface{}(rhs).(interface{ CloneVT() *status.Status }); ok {
-			r.Error = vtpb.CloneVT()
-		} else {
-			r.Error = proto.Clone(rhs).(*status.Status)
-		}
-	}
 	return r
 }
 
@@ -830,35 +814,6 @@ func (this *BatchWriteResponse_DeleteRelation) EqualVT(thatIface isBatchWriteRes
 			q = &DeleteRelationResponse{}
 		}
 		if !p.EqualVT(q) {
-			return false
-		}
-	}
-	return true
-}
-
-func (this *BatchWriteResponse_Error) EqualVT(thatIface isBatchWriteResponse_Msg) bool {
-	that, ok := thatIface.(*BatchWriteResponse_Error)
-	if !ok {
-		return false
-	}
-	if this == that {
-		return true
-	}
-	if this == nil && that != nil || this != nil && that == nil {
-		return false
-	}
-	if p, q := this.Error, that.Error; p != q {
-		if p == nil {
-			p = &status.Status{}
-		}
-		if q == nil {
-			q = &status.Status{}
-		}
-		if equal, ok := interface{}(p).(interface{ EqualVT(*status.Status) bool }); ok {
-			if !equal.EqualVT(q) {
-				return false
-			}
-		} else if !proto.Equal(p, q) {
 			return false
 		}
 	}
@@ -1581,39 +1536,6 @@ func (m *BatchWriteResponse_DeleteRelation) MarshalToSizedBufferVT(dAtA []byte) 
 	}
 	return len(dAtA) - i, nil
 }
-func (m *BatchWriteResponse_Error) MarshalToVT(dAtA []byte) (int, error) {
-	size := m.SizeVT()
-	return m.MarshalToSizedBufferVT(dAtA[:size])
-}
-
-func (m *BatchWriteResponse_Error) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
-	i := len(dAtA)
-	if m.Error != nil {
-		if vtmsg, ok := interface{}(m.Error).(interface {
-			MarshalToSizedBufferVT([]byte) (int, error)
-		}); ok {
-			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
-			if err != nil {
-				return 0, err
-			}
-			i -= size
-			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
-		} else {
-			encoded, err := proto.Marshal(m.Error)
-			if err != nil {
-				return 0, err
-			}
-			i -= len(encoded)
-			copy(dAtA[i:], encoded)
-			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
-		}
-		i--
-		dAtA[i] = 0x1
-		i--
-		dAtA[i] = 0xa2
-	}
-	return len(dAtA) - i, nil
-}
 func (m *SetObjectRequest) SizeVT() (n int) {
 	if m == nil {
 		return 0
@@ -1904,24 +1826,6 @@ func (m *BatchWriteResponse_DeleteRelation) SizeVT() (n int) {
 	if m.DeleteRelation != nil {
 		l = m.DeleteRelation.SizeVT()
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
-	}
-	return n
-}
-func (m *BatchWriteResponse_Error) SizeVT() (n int) {
-	if m == nil {
-		return 0
-	}
-	var l int
-	_ = l
-	if m.Error != nil {
-		if size, ok := interface{}(m.Error).(interface {
-			SizeVT() int
-		}); ok {
-			l = size.SizeVT()
-		} else {
-			l = proto.Size(m.Error)
-		}
-		n += 2 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	return n
 }
@@ -3401,63 +3305,6 @@ func (m *BatchWriteResponse) UnmarshalVT(dAtA []byte) error {
 					return err
 				}
 				m.Msg = &BatchWriteResponse_DeleteRelation{DeleteRelation: v}
-			}
-			iNdEx = postIndex
-		case 20:
-			if wireType != 2 {
-				return fmt.Errorf("proto: wrong wireType = %d for field Error", wireType)
-			}
-			var msglen int
-			for shift := uint(0); ; shift += 7 {
-				if shift >= 64 {
-					return protohelpers.ErrIntOverflow
-				}
-				if iNdEx >= l {
-					return io.ErrUnexpectedEOF
-				}
-				b := dAtA[iNdEx]
-				iNdEx++
-				msglen |= int(b&0x7F) << shift
-				if b < 0x80 {
-					break
-				}
-			}
-			if msglen < 0 {
-				return protohelpers.ErrInvalidLength
-			}
-			postIndex := iNdEx + msglen
-			if postIndex < 0 {
-				return protohelpers.ErrInvalidLength
-			}
-			if postIndex > l {
-				return io.ErrUnexpectedEOF
-			}
-			if oneof, ok := m.Msg.(*BatchWriteResponse_Error); ok {
-				if unmarshal, ok := interface{}(oneof.Error).(interface {
-					UnmarshalVT([]byte) error
-				}); ok {
-					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-						return err
-					}
-				} else {
-					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], oneof.Error); err != nil {
-						return err
-					}
-				}
-			} else {
-				v := &status.Status{}
-				if unmarshal, ok := interface{}(v).(interface {
-					UnmarshalVT([]byte) error
-				}); ok {
-					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-						return err
-					}
-				} else {
-					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], v); err != nil {
-						return err
-					}
-				}
-				m.Msg = &BatchWriteResponse_Error{Error: v}
 			}
 			iNdEx = postIndex
 		default:

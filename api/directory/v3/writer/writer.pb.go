@@ -10,7 +10,6 @@ import (
 	common "github.com/aserto-dev/topaz/api/directory/v3/common"
 	_ "github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv3/options"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
-	status "google.golang.org/genproto/googleapis/rpc/status"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
@@ -671,7 +670,6 @@ type BatchWriteResponse struct {
 	//	*BatchWriteResponse_DeleteObject
 	//	*BatchWriteResponse_SetRelation
 	//	*BatchWriteResponse_DeleteRelation
-	//	*BatchWriteResponse_Error
 	Msg           isBatchWriteResponse_Msg `protobuf_oneof:"msg"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -750,15 +748,6 @@ func (x *BatchWriteResponse) GetDeleteRelation() *DeleteRelationResponse {
 	return nil
 }
 
-func (x *BatchWriteResponse) GetError() *status.Status {
-	if x != nil {
-		if x, ok := x.Msg.(*BatchWriteResponse_Error); ok {
-			return x.Error
-		}
-	}
-	return nil
-}
-
 type isBatchWriteResponse_Msg interface {
 	isBatchWriteResponse_Msg()
 }
@@ -783,11 +772,6 @@ type BatchWriteResponse_DeleteRelation struct {
 	DeleteRelation *DeleteRelationResponse `protobuf:"bytes,4,opt,name=delete_relation,proto3,oneof"`
 }
 
-type BatchWriteResponse_Error struct {
-	// error
-	Error *status.Status `protobuf:"bytes,20,opt,name=error,proto3,oneof"`
-}
-
 func (*BatchWriteResponse_SetObject) isBatchWriteResponse_Msg() {}
 
 func (*BatchWriteResponse_DeleteObject) isBatchWriteResponse_Msg() {}
@@ -796,13 +780,11 @@ func (*BatchWriteResponse_SetRelation) isBatchWriteResponse_Msg() {}
 
 func (*BatchWriteResponse_DeleteRelation) isBatchWriteResponse_Msg() {}
 
-func (*BatchWriteResponse_Error) isBatchWriteResponse_Msg() {}
-
 var File_v3_writer_writer_proto protoreflect.FileDescriptor
 
 const file_v3_writer_writer_proto_rawDesc = "" +
 	"\n" +
-	"\x16v3/writer/writer.proto\x12\x1aaserto.directory.writer.v3\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17google/rpc/status.proto\x1a.protoc-gen-openapiv3/options/annotations.proto\x1a\x16v3/common/common.proto\"V\n" +
+	"\x16v3/writer/writer.proto\x12\x1aaserto.directory.writer.v3\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a.protoc-gen-openapiv3/options/annotations.proto\x1a\x16v3/common/common.proto\"V\n" +
 	"\x10SetObjectRequest\x12B\n" +
 	"\x06object\x18\x01 \x01(\v2\".aserto.directory.common.v3.ObjectB\x06\xe2A\x01\x02\x18\x00R\x06object\"W\n" +
 	"\x11SetObjectResponse\x12B\n" +
@@ -839,15 +821,14 @@ const file_v3_writer_writer_proto_rawDesc = "" +
 	"\x0fdelete_relation\x18\x04 \x01(\v2..aserto.directory.common.v3.RelationIdentifierB\x06\xe2A\x01\x01\x18\x00H\x00R\x0fdelete_relationB\x05\n" +
 	"\x03msg\"e\n" +
 	"\rBatchResponse\x12T\n" +
-	"\tresponses\x18\x01 \x03(\v2..aserto.directory.writer.v3.BatchWriteResponseB\x06\xe2A\x01\x03\x18\x00R\tresponses\"\xbb\x03\n" +
+	"\tresponses\x18\x01 \x03(\v2..aserto.directory.writer.v3.BatchWriteResponseB\x06\xe2A\x01\x03\x18\x00R\tresponses\"\x87\x03\n" +
 	"\x12BatchWriteResponse\x12L\n" +
 	"\n" +
 	"set_object\x18\x01 \x01(\v2\".aserto.directory.common.v3.ObjectB\x06\xe2A\x01\x01\x18\x00H\x00R\n" +
 	"set_object\x12`\n" +
 	"\rdelete_object\x18\x02 \x01(\v20.aserto.directory.writer.v3.DeleteObjectResponseB\x06\xe2A\x01\x01\x18\x00H\x00R\rdelete_object\x12R\n" +
 	"\fset_relation\x18\x03 \x01(\v2$.aserto.directory.common.v3.RelationB\x06\xe2A\x01\x01\x18\x00H\x00R\fset_relation\x12f\n" +
-	"\x0fdelete_relation\x18\x04 \x01(\v22.aserto.directory.writer.v3.DeleteRelationResponseB\x06\xe2A\x01\x01\x18\x00H\x00R\x0fdelete_relation\x122\n" +
-	"\x05error\x18\x14 \x01(\v2\x12.google.rpc.StatusB\x06\xe2A\x01\x01\x18\x00H\x00R\x05errorB\x05\n" +
+	"\x0fdelete_relation\x18\x04 \x01(\v22.aserto.directory.writer.v3.DeleteRelationResponseB\x06\xe2A\x01\x01\x18\x00H\x00R\x0fdelete_relationB\x05\n" +
 	"\x03msg2\xd9\t\n" +
 	"\x06Writer\x12\xe4\x01\n" +
 	"\tSetObject\x12,.aserto.directory.writer.v3.SetObjectRequest\x1a-.aserto.directory.writer.v3.SetObjectResponse\"z\xfaPQ\n" +
@@ -926,7 +907,6 @@ var file_v3_writer_writer_proto_goTypes = []any{
 	(*common.Relation)(nil),           // 14: aserto.directory.common.v3.Relation
 	(*common.ObjectIdentifier)(nil),   // 15: aserto.directory.common.v3.ObjectIdentifier
 	(*common.RelationIdentifier)(nil), // 16: aserto.directory.common.v3.RelationIdentifier
-	(*status.Status)(nil),             // 17: google.rpc.Status
 }
 var file_v3_writer_writer_proto_depIdxs = []int32{
 	12, // 0: aserto.directory.writer.v3.SetObjectRequest.object:type_name -> aserto.directory.common.v3.Object
@@ -945,22 +925,21 @@ var file_v3_writer_writer_proto_depIdxs = []int32{
 	3,  // 13: aserto.directory.writer.v3.BatchWriteResponse.delete_object:type_name -> aserto.directory.writer.v3.DeleteObjectResponse
 	14, // 14: aserto.directory.writer.v3.BatchWriteResponse.set_relation:type_name -> aserto.directory.common.v3.Relation
 	7,  // 15: aserto.directory.writer.v3.BatchWriteResponse.delete_relation:type_name -> aserto.directory.writer.v3.DeleteRelationResponse
-	17, // 16: aserto.directory.writer.v3.BatchWriteResponse.error:type_name -> google.rpc.Status
-	0,  // 17: aserto.directory.writer.v3.Writer.SetObject:input_type -> aserto.directory.writer.v3.SetObjectRequest
-	2,  // 18: aserto.directory.writer.v3.Writer.DeleteObject:input_type -> aserto.directory.writer.v3.DeleteObjectRequest
-	4,  // 19: aserto.directory.writer.v3.Writer.SetRelation:input_type -> aserto.directory.writer.v3.SetRelationRequest
-	6,  // 20: aserto.directory.writer.v3.Writer.DeleteRelation:input_type -> aserto.directory.writer.v3.DeleteRelationRequest
-	8,  // 21: aserto.directory.writer.v3.Writer.Batch:input_type -> aserto.directory.writer.v3.BatchRequest
-	1,  // 22: aserto.directory.writer.v3.Writer.SetObject:output_type -> aserto.directory.writer.v3.SetObjectResponse
-	3,  // 23: aserto.directory.writer.v3.Writer.DeleteObject:output_type -> aserto.directory.writer.v3.DeleteObjectResponse
-	5,  // 24: aserto.directory.writer.v3.Writer.SetRelation:output_type -> aserto.directory.writer.v3.SetRelationResponse
-	7,  // 25: aserto.directory.writer.v3.Writer.DeleteRelation:output_type -> aserto.directory.writer.v3.DeleteRelationResponse
-	10, // 26: aserto.directory.writer.v3.Writer.Batch:output_type -> aserto.directory.writer.v3.BatchResponse
-	22, // [22:27] is the sub-list for method output_type
-	17, // [17:22] is the sub-list for method input_type
-	17, // [17:17] is the sub-list for extension type_name
-	17, // [17:17] is the sub-list for extension extendee
-	0,  // [0:17] is the sub-list for field type_name
+	0,  // 16: aserto.directory.writer.v3.Writer.SetObject:input_type -> aserto.directory.writer.v3.SetObjectRequest
+	2,  // 17: aserto.directory.writer.v3.Writer.DeleteObject:input_type -> aserto.directory.writer.v3.DeleteObjectRequest
+	4,  // 18: aserto.directory.writer.v3.Writer.SetRelation:input_type -> aserto.directory.writer.v3.SetRelationRequest
+	6,  // 19: aserto.directory.writer.v3.Writer.DeleteRelation:input_type -> aserto.directory.writer.v3.DeleteRelationRequest
+	8,  // 20: aserto.directory.writer.v3.Writer.Batch:input_type -> aserto.directory.writer.v3.BatchRequest
+	1,  // 21: aserto.directory.writer.v3.Writer.SetObject:output_type -> aserto.directory.writer.v3.SetObjectResponse
+	3,  // 22: aserto.directory.writer.v3.Writer.DeleteObject:output_type -> aserto.directory.writer.v3.DeleteObjectResponse
+	5,  // 23: aserto.directory.writer.v3.Writer.SetRelation:output_type -> aserto.directory.writer.v3.SetRelationResponse
+	7,  // 24: aserto.directory.writer.v3.Writer.DeleteRelation:output_type -> aserto.directory.writer.v3.DeleteRelationResponse
+	10, // 25: aserto.directory.writer.v3.Writer.Batch:output_type -> aserto.directory.writer.v3.BatchResponse
+	21, // [21:26] is the sub-list for method output_type
+	16, // [16:21] is the sub-list for method input_type
+	16, // [16:16] is the sub-list for extension type_name
+	16, // [16:16] is the sub-list for extension extendee
+	0,  // [0:16] is the sub-list for field type_name
 }
 
 func init() { file_v3_writer_writer_proto_init() }
@@ -979,7 +958,6 @@ func file_v3_writer_writer_proto_init() {
 		(*BatchWriteResponse_DeleteObject)(nil),
 		(*BatchWriteResponse_SetRelation)(nil),
 		(*BatchWriteResponse_DeleteRelation)(nil),
-		(*BatchWriteResponse_Error)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

@@ -1255,7 +1255,6 @@ Relation identifier
 | delete_object | [DeleteObjectResponse](#aserto-directory-writer-v3-DeleteObjectResponse) |  | delete object message |
 | set_relation | [aserto.directory.common.v3.Relation](#aserto-directory-common-v3-Relation) |  | set relation message |
 | delete_relation | [DeleteRelationResponse](#aserto-directory-writer-v3-DeleteRelationResponse) |  | delete relation message |
-| error | [google.rpc.Status](#google-rpc-Status) |  | error |
 
 
 
