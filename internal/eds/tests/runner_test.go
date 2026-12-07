@@ -205,6 +205,14 @@ func runTestCase(ctx context.Context, t *testing.T, tc *TestCase) func(proto.Mes
 		resp, err := client.V3.Reader.GetObject(ctx, req)
 		return tc.Checks(t, resp, err)
 
+	// case *dsr.GetObjectsRequest:
+	// 	resp, err := client.V3.Reader.GetObjects(ctx, req) //nolint:staticcheck // deprecated
+	// 	return tc.Checks(t, resp, err)
+
+	case *dsr.ListObjectsRequest:
+		resp, err := client.V3.Reader.ListObjects(ctx, req)
+		return tc.Checks(t, resp, err)
+
 	case *dsw.SetObjectRequest:
 		resp, err := client.V3.Writer.SetObject(ctx, req)
 		return tc.Checks(t, resp, err)
@@ -225,8 +233,12 @@ func runTestCase(ctx context.Context, t *testing.T, tc *TestCase) func(proto.Mes
 		resp, err := client.V3.Writer.DeleteRelation(ctx, req)
 		return tc.Checks(t, resp, err)
 
-	case *dsr.GetRelationsRequest:
-		resp, err := client.V3.Reader.GetRelations(ctx, req)
+	// case *dsr.GetRelationsRequest:
+	// 	resp, err := client.V3.Reader.GetRelations(ctx, req) //nolint:staticcheck // deprecated
+	// 	return tc.Checks(t, resp, err)
+
+	case *dsr.ListRelationsRequest:
+		resp, err := client.V3.Reader.ListRelations(ctx, req)
 		return tc.Checks(t, resp, err)
 	}
 

@@ -78,12 +78,28 @@ func GetObjectsRequest(msg *dsr3.GetObjectsRequest) error {
 	return nil
 }
 
-func GetObjectManyRequest(msg *dsr3.GetObjectManyRequest) error {
-	if msg == nil || msg.GetParam() == nil || len(msg.GetParam()) == 0 {
+func ListObjectsRequest(msg *dsr3.ListObjectsRequest) error {
+	if msg == nil {
 		return nil
 	}
 
-	for _, oid := range msg.GetParam() {
+	if err := TypeIdentifier(fieldObjectType, msg.GetObjectType()); err != nil {
+		return err
+	}
+
+	if err := PaginationRequest(msg.GetPage()); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func GetObjectManyRequest(msg *dsr3.GetObjectManyRequest) error {
+	if msg == nil || msg.GetParam() == nil || len(msg.GetParam()) == 0 { //nolint: staticcheck // deprecated
+		return nil
+	}
+
+	for _, oid := range msg.GetParam() { //nolint: staticcheck // deprecated
 		if err := ObjectIdentifier(oid); err != nil {
 			return err
 		}

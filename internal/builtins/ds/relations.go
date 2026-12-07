@@ -27,7 +27,7 @@ func RegisterRelations(fnName string, dr func() (reader.ReaderClient, error)) (*
 				return relationsTemplate()
 			}
 
-			var args reader.GetRelationsRequest
+			var args reader.ListRelationsRequest
 
 			dsr, err := dr()
 			if err != nil {
@@ -42,10 +42,10 @@ func RegisterRelations(fnName string, dr func() (reader.ReaderClient, error)) (*
 
 			args.Page = &common.PaginationRequest{Size: paging.DefaultPageSize, Token: ""}
 
-			resp := &reader.GetRelationsResponse{}
+			resp := &reader.ListRelationsResponse{}
 
 			for {
-				r, err := dsr.GetRelations(bctx.Context, &args)
+				r, err := dsr.ListRelations(bctx.Context, &args)
 				if err != nil {
 					builtins.TraceError(&bctx, fnName, err)
 					return nil, err

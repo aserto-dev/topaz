@@ -66,6 +66,22 @@ func GetRelations(i *dsr3.GetRelationsRequest) *SafeRelations {
 	}
 }
 
+func ListRelations(i *dsr3.ListRelationsRequest) *SafeRelations {
+	return &SafeRelations{
+		&SafeRelation{
+			RelationIdentifier: &dsc3.RelationIdentifier{
+				ObjectType:      i.GetObjectType(),
+				ObjectId:        i.GetObjectId(),
+				Relation:        i.GetRelation(),
+				SubjectType:     i.GetSubjectType(),
+				SubjectId:       i.GetSubjectId(),
+				SubjectRelation: i.GetSubjectRelation(),
+			},
+			HasSubjectRelation: i.GetSubjectRelation() != "" || i.GetWithEmptySubjectRelation(),
+		},
+	}
+}
+
 func (i *SafeRelation) Object() *dsc3.ObjectIdentifier {
 	return &dsc3.ObjectIdentifier{
 		ObjectType: i.GetObjectType(),

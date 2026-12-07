@@ -101,14 +101,14 @@ func (s *Reader) GetObjectMany(ctx context.Context, req *dsr.GetObjectManyReques
 	}
 
 	// validate all object identifiers first.
-	for _, i := range req.GetParam() {
+	for _, i := range req.GetParam() { //nolint: staticcheck // deprecated
 		if err := ds.ObjectIdentifier(i).Validate(s.store.MC()); err != nil {
 			return resp, err
 		}
 	}
 
 	err := s.store.DB().View(func(tx *bolt.Tx) error {
-		for _, i := range req.GetParam() {
+		for _, i := range req.GetParam() { //nolint: staticcheck // deprecated
 			obj, err := bdb.Get[dsc.Object](ctx, tx, bdb.ObjectsPath, ds.ObjectIdentifier(i).Key())
 			if err != nil {
 				return err
@@ -123,11 +123,61 @@ func (s *Reader) GetObjectMany(ctx context.Context, req *dsr.GetObjectManyReques
 	return resp, err
 }
 
-// GetObjects, gets (all) object instances, optionally filtered by object type, as a paginated array of objects.
+// GetObjects, returns all object instances, optionally filtered by object type, paginated as an array of objects. (DEPRECATED)
+//
+//nolint:dupl // deprecated by ListObjects
 func (s *Reader) GetObjects(ctx context.Context, req *dsr.GetObjectsRequest) (*dsr.GetObjectsResponse, error) {
 	resp := &dsr.GetObjectsResponse{Results: []*dsc.Object{}, Page: &dsc.PaginationResponse{}}
 
 	if err := validator.GetObjectsRequest(req); err != nil {
+		return resp, err
+	}
+
+	if req.GetPage() == nil {
+		req.Page = &dsc.PaginationRequest{Size: paging.DefaultPageSize}
+	}
+
+	opts := []bdb.ScanOption{
+		bdb.WithPageSize(req.GetPage().GetSize()),
+		bdb.WithPageToken(req.GetPage().GetToken()),
+	}
+
+	if req.GetObjectType() != "" {
+		oid := ds.ObjectIdentifier(&dsc.ObjectIdentifier{ObjectType: req.GetObjectType()})
+		if err := ds.ObjectSelector(oid.ObjectIdentifier).Validate(s.store.MC()); err != nil {
+			return resp, err
+		}
+
+		opts = append(opts, bdb.WithKeyFilter(oid.Key()))
+	}
+
+	err := s.store.DB().View(func(tx *bolt.Tx) error {
+		iter, err := bdb.NewPageIterator[dsc.Object](ctx, tx, bdb.ObjectsPath, opts...)
+		if err != nil {
+			return err
+		}
+
+		iter.Next()
+
+		resp.Results = lo.Map(iter.Value(), func(x *dsc.Object, _ int) *dsc.Object {
+			return ds.PatchObjectRead(x)
+		})
+
+		resp.Page = &dsc.PaginationResponse{NextToken: iter.NextToken()}
+
+		return nil
+	})
+
+	return resp, err
+}
+
+// ListObjects, returns all object instances, optionally filtered by object type, paginated as an array of objects.
+//
+//nolint:dupl // dup of deprecated GetObjects
+func (s *Reader) ListObjects(ctx context.Context, req *dsr.ListObjectsRequest) (*dsr.ListObjectsResponse, error) {
+	resp := &dsr.ListObjectsResponse{Results: []*dsc.Object{}, Page: &dsc.PaginationResponse{}}
+
+	if err := validator.ListObjectsRequest(req); err != nil {
 		return resp, err
 	}
 
@@ -229,6 +279,8 @@ func (s *Reader) GetRelation(ctx context.Context, req *dsr.GetRelationRequest) (
 }
 
 // GetRelations, gets paginated set of relation instances based on subject, relation, object filter.
+//
+//nolint:dupl // replaced by ListRelations in v4
 func (s *Reader) GetRelations(ctx context.Context, req *dsr.GetRelationsRequest) (*dsr.GetRelationsResponse, error) {
 	resp := &dsr.GetRelationsResponse{
 		Results: []*dsc.Relation{},
@@ -245,6 +297,69 @@ func (s *Reader) GetRelations(ctx context.Context, req *dsr.GetRelationsRequest)
 	}
 
 	getRelations := ds.GetRelations(req)
+	if err := getRelations.Validate(s.store.MC()); err != nil {
+		return resp, err
+	}
+
+	keyFilter := ds.RelationIdentifierBuffer()
+	defer ds.ReturnRelationIdentifierBuffer(keyFilter)
+
+	path, valueFilter := getRelations.RelationValueFilter(keyFilter)
+
+	opts := []bdb.ScanOption{
+		bdb.WithPageToken(req.GetPage().GetToken()),
+		bdb.WithKeyFilter(keyFilter.Bytes()),
+	}
+
+	err := s.store.DB().View(func(tx *bolt.Tx) error {
+		iter, err := bdb.NewScanIterator[dsc.Relation](ctx, tx, path, opts...)
+		if err != nil {
+			return err
+		}
+
+		for iter.Next() {
+			if !valueFilter(iter.Value()) {
+				continue
+			}
+
+			resp.Results = append(resp.GetResults(), iter.Value())
+
+			if int64(req.GetPage().GetSize()) == int64(len(resp.GetResults())) {
+				if iter.Next() {
+					resp.Page.NextToken = iter.Key()
+				}
+
+				break
+			}
+		}
+
+		if req.GetWithObjects() {
+			resp.Objects = s.getWithObjects(ctx, tx, resp.GetResults())
+		}
+
+		return nil
+	})
+
+	return resp, err
+}
+
+//nolint:dupl // replacing GetRelations in v4.
+func (s *Reader) ListRelations(ctx context.Context, req *dsr.ListRelationsRequest) (*dsr.ListRelationsResponse, error) {
+	resp := &dsr.ListRelationsResponse{
+		Results: []*dsc.Relation{},
+		Objects: map[string]*dsc.Object{},
+		Page:    &dsc.PaginationResponse{},
+	}
+
+	if err := validator.ListRelationsRequest(req); err != nil {
+		return resp, err
+	}
+
+	if req.GetPage() == nil {
+		req.Page = &dsc.PaginationRequest{Size: paging.DefaultPageSize}
+	}
+
+	getRelations := ds.ListRelations(req)
 	if err := getRelations.Validate(s.store.MC()); err != nil {
 		return resp, err
 	}
@@ -390,6 +505,56 @@ func (s *Reader) GetGraph(ctx context.Context, req *dsr.GetGraphRequest) (*dsr.G
 	})
 
 	return resp, err
+}
+
+// Batch read requests.
+func (s *Reader) Batch(ctx context.Context, req *dsr.BatchRequest) (*dsr.BatchResponse, error) {
+	// allocate responses.
+	resp := &dsr.BatchResponse{Responses: []*dsr.BatchReadResponse{}}
+	resp.Responses = make([]*dsr.BatchReadResponse, len(req.GetRequests()))
+
+	// per message type:
+	// #1 validate request identifier against model.
+	// #2 execute request.
+	// #3 set response in responses array slot of the request.
+	err := s.store.DB().View(func(tx *bolt.Tx) error {
+		for i, r := range req.GetRequests() {
+			switch m := r.GetMsg().(type) {
+			case *dsr.BatchReadRequest_GetObject:
+				if err := ds.ObjectIdentifier(m.GetObject).Validate(s.store.MC()); err != nil {
+					return err
+				}
+
+				obj, err := bdb.Get[dsc.Object](ctx, tx, bdb.ObjectsPath, ds.ObjectIdentifier(m.GetObject).Key())
+				if err != nil {
+					resp.Responses[i] = &dsr.BatchReadResponse{Msg: &dsr.BatchReadResponse_Error{Error: status.Convert(err).Proto()}}
+					continue
+				}
+
+				resp.Responses[i] = &dsr.BatchReadResponse{Msg: &dsr.BatchReadResponse_GetObject{GetObject: obj}}
+
+			case *dsr.BatchReadRequest_GetRelation:
+				if err := ds.RelationIdentifier(m.GetRelation).Validate(s.store.MC()); err != nil {
+					return err
+				}
+
+				rel, err := bdb.Get[dsc.Relation](ctx, tx, bdb.RelationsObjPath, ds.RelationIdentifier(m.GetRelation).Key())
+				if err != nil {
+					resp.Responses[i] = &dsr.BatchReadResponse{Msg: &dsr.BatchReadResponse_Error{Error: status.Convert(err).Proto()}}
+					continue
+				}
+
+				resp.Responses[i] = &dsr.BatchReadResponse{Msg: &dsr.BatchReadResponse_GetRelation{GetRelation: rel}}
+			}
+		}
+
+		return nil
+	})
+	if err != nil {
+		return &dsr.BatchResponse{Responses: []*dsr.BatchReadResponse{}}, err
+	}
+
+	return resp, nil
 }
 
 func (*Reader) getWithObjects(ctx context.Context, tx *bolt.Tx, relations []*dsc.Relation) map[string]*dsc.Object {
