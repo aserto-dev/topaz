@@ -33,7 +33,7 @@ GOTESTSUM_VER      := 1.13.0
 GOLANGCI-LINT_VER  := 2.15.0
 GORELEASER_VER     := 2.20.3
 SYFT_VER           := 1.13.0
-BUF_VER            := 1.75.0
+BUF_VER            := 1.76.0
 MERGE-JSON_VER     := 0.2.1
 GOFUMPT_VER        := latest
 
