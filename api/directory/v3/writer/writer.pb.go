@@ -10,6 +10,7 @@ import (
 	common "github.com/aserto-dev/topaz/api/directory/v3/common"
 	_ "github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv3/options"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
+	status "google.golang.org/genproto/googleapis/rpc/status"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
@@ -180,7 +181,11 @@ func (x *DeleteObjectRequest) GetWithRelations() bool {
 
 type DeleteObjectResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// reserved 1;
+	// reserved "result";
 	// empty result
+	//
+	// Deprecated: Marked as deprecated in v3/writer/writer.proto.
 	Result        *emptypb.Empty `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -216,6 +221,7 @@ func (*DeleteObjectResponse) Descriptor() ([]byte, []int) {
 	return file_v3_writer_writer_proto_rawDescGZIP(), []int{3}
 }
 
+// Deprecated: Marked as deprecated in v3/writer/writer.proto.
 func (x *DeleteObjectResponse) GetResult() *emptypb.Empty {
 	if x != nil {
 		return x.Result
@@ -406,6 +412,8 @@ func (x *DeleteRelationRequest) GetSubjectRelation() string {
 type DeleteRelationResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// empty result
+	//
+	// Deprecated: Marked as deprecated in v3/writer/writer.proto.
 	Result        *emptypb.Empty `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -441,6 +449,7 @@ func (*DeleteRelationResponse) Descriptor() ([]byte, []int) {
 	return file_v3_writer_writer_proto_rawDescGZIP(), []int{7}
 }
 
+// Deprecated: Marked as deprecated in v3/writer/writer.proto.
 func (x *DeleteRelationResponse) GetResult() *emptypb.Empty {
 	if x != nil {
 		return x.Result
@@ -448,11 +457,352 @@ func (x *DeleteRelationResponse) GetResult() *emptypb.Empty {
 	return nil
 }
 
+type BatchRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Requests      []*BatchWriteRequest   `protobuf:"bytes,1,rep,name=requests,proto3" json:"requests,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchRequest) Reset() {
+	*x = BatchRequest{}
+	mi := &file_v3_writer_writer_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchRequest) ProtoMessage() {}
+
+func (x *BatchRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_v3_writer_writer_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchRequest.ProtoReflect.Descriptor instead.
+func (*BatchRequest) Descriptor() ([]byte, []int) {
+	return file_v3_writer_writer_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *BatchRequest) GetRequests() []*BatchWriteRequest {
+	if x != nil {
+		return x.Requests
+	}
+	return nil
+}
+
+type BatchWriteRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Msg:
+	//
+	//	*BatchWriteRequest_SetObject
+	//	*BatchWriteRequest_DeleteObject
+	//	*BatchWriteRequest_SetRelation
+	//	*BatchWriteRequest_DeleteRelation
+	Msg           isBatchWriteRequest_Msg `protobuf_oneof:"msg"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchWriteRequest) Reset() {
+	*x = BatchWriteRequest{}
+	mi := &file_v3_writer_writer_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchWriteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchWriteRequest) ProtoMessage() {}
+
+func (x *BatchWriteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_v3_writer_writer_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchWriteRequest.ProtoReflect.Descriptor instead.
+func (*BatchWriteRequest) Descriptor() ([]byte, []int) {
+	return file_v3_writer_writer_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *BatchWriteRequest) GetMsg() isBatchWriteRequest_Msg {
+	if x != nil {
+		return x.Msg
+	}
+	return nil
+}
+
+func (x *BatchWriteRequest) GetSetObject() *common.Object {
+	if x != nil {
+		if x, ok := x.Msg.(*BatchWriteRequest_SetObject); ok {
+			return x.SetObject
+		}
+	}
+	return nil
+}
+
+func (x *BatchWriteRequest) GetDeleteObject() *common.ObjectIdentifier {
+	if x != nil {
+		if x, ok := x.Msg.(*BatchWriteRequest_DeleteObject); ok {
+			return x.DeleteObject
+		}
+	}
+	return nil
+}
+
+func (x *BatchWriteRequest) GetSetRelation() *common.Relation {
+	if x != nil {
+		if x, ok := x.Msg.(*BatchWriteRequest_SetRelation); ok {
+			return x.SetRelation
+		}
+	}
+	return nil
+}
+
+func (x *BatchWriteRequest) GetDeleteRelation() *common.RelationIdentifier {
+	if x != nil {
+		if x, ok := x.Msg.(*BatchWriteRequest_DeleteRelation); ok {
+			return x.DeleteRelation
+		}
+	}
+	return nil
+}
+
+type isBatchWriteRequest_Msg interface {
+	isBatchWriteRequest_Msg()
+}
+
+type BatchWriteRequest_SetObject struct {
+	// set object message
+	SetObject *common.Object `protobuf:"bytes,1,opt,name=set_object,proto3,oneof"`
+}
+
+type BatchWriteRequest_DeleteObject struct {
+	// delete object message
+	DeleteObject *common.ObjectIdentifier `protobuf:"bytes,2,opt,name=delete_object,proto3,oneof"`
+}
+
+type BatchWriteRequest_SetRelation struct {
+	// set relation message
+	SetRelation *common.Relation `protobuf:"bytes,3,opt,name=set_relation,proto3,oneof"`
+}
+
+type BatchWriteRequest_DeleteRelation struct {
+	// delete relation message
+	DeleteRelation *common.RelationIdentifier `protobuf:"bytes,4,opt,name=delete_relation,proto3,oneof"`
+}
+
+func (*BatchWriteRequest_SetObject) isBatchWriteRequest_Msg() {}
+
+func (*BatchWriteRequest_DeleteObject) isBatchWriteRequest_Msg() {}
+
+func (*BatchWriteRequest_SetRelation) isBatchWriteRequest_Msg() {}
+
+func (*BatchWriteRequest_DeleteRelation) isBatchWriteRequest_Msg() {}
+
+type BatchResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Responses     []*BatchWriteResponse  `protobuf:"bytes,1,rep,name=responses,proto3" json:"responses,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchResponse) Reset() {
+	*x = BatchResponse{}
+	mi := &file_v3_writer_writer_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchResponse) ProtoMessage() {}
+
+func (x *BatchResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_v3_writer_writer_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchResponse.ProtoReflect.Descriptor instead.
+func (*BatchResponse) Descriptor() ([]byte, []int) {
+	return file_v3_writer_writer_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *BatchResponse) GetResponses() []*BatchWriteResponse {
+	if x != nil {
+		return x.Responses
+	}
+	return nil
+}
+
+type BatchWriteResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Msg:
+	//
+	//	*BatchWriteResponse_SetObject
+	//	*BatchWriteResponse_DeleteObject
+	//	*BatchWriteResponse_SetRelation
+	//	*BatchWriteResponse_DeleteRelation
+	//	*BatchWriteResponse_Error
+	Msg           isBatchWriteResponse_Msg `protobuf_oneof:"msg"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchWriteResponse) Reset() {
+	*x = BatchWriteResponse{}
+	mi := &file_v3_writer_writer_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchWriteResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchWriteResponse) ProtoMessage() {}
+
+func (x *BatchWriteResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_v3_writer_writer_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchWriteResponse.ProtoReflect.Descriptor instead.
+func (*BatchWriteResponse) Descriptor() ([]byte, []int) {
+	return file_v3_writer_writer_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *BatchWriteResponse) GetMsg() isBatchWriteResponse_Msg {
+	if x != nil {
+		return x.Msg
+	}
+	return nil
+}
+
+func (x *BatchWriteResponse) GetSetObject() *common.Object {
+	if x != nil {
+		if x, ok := x.Msg.(*BatchWriteResponse_SetObject); ok {
+			return x.SetObject
+		}
+	}
+	return nil
+}
+
+func (x *BatchWriteResponse) GetDeleteObject() *DeleteObjectResponse {
+	if x != nil {
+		if x, ok := x.Msg.(*BatchWriteResponse_DeleteObject); ok {
+			return x.DeleteObject
+		}
+	}
+	return nil
+}
+
+func (x *BatchWriteResponse) GetSetRelation() *common.Relation {
+	if x != nil {
+		if x, ok := x.Msg.(*BatchWriteResponse_SetRelation); ok {
+			return x.SetRelation
+		}
+	}
+	return nil
+}
+
+func (x *BatchWriteResponse) GetDeleteRelation() *DeleteRelationResponse {
+	if x != nil {
+		if x, ok := x.Msg.(*BatchWriteResponse_DeleteRelation); ok {
+			return x.DeleteRelation
+		}
+	}
+	return nil
+}
+
+func (x *BatchWriteResponse) GetError() *status.Status {
+	if x != nil {
+		if x, ok := x.Msg.(*BatchWriteResponse_Error); ok {
+			return x.Error
+		}
+	}
+	return nil
+}
+
+type isBatchWriteResponse_Msg interface {
+	isBatchWriteResponse_Msg()
+}
+
+type BatchWriteResponse_SetObject struct {
+	// set object message
+	SetObject *common.Object `protobuf:"bytes,1,opt,name=set_object,proto3,oneof"`
+}
+
+type BatchWriteResponse_DeleteObject struct {
+	// delete object message
+	DeleteObject *DeleteObjectResponse `protobuf:"bytes,2,opt,name=delete_object,proto3,oneof"`
+}
+
+type BatchWriteResponse_SetRelation struct {
+	// set relation message
+	SetRelation *common.Relation `protobuf:"bytes,3,opt,name=set_relation,proto3,oneof"`
+}
+
+type BatchWriteResponse_DeleteRelation struct {
+	// delete relation message
+	DeleteRelation *DeleteRelationResponse `protobuf:"bytes,4,opt,name=delete_relation,proto3,oneof"`
+}
+
+type BatchWriteResponse_Error struct {
+	// error
+	Error *status.Status `protobuf:"bytes,20,opt,name=error,proto3,oneof"`
+}
+
+func (*BatchWriteResponse_SetObject) isBatchWriteResponse_Msg() {}
+
+func (*BatchWriteResponse_DeleteObject) isBatchWriteResponse_Msg() {}
+
+func (*BatchWriteResponse_SetRelation) isBatchWriteResponse_Msg() {}
+
+func (*BatchWriteResponse_DeleteRelation) isBatchWriteResponse_Msg() {}
+
+func (*BatchWriteResponse_Error) isBatchWriteResponse_Msg() {}
+
 var File_v3_writer_writer_proto protoreflect.FileDescriptor
 
 const file_v3_writer_writer_proto_rawDesc = "" +
 	"\n" +
-	"\x16v3/writer/writer.proto\x12\x1aaserto.directory.writer.v3\x1a\x16v3/common/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a.protoc-gen-openapiv3/options/annotations.proto\"V\n" +
+	"\x16v3/writer/writer.proto\x12\x1aaserto.directory.writer.v3\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17google/rpc/status.proto\x1a.protoc-gen-openapiv3/options/annotations.proto\x1a\x16v3/common/common.proto\"V\n" +
 	"\x10SetObjectRequest\x12B\n" +
 	"\x06object\x18\x01 \x01(\v2\".aserto.directory.common.v3.ObjectB\x06\xe2A\x01\x02\x18\x00R\x06object\"W\n" +
 	"\x11SetObjectResponse\x12B\n" +
@@ -462,7 +812,7 @@ const file_v3_writer_writer_proto_rawDesc = "" +
 	"\tobject_id\x18\x02 \x01(\tB\x06\xe2A\x01\x02\x18\x00R\tobject_id\x12.\n" +
 	"\x0ewith_relations\x18\x03 \x01(\bB\x06\xe2A\x01\x01\x18\x00R\x0ewith_relations\"N\n" +
 	"\x14DeleteObjectResponse\x126\n" +
-	"\x06result\x18\x01 \x01(\v2\x16.google.protobuf.EmptyB\x06\xe2A\x01\x03\x18\x00R\x06result\"^\n" +
+	"\x06result\x18\x01 \x01(\v2\x16.google.protobuf.EmptyB\x06\xe2A\x01\x03\x18\x01R\x06result\"^\n" +
 	"\x12SetRelationRequest\x12H\n" +
 	"\brelation\x18\x01 \x01(\v2$.aserto.directory.common.v3.RelationB\x06\xe2A\x01\x02\x18\x00R\brelation\"[\n" +
 	"\x13SetRelationResponse\x12D\n" +
@@ -477,7 +827,28 @@ const file_v3_writer_writer_proto_rawDesc = "" +
 	"subject_id\x122\n" +
 	"\x10subject_relation\x18\x06 \x01(\tB\x06\xe2A\x01\x01\x18\x00R\x10subject_relation\"P\n" +
 	"\x16DeleteRelationResponse\x126\n" +
-	"\x06result\x18\x01 \x01(\v2\x16.google.protobuf.EmptyB\x06\xe2A\x01\x03\x18\x00R\x06result2\x85\b\n" +
+	"\x06result\x18\x01 \x01(\v2\x16.google.protobuf.EmptyB\x06\xe2A\x01\x03\x18\x01R\x06result\"a\n" +
+	"\fBatchRequest\x12Q\n" +
+	"\brequests\x18\x01 \x03(\v2-.aserto.directory.writer.v3.BatchWriteRequestB\x06\xe2A\x01\x04\x18\x00R\brequests\"\xfe\x02\n" +
+	"\x11BatchWriteRequest\x12L\n" +
+	"\n" +
+	"set_object\x18\x01 \x01(\v2\".aserto.directory.common.v3.ObjectB\x06\xe2A\x01\x01\x18\x00H\x00R\n" +
+	"set_object\x12\\\n" +
+	"\rdelete_object\x18\x02 \x01(\v2,.aserto.directory.common.v3.ObjectIdentifierB\x06\xe2A\x01\x01\x18\x00H\x00R\rdelete_object\x12R\n" +
+	"\fset_relation\x18\x03 \x01(\v2$.aserto.directory.common.v3.RelationB\x06\xe2A\x01\x01\x18\x00H\x00R\fset_relation\x12b\n" +
+	"\x0fdelete_relation\x18\x04 \x01(\v2..aserto.directory.common.v3.RelationIdentifierB\x06\xe2A\x01\x01\x18\x00H\x00R\x0fdelete_relationB\x05\n" +
+	"\x03msg\"e\n" +
+	"\rBatchResponse\x12T\n" +
+	"\tresponses\x18\x01 \x03(\v2..aserto.directory.writer.v3.BatchWriteResponseB\x06\xe2A\x01\x03\x18\x00R\tresponses\"\xbb\x03\n" +
+	"\x12BatchWriteResponse\x12L\n" +
+	"\n" +
+	"set_object\x18\x01 \x01(\v2\".aserto.directory.common.v3.ObjectB\x06\xe2A\x01\x01\x18\x00H\x00R\n" +
+	"set_object\x12`\n" +
+	"\rdelete_object\x18\x02 \x01(\v20.aserto.directory.writer.v3.DeleteObjectResponseB\x06\xe2A\x01\x01\x18\x00H\x00R\rdelete_object\x12R\n" +
+	"\fset_relation\x18\x03 \x01(\v2$.aserto.directory.common.v3.RelationB\x06\xe2A\x01\x01\x18\x00H\x00R\fset_relation\x12f\n" +
+	"\x0fdelete_relation\x18\x04 \x01(\v22.aserto.directory.writer.v3.DeleteRelationResponseB\x06\xe2A\x01\x01\x18\x00H\x00R\x0fdelete_relation\x122\n" +
+	"\x05error\x18\x14 \x01(\v2\x12.google.rpc.StatusB\x06\xe2A\x01\x01\x18\x00H\x00R\x05errorB\x05\n" +
+	"\x03msg2\xd9\t\n" +
 	"\x06Writer\x12\xe4\x01\n" +
 	"\tSetObject\x12,.aserto.directory.writer.v3.SetObjectRequest\x1a-.aserto.directory.writer.v3.SetObjectResponse\"z\xfaPQ\n" +
 	"\tdirectory\n" +
@@ -495,7 +866,12 @@ const file_v3_writer_writer_proto_rawDesc = "" +
 	"\x0eDeleteRelation\x121.aserto.directory.writer.v3.DeleteRelationRequest\x1a2.aserto.directory.writer.v3.DeleteRelationResponse\"\x8d\x01\xfaPe\n" +
 	"\tdirectory\n" +
 	"\x06delete\n" +
-	"\brelation\x12\x0fDelete relation\x1a\x10Delete relation.*#directory.writer.v3.relation.delete\x82\xd3\xe4\x93\x02\x1c*\x1a/api/v3/directory/relation\x88\x02\x00B\x9c\x04\xfaP\xdc\x03\n" +
+	"\brelation\x12\x0fDelete relation\x1a\x10Delete relation.*#directory.writer.v3.relation.delete\x82\xd3\xe4\x93\x02\x1c*\x1a/api/v3/directory/relation\x88\x02\x00\x12\xd1\x01\n" +
+	"\x05Batch\x12(.aserto.directory.writer.v3.BatchRequest\x1a).aserto.directory.writer.v3.BatchResponse\"s\xfaPN\n" +
+	"\tdirectory\n" +
+	"\x05batch\n" +
+	"\x06object\n" +
+	"\brelation\x12\x05Batch\x1a\x06Batch.*\x19directory.writer.v3.batch\x82\xd3\xe4\x93\x02\x19\"\x17/api/v3/directory/batch\x88\x02\x00B\xa5\x04\xfaP\xe5\x03\n" +
 	"\xc1\x01\n" +
 	"\x17Topaz Directory Service*T\n" +
 	"\x1bTopaz Authorization Project\x12#https://github.com/aserto-dev/topaz\x1a\x10support@topaz.sh2K\n" +
@@ -509,7 +885,8 @@ const file_v3_writer_writer_proto_rawDesc = "" +
 	"\x06delete\"\a\n" +
 	"\x05graph\"\a\n" +
 	"\x05check\"\b\n" +
-	"\x06checks\"\n" +
+	"\x06checks\"\a\n" +
+	"\x05batch\"\n" +
 	"\n" +
 	"\bmanifest\"\b\n" +
 	"\x06object\"\f\n" +
@@ -530,40 +907,60 @@ func file_v3_writer_writer_proto_rawDescGZIP() []byte {
 	return file_v3_writer_writer_proto_rawDescData
 }
 
-var file_v3_writer_writer_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_v3_writer_writer_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_v3_writer_writer_proto_goTypes = []any{
-	(*SetObjectRequest)(nil),       // 0: aserto.directory.writer.v3.SetObjectRequest
-	(*SetObjectResponse)(nil),      // 1: aserto.directory.writer.v3.SetObjectResponse
-	(*DeleteObjectRequest)(nil),    // 2: aserto.directory.writer.v3.DeleteObjectRequest
-	(*DeleteObjectResponse)(nil),   // 3: aserto.directory.writer.v3.DeleteObjectResponse
-	(*SetRelationRequest)(nil),     // 4: aserto.directory.writer.v3.SetRelationRequest
-	(*SetRelationResponse)(nil),    // 5: aserto.directory.writer.v3.SetRelationResponse
-	(*DeleteRelationRequest)(nil),  // 6: aserto.directory.writer.v3.DeleteRelationRequest
-	(*DeleteRelationResponse)(nil), // 7: aserto.directory.writer.v3.DeleteRelationResponse
-	(*common.Object)(nil),          // 8: aserto.directory.common.v3.Object
-	(*emptypb.Empty)(nil),          // 9: google.protobuf.Empty
-	(*common.Relation)(nil),        // 10: aserto.directory.common.v3.Relation
+	(*SetObjectRequest)(nil),          // 0: aserto.directory.writer.v3.SetObjectRequest
+	(*SetObjectResponse)(nil),         // 1: aserto.directory.writer.v3.SetObjectResponse
+	(*DeleteObjectRequest)(nil),       // 2: aserto.directory.writer.v3.DeleteObjectRequest
+	(*DeleteObjectResponse)(nil),      // 3: aserto.directory.writer.v3.DeleteObjectResponse
+	(*SetRelationRequest)(nil),        // 4: aserto.directory.writer.v3.SetRelationRequest
+	(*SetRelationResponse)(nil),       // 5: aserto.directory.writer.v3.SetRelationResponse
+	(*DeleteRelationRequest)(nil),     // 6: aserto.directory.writer.v3.DeleteRelationRequest
+	(*DeleteRelationResponse)(nil),    // 7: aserto.directory.writer.v3.DeleteRelationResponse
+	(*BatchRequest)(nil),              // 8: aserto.directory.writer.v3.BatchRequest
+	(*BatchWriteRequest)(nil),         // 9: aserto.directory.writer.v3.BatchWriteRequest
+	(*BatchResponse)(nil),             // 10: aserto.directory.writer.v3.BatchResponse
+	(*BatchWriteResponse)(nil),        // 11: aserto.directory.writer.v3.BatchWriteResponse
+	(*common.Object)(nil),             // 12: aserto.directory.common.v3.Object
+	(*emptypb.Empty)(nil),             // 13: google.protobuf.Empty
+	(*common.Relation)(nil),           // 14: aserto.directory.common.v3.Relation
+	(*common.ObjectIdentifier)(nil),   // 15: aserto.directory.common.v3.ObjectIdentifier
+	(*common.RelationIdentifier)(nil), // 16: aserto.directory.common.v3.RelationIdentifier
+	(*status.Status)(nil),             // 17: google.rpc.Status
 }
 var file_v3_writer_writer_proto_depIdxs = []int32{
-	8,  // 0: aserto.directory.writer.v3.SetObjectRequest.object:type_name -> aserto.directory.common.v3.Object
-	8,  // 1: aserto.directory.writer.v3.SetObjectResponse.result:type_name -> aserto.directory.common.v3.Object
-	9,  // 2: aserto.directory.writer.v3.DeleteObjectResponse.result:type_name -> google.protobuf.Empty
-	10, // 3: aserto.directory.writer.v3.SetRelationRequest.relation:type_name -> aserto.directory.common.v3.Relation
-	10, // 4: aserto.directory.writer.v3.SetRelationResponse.result:type_name -> aserto.directory.common.v3.Relation
-	9,  // 5: aserto.directory.writer.v3.DeleteRelationResponse.result:type_name -> google.protobuf.Empty
-	0,  // 6: aserto.directory.writer.v3.Writer.SetObject:input_type -> aserto.directory.writer.v3.SetObjectRequest
-	2,  // 7: aserto.directory.writer.v3.Writer.DeleteObject:input_type -> aserto.directory.writer.v3.DeleteObjectRequest
-	4,  // 8: aserto.directory.writer.v3.Writer.SetRelation:input_type -> aserto.directory.writer.v3.SetRelationRequest
-	6,  // 9: aserto.directory.writer.v3.Writer.DeleteRelation:input_type -> aserto.directory.writer.v3.DeleteRelationRequest
-	1,  // 10: aserto.directory.writer.v3.Writer.SetObject:output_type -> aserto.directory.writer.v3.SetObjectResponse
-	3,  // 11: aserto.directory.writer.v3.Writer.DeleteObject:output_type -> aserto.directory.writer.v3.DeleteObjectResponse
-	5,  // 12: aserto.directory.writer.v3.Writer.SetRelation:output_type -> aserto.directory.writer.v3.SetRelationResponse
-	7,  // 13: aserto.directory.writer.v3.Writer.DeleteRelation:output_type -> aserto.directory.writer.v3.DeleteRelationResponse
-	10, // [10:14] is the sub-list for method output_type
-	6,  // [6:10] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	12, // 0: aserto.directory.writer.v3.SetObjectRequest.object:type_name -> aserto.directory.common.v3.Object
+	12, // 1: aserto.directory.writer.v3.SetObjectResponse.result:type_name -> aserto.directory.common.v3.Object
+	13, // 2: aserto.directory.writer.v3.DeleteObjectResponse.result:type_name -> google.protobuf.Empty
+	14, // 3: aserto.directory.writer.v3.SetRelationRequest.relation:type_name -> aserto.directory.common.v3.Relation
+	14, // 4: aserto.directory.writer.v3.SetRelationResponse.result:type_name -> aserto.directory.common.v3.Relation
+	13, // 5: aserto.directory.writer.v3.DeleteRelationResponse.result:type_name -> google.protobuf.Empty
+	9,  // 6: aserto.directory.writer.v3.BatchRequest.requests:type_name -> aserto.directory.writer.v3.BatchWriteRequest
+	12, // 7: aserto.directory.writer.v3.BatchWriteRequest.set_object:type_name -> aserto.directory.common.v3.Object
+	15, // 8: aserto.directory.writer.v3.BatchWriteRequest.delete_object:type_name -> aserto.directory.common.v3.ObjectIdentifier
+	14, // 9: aserto.directory.writer.v3.BatchWriteRequest.set_relation:type_name -> aserto.directory.common.v3.Relation
+	16, // 10: aserto.directory.writer.v3.BatchWriteRequest.delete_relation:type_name -> aserto.directory.common.v3.RelationIdentifier
+	11, // 11: aserto.directory.writer.v3.BatchResponse.responses:type_name -> aserto.directory.writer.v3.BatchWriteResponse
+	12, // 12: aserto.directory.writer.v3.BatchWriteResponse.set_object:type_name -> aserto.directory.common.v3.Object
+	3,  // 13: aserto.directory.writer.v3.BatchWriteResponse.delete_object:type_name -> aserto.directory.writer.v3.DeleteObjectResponse
+	14, // 14: aserto.directory.writer.v3.BatchWriteResponse.set_relation:type_name -> aserto.directory.common.v3.Relation
+	7,  // 15: aserto.directory.writer.v3.BatchWriteResponse.delete_relation:type_name -> aserto.directory.writer.v3.DeleteRelationResponse
+	17, // 16: aserto.directory.writer.v3.BatchWriteResponse.error:type_name -> google.rpc.Status
+	0,  // 17: aserto.directory.writer.v3.Writer.SetObject:input_type -> aserto.directory.writer.v3.SetObjectRequest
+	2,  // 18: aserto.directory.writer.v3.Writer.DeleteObject:input_type -> aserto.directory.writer.v3.DeleteObjectRequest
+	4,  // 19: aserto.directory.writer.v3.Writer.SetRelation:input_type -> aserto.directory.writer.v3.SetRelationRequest
+	6,  // 20: aserto.directory.writer.v3.Writer.DeleteRelation:input_type -> aserto.directory.writer.v3.DeleteRelationRequest
+	8,  // 21: aserto.directory.writer.v3.Writer.Batch:input_type -> aserto.directory.writer.v3.BatchRequest
+	1,  // 22: aserto.directory.writer.v3.Writer.SetObject:output_type -> aserto.directory.writer.v3.SetObjectResponse
+	3,  // 23: aserto.directory.writer.v3.Writer.DeleteObject:output_type -> aserto.directory.writer.v3.DeleteObjectResponse
+	5,  // 24: aserto.directory.writer.v3.Writer.SetRelation:output_type -> aserto.directory.writer.v3.SetRelationResponse
+	7,  // 25: aserto.directory.writer.v3.Writer.DeleteRelation:output_type -> aserto.directory.writer.v3.DeleteRelationResponse
+	10, // 26: aserto.directory.writer.v3.Writer.Batch:output_type -> aserto.directory.writer.v3.BatchResponse
+	22, // [22:27] is the sub-list for method output_type
+	17, // [17:22] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_v3_writer_writer_proto_init() }
@@ -571,13 +968,26 @@ func file_v3_writer_writer_proto_init() {
 	if File_v3_writer_writer_proto != nil {
 		return
 	}
+	file_v3_writer_writer_proto_msgTypes[9].OneofWrappers = []any{
+		(*BatchWriteRequest_SetObject)(nil),
+		(*BatchWriteRequest_DeleteObject)(nil),
+		(*BatchWriteRequest_SetRelation)(nil),
+		(*BatchWriteRequest_DeleteRelation)(nil),
+	}
+	file_v3_writer_writer_proto_msgTypes[11].OneofWrappers = []any{
+		(*BatchWriteResponse_SetObject)(nil),
+		(*BatchWriteResponse_DeleteObject)(nil),
+		(*BatchWriteResponse_SetRelation)(nil),
+		(*BatchWriteResponse_DeleteRelation)(nil),
+		(*BatchWriteResponse_Error)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_v3_writer_writer_proto_rawDesc), len(file_v3_writer_writer_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

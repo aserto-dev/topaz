@@ -23,6 +23,7 @@ const (
 	Writer_DeleteObject_FullMethodName   = "/aserto.directory.writer.v3.Writer/DeleteObject"
 	Writer_SetRelation_FullMethodName    = "/aserto.directory.writer.v3.Writer/SetRelation"
 	Writer_DeleteRelation_FullMethodName = "/aserto.directory.writer.v3.Writer/DeleteRelation"
+	Writer_Batch_FullMethodName          = "/aserto.directory.writer.v3.Writer/Batch"
 )
 
 // WriterClient is the client API for Writer service.
@@ -37,6 +38,8 @@ type WriterClient interface {
 	SetRelation(ctx context.Context, in *SetRelationRequest, opts ...grpc.CallOption) (*SetRelationResponse, error)
 	// delete relation instance
 	DeleteRelation(ctx context.Context, in *DeleteRelationRequest, opts ...grpc.CallOption) (*DeleteRelationResponse, error)
+	// batch
+	Batch(ctx context.Context, in *BatchRequest, opts ...grpc.CallOption) (*BatchResponse, error)
 }
 
 type writerClient struct {
@@ -87,6 +90,16 @@ func (c *writerClient) DeleteRelation(ctx context.Context, in *DeleteRelationReq
 	return out, nil
 }
 
+func (c *writerClient) Batch(ctx context.Context, in *BatchRequest, opts ...grpc.CallOption) (*BatchResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BatchResponse)
+	err := c.cc.Invoke(ctx, Writer_Batch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // WriterServer is the server API for Writer service.
 // All implementations should embed UnimplementedWriterServer
 // for forward compatibility.
@@ -99,6 +112,8 @@ type WriterServer interface {
 	SetRelation(context.Context, *SetRelationRequest) (*SetRelationResponse, error)
 	// delete relation instance
 	DeleteRelation(context.Context, *DeleteRelationRequest) (*DeleteRelationResponse, error)
+	// batch
+	Batch(context.Context, *BatchRequest) (*BatchResponse, error)
 }
 
 // UnimplementedWriterServer should be embedded to have
@@ -119,6 +134,9 @@ func (UnimplementedWriterServer) SetRelation(context.Context, *SetRelationReques
 }
 func (UnimplementedWriterServer) DeleteRelation(context.Context, *DeleteRelationRequest) (*DeleteRelationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteRelation not implemented")
+}
+func (UnimplementedWriterServer) Batch(context.Context, *BatchRequest) (*BatchResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Batch not implemented")
 }
 func (UnimplementedWriterServer) testEmbeddedByValue() {}
 
@@ -212,6 +230,24 @@ func _Writer_DeleteRelation_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Writer_Batch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WriterServer).Batch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Writer_Batch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WriterServer).Batch(ctx, req.(*BatchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Writer_ServiceDesc is the grpc.ServiceDesc for Writer service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -234,6 +270,10 @@ var Writer_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteRelation",
 			Handler:    _Writer_DeleteRelation_Handler,
+		},
+		{
+			MethodName: "Batch",
+			Handler:    _Writer_Batch_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

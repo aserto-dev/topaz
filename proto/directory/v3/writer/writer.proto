@@ -2,11 +2,12 @@ syntax = "proto3";
 
 package aserto.directory.writer.v3;
 
-import "v3/common/common.proto";
 import "google/api/annotations.proto";
 import "google/api/field_behavior.proto";
 import "google/protobuf/empty.proto";
+import "google/rpc/status.proto";
 import "protoc-gen-openapiv3/options/annotations.proto";
+import "v3/common/common.proto";
 
 option go_package = "github.com/aserto-dev/topaz/api/directory/v3/writer;writer";
 option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_document) = {
@@ -44,6 +45,7 @@ option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_document) = {
     {name: "graph"},
     {name: "check"},
     {name: "checks"},
+    {name: "batch"},
     {name: "manifest"},
     {name: "object"},
     {name: "permission"},
@@ -144,6 +146,27 @@ service Writer {
     };
     option deprecated = false;
   }
+
+  // batch
+  rpc Batch(BatchRequest) returns (BatchResponse) {
+    option (google.api.http) = {post: "/api/v3/directory/batch"};
+    option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_operation) = {
+      tags: [
+        "directory",
+        "batch",
+        "object",
+        "relation"
+      ]
+      summary: "Batch"
+      description: "Batch."
+      // external_docs: {}
+      operation_id: "directory.writer.v3.batch"
+      deprecated: false
+      // servers: {}
+      // extensions: {}
+    };
+    option deprecated = false;
+  }
 }
 
 message SetObjectRequest {
@@ -186,11 +209,13 @@ message DeleteObjectRequest {
 }
 
 message DeleteObjectResponse {
+  // reserved 1;
+  // reserved "result";
   // empty result
   google.protobuf.Empty result = 1 [
     json_name = "result",
     (google.api.field_behavior) = OUTPUT_ONLY,
-    deprecated = false
+    deprecated = true
   ];
 }
 
@@ -252,10 +277,93 @@ message DeleteRelationRequest {
 }
 
 message DeleteRelationResponse {
+  // reserved 1;
+  // reserved "result";
+
   // empty result
   google.protobuf.Empty result = 1 [
     json_name = "result",
     (google.api.field_behavior) = OUTPUT_ONLY,
+    deprecated = true
+  ];
+}
+
+message BatchRequest {
+  repeated BatchWriteRequest requests = 1 [
+    json_name = "requests",
+    (google.api.field_behavior) = INPUT_ONLY,
     deprecated = false
   ];
+}
+
+message BatchWriteRequest {
+  oneof msg {
+    // set object message
+    aserto.directory.common.v3.Object set_object = 1 [
+      json_name = "set_object",
+      (google.api.field_behavior) = OPTIONAL,
+      deprecated = false
+    ];
+    // delete object message
+    aserto.directory.common.v3.ObjectIdentifier delete_object = 2 [
+      json_name = "delete_object",
+      (google.api.field_behavior) = OPTIONAL,
+      deprecated = false
+    ];
+    // set relation message
+    aserto.directory.common.v3.Relation set_relation = 3 [
+      json_name = "set_relation",
+      (google.api.field_behavior) = OPTIONAL,
+      deprecated = false
+    ];
+    // delete relation message
+    aserto.directory.common.v3.RelationIdentifier delete_relation = 4 [
+      json_name = "delete_relation",
+      (google.api.field_behavior) = OPTIONAL,
+      deprecated = false
+    ];
+  }
+}
+
+message BatchResponse {
+  repeated BatchWriteResponse responses = 1 [
+    json_name = "responses",
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    deprecated = false
+  ];
+}
+
+message BatchWriteResponse {
+  oneof msg {
+    // set object message
+    aserto.directory.common.v3.Object set_object = 1 [
+      json_name = "set_object",
+      (google.api.field_behavior) = OPTIONAL,
+      deprecated = false
+    ];
+    // delete object message
+    DeleteObjectResponse delete_object = 2 [
+      json_name = "delete_object",
+      (google.api.field_behavior) = OPTIONAL,
+      deprecated = false
+    ];
+    // set relation message
+    aserto.directory.common.v3.Relation set_relation = 3 [
+      json_name = "set_relation",
+      (google.api.field_behavior) = OPTIONAL,
+      deprecated = false
+    ];
+    // delete relation message
+    DeleteRelationResponse delete_relation = 4 [
+      json_name = "delete_relation",
+      (google.api.field_behavior) = OPTIONAL,
+      deprecated = false
+    ];
+    // error
+    google.rpc.Status error = 20 [
+      json_name = "error",
+      (google.api.field_behavior) = OPTIONAL,
+      deprecated = false
+    ];
+  }
 }
