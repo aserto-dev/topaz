@@ -2,8 +2,8 @@ syntax = "proto3";
 
 package aserto.directory.importer.v3;
 
-import "v3/common/common.proto";
 import "google/api/field_behavior.proto";
+import "v3/common/common.proto";
 
 option go_package = "github.com/aserto-dev/topaz/api/directory/v3/importer;importer";
 

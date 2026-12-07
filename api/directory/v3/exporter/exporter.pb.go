@@ -244,7 +244,7 @@ var File_v3_exporter_exporter_proto protoreflect.FileDescriptor
 
 const file_v3_exporter_exporter_proto_rawDesc = "" +
 	"\n" +
-	"\x1av3/exporter/exporter.proto\x12\x1caserto.directory.exporter.v3\x1a\x16v3/common/common.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"u\n" +
+	"\x1av3/exporter/exporter.proto\x12\x1caserto.directory.exporter.v3\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x16v3/common/common.proto\"u\n" +
 	"\rExportRequest\x12 \n" +
 	"\aoptions\x18\x01 \x01(\rB\x06\xe2A\x01\x02\x18\x00R\aoptions\x12B\n" +
 	"\n" +
