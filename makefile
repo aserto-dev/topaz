@@ -33,7 +33,7 @@ GOTESTSUM_VER      := 1.13.0
 GOLANGCI-LINT_VER  := 2.15.0
 GORELEASER_VER     := 2.20.3
 SYFT_VER           := 1.13.0
-BUF_VER            := 1.75.0
+BUF_VER            := 1.76.0
 MERGE-JSON_VER     := 0.2.1
 GOFUMPT_VER        := latest
 
@@ -328,6 +328,8 @@ proto-build: ${TMP_BUF_DIR} ${TMP_OAI_DIR}
 	for mod in $(PROTOS); do \
 		echo -e "$(ATTN_COLOR)==> $@ $$mod $(NO_COLOR)"; \
 		cd $$ROOT/proto/$$mod; \
+		echo -e "$(ATTN_COLOR)==> $@ $$mod buf format$(NO_COLOR)"; \
+		${EXT_BIN_DIR}/buf format -w; \
 		echo -e "$(ATTN_COLOR)==> $@ $$mod buf dep update$(NO_COLOR)"; \
 		${EXT_BIN_DIR}/buf dep update; \
 		echo -e "$(ATTN_COLOR)==> $@ $$mod buf lint $(NO_COLOR)"; \
