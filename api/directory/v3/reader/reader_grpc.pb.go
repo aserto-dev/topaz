@@ -22,13 +22,16 @@ const (
 	Reader_GetObject_FullMethodName       = "/aserto.directory.reader.v3.Reader/GetObject"
 	Reader_GetObjectMany_FullMethodName   = "/aserto.directory.reader.v3.Reader/GetObjectMany"
 	Reader_GetObjects_FullMethodName      = "/aserto.directory.reader.v3.Reader/GetObjects"
+	Reader_ListObjects_FullMethodName     = "/aserto.directory.reader.v3.Reader/ListObjects"
 	Reader_GetRelation_FullMethodName     = "/aserto.directory.reader.v3.Reader/GetRelation"
 	Reader_GetRelations_FullMethodName    = "/aserto.directory.reader.v3.Reader/GetRelations"
+	Reader_ListRelations_FullMethodName   = "/aserto.directory.reader.v3.Reader/ListRelations"
 	Reader_Check_FullMethodName           = "/aserto.directory.reader.v3.Reader/Check"
 	Reader_Checks_FullMethodName          = "/aserto.directory.reader.v3.Reader/Checks"
 	Reader_CheckPermission_FullMethodName = "/aserto.directory.reader.v3.Reader/CheckPermission"
 	Reader_CheckRelation_FullMethodName   = "/aserto.directory.reader.v3.Reader/CheckRelation"
 	Reader_GetGraph_FullMethodName        = "/aserto.directory.reader.v3.Reader/GetGraph"
+	Reader_Batch_FullMethodName           = "/aserto.directory.reader.v3.Reader/Batch"
 )
 
 // ReaderClient is the client API for Reader service.
@@ -37,14 +40,21 @@ const (
 type ReaderClient interface {
 	// get object
 	GetObject(ctx context.Context, in *GetObjectRequest, opts ...grpc.CallOption) (*GetObjectResponse, error)
+	// Deprecated: Do not use.
 	// get multiple objects
 	GetObjectMany(ctx context.Context, in *GetObjectManyRequest, opts ...grpc.CallOption) (*GetObjectManyResponse, error)
-	// list objects
+	// Deprecated: Do not use.
+	// get  objects
 	GetObjects(ctx context.Context, in *GetObjectsRequest, opts ...grpc.CallOption) (*GetObjectsResponse, error)
+	// list objects
+	ListObjects(ctx context.Context, in *ListObjectsRequest, opts ...grpc.CallOption) (*ListObjectsResponse, error)
 	// get relation
 	GetRelation(ctx context.Context, in *GetRelationRequest, opts ...grpc.CallOption) (*GetRelationResponse, error)
-	// list relations
+	// Deprecated: Do not use.
+	// get relations
 	GetRelations(ctx context.Context, in *GetRelationsRequest, opts ...grpc.CallOption) (*GetRelationsResponse, error)
+	// list relations
+	ListRelations(ctx context.Context, in *ListRelationsRequest, opts ...grpc.CallOption) (*ListRelationsResponse, error)
 	// check if subject has relation or permission with object
 	Check(ctx context.Context, in *CheckRequest, opts ...grpc.CallOption) (*CheckResponse, error)
 	// checks validates a set of check requests in a single roundtrip
@@ -59,6 +69,8 @@ type ReaderClient interface {
 	CheckRelation(ctx context.Context, in *CheckRelationRequest, opts ...grpc.CallOption) (*CheckRelationResponse, error)
 	// get object relationship graph
 	GetGraph(ctx context.Context, in *GetGraphRequest, opts ...grpc.CallOption) (*GetGraphResponse, error)
+	// batch
+	Batch(ctx context.Context, in *BatchRequest, opts ...grpc.CallOption) (*BatchResponse, error)
 }
 
 type readerClient struct {
@@ -79,6 +91,7 @@ func (c *readerClient) GetObject(ctx context.Context, in *GetObjectRequest, opts
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *readerClient) GetObjectMany(ctx context.Context, in *GetObjectManyRequest, opts ...grpc.CallOption) (*GetObjectManyResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetObjectManyResponse)
@@ -89,10 +102,21 @@ func (c *readerClient) GetObjectMany(ctx context.Context, in *GetObjectManyReque
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *readerClient) GetObjects(ctx context.Context, in *GetObjectsRequest, opts ...grpc.CallOption) (*GetObjectsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetObjectsResponse)
 	err := c.cc.Invoke(ctx, Reader_GetObjects_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *readerClient) ListObjects(ctx context.Context, in *ListObjectsRequest, opts ...grpc.CallOption) (*ListObjectsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListObjectsResponse)
+	err := c.cc.Invoke(ctx, Reader_ListObjects_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -109,10 +133,21 @@ func (c *readerClient) GetRelation(ctx context.Context, in *GetRelationRequest, 
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *readerClient) GetRelations(ctx context.Context, in *GetRelationsRequest, opts ...grpc.CallOption) (*GetRelationsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetRelationsResponse)
 	err := c.cc.Invoke(ctx, Reader_GetRelations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *readerClient) ListRelations(ctx context.Context, in *ListRelationsRequest, opts ...grpc.CallOption) (*ListRelationsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListRelationsResponse)
+	err := c.cc.Invoke(ctx, Reader_ListRelations_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -171,20 +206,37 @@ func (c *readerClient) GetGraph(ctx context.Context, in *GetGraphRequest, opts .
 	return out, nil
 }
 
+func (c *readerClient) Batch(ctx context.Context, in *BatchRequest, opts ...grpc.CallOption) (*BatchResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BatchResponse)
+	err := c.cc.Invoke(ctx, Reader_Batch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ReaderServer is the server API for Reader service.
 // All implementations should embed UnimplementedReaderServer
 // for forward compatibility.
 type ReaderServer interface {
 	// get object
 	GetObject(context.Context, *GetObjectRequest) (*GetObjectResponse, error)
+	// Deprecated: Do not use.
 	// get multiple objects
 	GetObjectMany(context.Context, *GetObjectManyRequest) (*GetObjectManyResponse, error)
-	// list objects
+	// Deprecated: Do not use.
+	// get  objects
 	GetObjects(context.Context, *GetObjectsRequest) (*GetObjectsResponse, error)
+	// list objects
+	ListObjects(context.Context, *ListObjectsRequest) (*ListObjectsResponse, error)
 	// get relation
 	GetRelation(context.Context, *GetRelationRequest) (*GetRelationResponse, error)
-	// list relations
+	// Deprecated: Do not use.
+	// get relations
 	GetRelations(context.Context, *GetRelationsRequest) (*GetRelationsResponse, error)
+	// list relations
+	ListRelations(context.Context, *ListRelationsRequest) (*ListRelationsResponse, error)
 	// check if subject has relation or permission with object
 	Check(context.Context, *CheckRequest) (*CheckResponse, error)
 	// checks validates a set of check requests in a single roundtrip
@@ -199,6 +251,8 @@ type ReaderServer interface {
 	CheckRelation(context.Context, *CheckRelationRequest) (*CheckRelationResponse, error)
 	// get object relationship graph
 	GetGraph(context.Context, *GetGraphRequest) (*GetGraphResponse, error)
+	// batch
+	Batch(context.Context, *BatchRequest) (*BatchResponse, error)
 }
 
 // UnimplementedReaderServer should be embedded to have
@@ -217,11 +271,17 @@ func (UnimplementedReaderServer) GetObjectMany(context.Context, *GetObjectManyRe
 func (UnimplementedReaderServer) GetObjects(context.Context, *GetObjectsRequest) (*GetObjectsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetObjects not implemented")
 }
+func (UnimplementedReaderServer) ListObjects(context.Context, *ListObjectsRequest) (*ListObjectsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListObjects not implemented")
+}
 func (UnimplementedReaderServer) GetRelation(context.Context, *GetRelationRequest) (*GetRelationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetRelation not implemented")
 }
 func (UnimplementedReaderServer) GetRelations(context.Context, *GetRelationsRequest) (*GetRelationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetRelations not implemented")
+}
+func (UnimplementedReaderServer) ListRelations(context.Context, *ListRelationsRequest) (*ListRelationsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRelations not implemented")
 }
 func (UnimplementedReaderServer) Check(context.Context, *CheckRequest) (*CheckResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Check not implemented")
@@ -237,6 +297,9 @@ func (UnimplementedReaderServer) CheckRelation(context.Context, *CheckRelationRe
 }
 func (UnimplementedReaderServer) GetGraph(context.Context, *GetGraphRequest) (*GetGraphResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetGraph not implemented")
+}
+func (UnimplementedReaderServer) Batch(context.Context, *BatchRequest) (*BatchResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Batch not implemented")
 }
 func (UnimplementedReaderServer) testEmbeddedByValue() {}
 
@@ -312,6 +375,24 @@ func _Reader_GetObjects_Handler(srv interface{}, ctx context.Context, dec func(i
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Reader_ListObjects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListObjectsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ReaderServer).ListObjects(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Reader_ListObjects_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ReaderServer).ListObjects(ctx, req.(*ListObjectsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Reader_GetRelation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetRelationRequest)
 	if err := dec(in); err != nil {
@@ -344,6 +425,24 @@ func _Reader_GetRelations_Handler(srv interface{}, ctx context.Context, dec func
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ReaderServer).GetRelations(ctx, req.(*GetRelationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Reader_ListRelations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRelationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ReaderServer).ListRelations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Reader_ListRelations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ReaderServer).ListRelations(ctx, req.(*ListRelationsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -438,6 +537,24 @@ func _Reader_GetGraph_Handler(srv interface{}, ctx context.Context, dec func(int
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Reader_Batch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ReaderServer).Batch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Reader_Batch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ReaderServer).Batch(ctx, req.(*BatchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Reader_ServiceDesc is the grpc.ServiceDesc for Reader service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -458,12 +575,20 @@ var Reader_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Reader_GetObjects_Handler,
 		},
 		{
+			MethodName: "ListObjects",
+			Handler:    _Reader_ListObjects_Handler,
+		},
+		{
 			MethodName: "GetRelation",
 			Handler:    _Reader_GetRelation_Handler,
 		},
 		{
 			MethodName: "GetRelations",
 			Handler:    _Reader_GetRelations_Handler,
+		},
+		{
+			MethodName: "ListRelations",
+			Handler:    _Reader_ListRelations_Handler,
 		},
 		{
 			MethodName: "Check",
@@ -484,6 +609,10 @@ var Reader_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetGraph",
 			Handler:    _Reader_GetGraph_Handler,
+		},
+		{
+			MethodName: "Batch",
+			Handler:    _Reader_Batch_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
