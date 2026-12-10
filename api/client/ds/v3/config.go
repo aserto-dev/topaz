@@ -7,11 +7,11 @@ import (
 
 	"github.com/aserto-dev/topaz/api/client"
 	"github.com/aserto-dev/topaz/api/client/ds/internal"
-	des "github.com/aserto-dev/topaz/api/directory/v3/exporter"
-	dis "github.com/aserto-dev/topaz/api/directory/v3/importer"
-	dms "github.com/aserto-dev/topaz/api/directory/v3/model"
-	drs "github.com/aserto-dev/topaz/api/directory/v3/reader"
-	dws "github.com/aserto-dev/topaz/api/directory/v3/writer"
+	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
+	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
+	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
+	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
+	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 )
 
 var ErrInvalidConfig = errors.New("invalid config")
@@ -88,11 +88,11 @@ func connect(conns *internal.Connections, cfg *Config) (*Client, error) {
 	}
 
 	return &Client{
-		Reader:   newClient(reader, drs.NewReaderClient),
-		Writer:   newClient(writer, dws.NewWriterClient),
-		Importer: newClient(importer, dis.NewImporterClient),
-		Exporter: newClient(exporter, des.NewExporterClient),
-		Model:    newClient(model, dms.NewModelClient),
+		Reader:   newClient(reader, dsr.NewReaderClient),
+		Writer:   newClient(writer, dsw.NewWriterClient),
+		Importer: newClient(importer, dsi.NewImporterClient),
+		Exporter: newClient(exporter, dse.NewExporterClient),
+		Model:    newClient(model, dsm.NewModelClient),
 		conns:    conns.AsSlice(),
 	}, nil
 }

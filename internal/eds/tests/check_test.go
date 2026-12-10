@@ -8,8 +8,8 @@ import (
 	"runtime"
 	"testing"
 
-	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
+	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/server"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/sync/errgroup"
@@ -111,7 +111,7 @@ func setupBenchmark(b *testing.B, client *server.TestEdgeClient) {
 	assert.NoError(setManifest(client, manifest))
 
 	g, iCtx := errgroup.WithContext(b.Context())
-	stream, err := client.V3.Importer.Import(iCtx)
+	stream, err := client.V3.Writer.Import(iCtx)
 	assert.NoError(err)
 
 	g.Go(receiver(stream))
@@ -137,7 +137,7 @@ func loadChecks[T any]() ([]*T, error) {
 	return checks, nil
 }
 
-func receiver(stream dsi.Importer_ImportClient) func() error {
+func receiver(stream dsw.Writer_ImportClient) func() error {
 	return func() error {
 		for {
 			_, err := stream.Recv()

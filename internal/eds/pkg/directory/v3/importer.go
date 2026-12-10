@@ -27,11 +27,11 @@ type Importer struct {
 var _ dsi.ImporterServer = (*Importer)(nil)
 
 const (
-	objects   string = "objects"
-	relations string = "relations"
+	dsiObjects   string = "objects"
+	dsiRelations string = "relations"
 )
 
-type counters map[string]*dsi.ImportCounter
+type dsiCounters map[string]*dsi.ImportCounter
 
 func NewImporter(logger *zerolog.Logger, store *bdb.BoltDB) *Importer {
 	return &Importer{
@@ -43,9 +43,9 @@ func NewImporter(logger *zerolog.Logger, store *bdb.BoltDB) *Importer {
 func (s *Importer) Import(stream dsi.Importer_ImportServer) error {
 	ctx := stream.Context()
 
-	ctr := counters{
-		objects:   &dsi.ImportCounter{Recv: 0, Set: 0, Delete: 0, Error: 0, Type: objects},
-		relations: &dsi.ImportCounter{Recv: 0, Set: 0, Delete: 0, Error: 0, Type: relations},
+	ctr := dsiCounters{
+		dsiObjects:   &dsi.ImportCounter{Recv: 0, Set: 0, Delete: 0, Error: 0, Type: dsiObjects},
+		dsiRelations: &dsi.ImportCounter{Recv: 0, Set: 0, Delete: 0, Error: 0, Type: dsiRelations},
 	}
 
 	importErr := s.store.DB().Batch(func(tx *bolt.Tx) error {
@@ -86,26 +86,26 @@ func (s *Importer) Import(stream dsi.Importer_ImportServer) error {
 	return importErr
 }
 
-func (s *Importer) handleImportRequest(ctx context.Context, tx *bolt.Tx, req *dsi.ImportRequest, ctr counters) error {
+func (s *Importer) handleImportRequest(ctx context.Context, tx *bolt.Tx, req *dsi.ImportRequest, ctr dsiCounters) error {
 	switch m := req.GetMsg().(type) {
 	case *dsi.ImportRequest_Object:
 		if req.GetOpCode() == dsi.Opcode_OPCODE_SET {
 			if err := s.objectSetHandler(ctx, tx, m.Object); true {
-				ctr[objects] = updateCounter(ctr[objects], req.GetOpCode(), err)
+				ctr[dsiObjects] = s.updateCounter(ctr[dsiObjects], req.GetOpCode(), err)
 				return err
 			}
 		}
 
 		if req.GetOpCode() == dsi.Opcode_OPCODE_DELETE {
 			if err := s.objectDeleteHandler(ctx, tx, m.Object); true {
-				ctr[objects] = updateCounter(ctr[objects], req.GetOpCode(), err)
+				ctr[dsiObjects] = s.updateCounter(ctr[dsiObjects], req.GetOpCode(), err)
 				return err
 			}
 		}
 
 		if req.GetOpCode() == dsi.Opcode_OPCODE_DELETE_WITH_RELATIONS {
 			if err := s.objectDeleteWithRelationsHandler(ctx, tx, m.Object); true {
-				ctr[objects] = updateCounter(ctr[objects], req.GetOpCode(), err)
+				ctr[dsiObjects] = s.updateCounter(ctr[dsiObjects], req.GetOpCode(), err)
 				return err
 			}
 		}
@@ -115,14 +115,14 @@ func (s *Importer) handleImportRequest(ctx context.Context, tx *bolt.Tx, req *ds
 	case *dsi.ImportRequest_Relation:
 		if req.GetOpCode() == dsi.Opcode_OPCODE_SET {
 			if err := s.relationSetHandler(ctx, tx, m.Relation); true {
-				ctr[relations] = updateCounter(ctr[relations], req.GetOpCode(), err)
+				ctr[dsiRelations] = s.updateCounter(ctr[dsiRelations], req.GetOpCode(), err)
 				return err
 			}
 		}
 
 		if req.GetOpCode() == dsi.Opcode_OPCODE_DELETE {
 			if err := s.relationDeleteHandler(ctx, tx, m.Relation); true {
-				ctr[relations] = updateCounter(ctr[relations], req.GetOpCode(), err)
+				ctr[dsiRelations] = s.updateCounter(ctr[dsiRelations], req.GetOpCode(), err)
 				return err
 			}
 		}
@@ -151,7 +151,7 @@ func (s *Importer) objectSetHandler(ctx context.Context, tx *bolt.Tx, req *dsc.O
 
 	obj := ds.Object(req)
 	if err := obj.Validate(s.store.MC()); err != nil {
-		return modelValidateError(err)
+		return s.modelValidateError(err)
 	}
 
 	etag := obj.Hash()
@@ -188,7 +188,7 @@ func (s *Importer) objectDeleteHandler(ctx context.Context, tx *bolt.Tx, req *ds
 
 	obj := ds.Object(req)
 	if err := obj.Validate(s.store.MC()); err != nil {
-		return modelValidateError(err)
+		return s.modelValidateError(err)
 	}
 
 	if err := bdb.Delete(ctx, tx, bdb.ObjectsPath, obj.Key()); err != nil {
@@ -211,7 +211,7 @@ func (s *Importer) objectDeleteWithRelationsHandler(ctx context.Context, tx *bol
 
 	obj := ds.Object(req)
 	if err := obj.Validate(s.store.MC()); err != nil {
-		return modelValidateError(err)
+		return s.modelValidateError(err)
 	}
 
 	if err := bdb.Delete(ctx, tx, bdb.ObjectsPath, obj.Key()); err != nil {
@@ -267,7 +267,7 @@ func (s *Importer) relationSetHandler(ctx context.Context, tx *bolt.Tx, req *dsc
 
 	rel := ds.Relation(req)
 	if err := rel.Validate(s.store.MC()); err != nil {
-		return modelValidateError(err)
+		return s.modelValidateError(err)
 	}
 
 	etag := rel.Hash()
@@ -308,7 +308,7 @@ func (s *Importer) relationDeleteHandler(ctx context.Context, tx *bolt.Tx, req *
 
 	rel := ds.Relation(req)
 	if err := rel.Validate(s.store.MC()); err != nil {
-		return modelValidateError(err)
+		return s.modelValidateError(err)
 	}
 
 	if err := bdb.Delete(ctx, tx, bdb.RelationsObjPath, rel.ObjKey()); err != nil {
@@ -322,7 +322,7 @@ func (s *Importer) relationDeleteHandler(ctx context.Context, tx *bolt.Tx, req *
 	return nil
 }
 
-func (s *Importer) sendCounters(ctr counters, stream dsi.Importer_ImportServer) error {
+func (s *Importer) sendCounters(ctr dsiCounters, stream dsi.Importer_ImportServer) error {
 	for _, c := range ctr {
 		if err := stream.Send(&dsi.ImportResponse{Msg: &dsi.ImportResponse_Counter{Counter: c}}); err != nil {
 			s.logger.Error().Err(err).Msgf("sending %q counter to client", c.GetType())
@@ -333,7 +333,7 @@ func (s *Importer) sendCounters(ctr counters, stream dsi.Importer_ImportServer) 
 	return nil
 }
 
-func updateCounter(c *dsi.ImportCounter, opCode dsi.Opcode, err error) *dsi.ImportCounter {
+func (s *Importer) updateCounter(c *dsi.ImportCounter, opCode dsi.Opcode, err error) *dsi.ImportCounter {
 	c.Recv++
 
 	switch {
@@ -350,7 +350,7 @@ func updateCounter(c *dsi.ImportCounter, opCode dsi.Opcode, err error) *dsi.Impo
 	return c
 }
 
-func modelValidateError(e error) error {
+func (s *Importer) modelValidateError(e error) error {
 	var x *aerr.AsertoError
 	if ok := errors.As(e, &x); ok {
 		dataMsg, ok := x.Fields()[aerr.MessageKey].(string)

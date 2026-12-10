@@ -3,17 +3,17 @@ package safe
 import (
 	"iter"
 
-	dsc3 "github.com/aserto-dev/topaz/api/directory/v3/common"
-	dsr3 "github.com/aserto-dev/topaz/api/directory/v3/reader"
+	dsc "github.com/aserto-dev/topaz/api/directory/v3/common"
+	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 )
 
 type SafeChecks struct {
-	*dsr3.ChecksRequest
+	*dsr.ChecksRequest
 }
 
-func Checks(i *dsr3.ChecksRequest) *SafeChecks {
+func Checks(i *dsr.ChecksRequest) *SafeChecks {
 	if i.GetDefault() == nil {
-		i.Default = &dsr3.CheckRequest{}
+		i.Default = &dsr.CheckRequest{}
 	}
 
 	return &SafeChecks{i}
@@ -22,7 +22,7 @@ func Checks(i *dsr3.ChecksRequest) *SafeChecks {
 // CheckRequests returns an iterator that materializes all checks in order.
 func (c *SafeChecks) CheckRequests() iter.Seq[SafeCheck] {
 	return func(yield func(SafeCheck) bool) {
-		defaults := &dsc3.RelationIdentifier{
+		defaults := &dsc.RelationIdentifier{
 			ObjectType:  c.GetDefault().GetObjectType(),
 			ObjectId:    c.GetDefault().GetObjectId(),
 			Relation:    c.GetDefault().GetRelation(),
@@ -31,7 +31,7 @@ func (c *SafeChecks) CheckRequests() iter.Seq[SafeCheck] {
 		}
 
 		for _, check := range c.Checks {
-			req := &dsr3.CheckRequest{
+			req := &dsr.CheckRequest{
 				ObjectType:  fallback(check.GetObjectType(), defaults.GetObjectType()),
 				ObjectId:    fallback(check.GetObjectId(), defaults.GetObjectId()),
 				Relation:    fallback(check.GetRelation(), defaults.GetRelation()),

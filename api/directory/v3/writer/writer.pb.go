@@ -25,6 +25,58 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type Opcode int32
+
+const (
+	Opcode_OPCODE_UNKNOWN               Opcode = 0
+	Opcode_OPCODE_SET                   Opcode = 1
+	Opcode_OPCODE_DELETE                Opcode = 2
+	Opcode_OPCODE_DELETE_WITH_RELATIONS Opcode = 3
+)
+
+// Enum value maps for Opcode.
+var (
+	Opcode_name = map[int32]string{
+		0: "OPCODE_UNKNOWN",
+		1: "OPCODE_SET",
+		2: "OPCODE_DELETE",
+		3: "OPCODE_DELETE_WITH_RELATIONS",
+	}
+	Opcode_value = map[string]int32{
+		"OPCODE_UNKNOWN":               0,
+		"OPCODE_SET":                   1,
+		"OPCODE_DELETE":                2,
+		"OPCODE_DELETE_WITH_RELATIONS": 3,
+	}
+)
+
+func (x Opcode) Enum() *Opcode {
+	p := new(Opcode)
+	*p = x
+	return p
+}
+
+func (x Opcode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Opcode) Descriptor() protoreflect.EnumDescriptor {
+	return file_v3_writer_writer_proto_enumTypes[0].Descriptor()
+}
+
+func (Opcode) Type() protoreflect.EnumType {
+	return &file_v3_writer_writer_proto_enumTypes[0]
+}
+
+func (x Opcode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Opcode.Descriptor instead.
+func (Opcode) EnumDescriptor() ([]byte, []int) {
+	return file_v3_writer_writer_proto_rawDescGZIP(), []int{0}
+}
+
 type SetObjectRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// object instance
@@ -448,6 +500,329 @@ func (x *DeleteRelationResponse) GetResult() *emptypb.Empty {
 	return nil
 }
 
+type ImportRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// operation Opcode enum value
+	OpCode Opcode `protobuf:"varint,1,opt,name=op_code,proto3,enum=aserto.directory.writer.v3.Opcode" json:"op_code,omitempty"`
+	// one of message Object or Relation
+	//
+	// Types that are valid to be assigned to Msg:
+	//
+	//	*ImportRequest_Object
+	//	*ImportRequest_Relation
+	Msg           isImportRequest_Msg `protobuf_oneof:"msg"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ImportRequest) Reset() {
+	*x = ImportRequest{}
+	mi := &file_v3_writer_writer_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImportRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImportRequest) ProtoMessage() {}
+
+func (x *ImportRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_v3_writer_writer_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImportRequest.ProtoReflect.Descriptor instead.
+func (*ImportRequest) Descriptor() ([]byte, []int) {
+	return file_v3_writer_writer_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ImportRequest) GetOpCode() Opcode {
+	if x != nil {
+		return x.OpCode
+	}
+	return Opcode_OPCODE_UNKNOWN
+}
+
+func (x *ImportRequest) GetMsg() isImportRequest_Msg {
+	if x != nil {
+		return x.Msg
+	}
+	return nil
+}
+
+func (x *ImportRequest) GetObject() *common.Object {
+	if x != nil {
+		if x, ok := x.Msg.(*ImportRequest_Object); ok {
+			return x.Object
+		}
+	}
+	return nil
+}
+
+func (x *ImportRequest) GetRelation() *common.Relation {
+	if x != nil {
+		if x, ok := x.Msg.(*ImportRequest_Relation); ok {
+			return x.Relation
+		}
+	}
+	return nil
+}
+
+type isImportRequest_Msg interface {
+	isImportRequest_Msg()
+}
+
+type ImportRequest_Object struct {
+	// object import message
+	Object *common.Object `protobuf:"bytes,5,opt,name=object,proto3,oneof"`
+}
+
+type ImportRequest_Relation struct {
+	// relation import message
+	Relation *common.Relation `protobuf:"bytes,6,opt,name=relation,proto3,oneof"`
+}
+
+func (*ImportRequest_Object) isImportRequest_Msg() {}
+
+func (*ImportRequest_Relation) isImportRequest_Msg() {}
+
+type ImportResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Msg:
+	//
+	//	*ImportResponse_Status
+	//	*ImportResponse_Counter
+	Msg           isImportResponse_Msg `protobuf_oneof:"msg"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ImportResponse) Reset() {
+	*x = ImportResponse{}
+	mi := &file_v3_writer_writer_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImportResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImportResponse) ProtoMessage() {}
+
+func (x *ImportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_v3_writer_writer_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImportResponse.ProtoReflect.Descriptor instead.
+func (*ImportResponse) Descriptor() ([]byte, []int) {
+	return file_v3_writer_writer_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ImportResponse) GetMsg() isImportResponse_Msg {
+	if x != nil {
+		return x.Msg
+	}
+	return nil
+}
+
+func (x *ImportResponse) GetStatus() *ImportStatus {
+	if x != nil {
+		if x, ok := x.Msg.(*ImportResponse_Status); ok {
+			return x.Status
+		}
+	}
+	return nil
+}
+
+func (x *ImportResponse) GetCounter() *ImportCounter {
+	if x != nil {
+		if x, ok := x.Msg.(*ImportResponse_Counter); ok {
+			return x.Counter
+		}
+	}
+	return nil
+}
+
+type isImportResponse_Msg interface {
+	isImportResponse_Msg()
+}
+
+type ImportResponse_Status struct {
+	// import status message
+	Status *ImportStatus `protobuf:"bytes,4,opt,name=status,proto3,oneof"`
+}
+
+type ImportResponse_Counter struct {
+	// import counter per type
+	Counter *ImportCounter `protobuf:"bytes,5,opt,name=counter,proto3,oneof"`
+}
+
+func (*ImportResponse_Status) isImportResponse_Msg() {}
+
+func (*ImportResponse_Counter) isImportResponse_Msg() {}
+
+type ImportCounter struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// number of messages received
+	Recv uint64 `protobuf:"varint,1,opt,name=recv,proto3" json:"recv,omitempty"`
+	// number of messages with OPCODE_SET
+	Set uint64 `protobuf:"varint,2,opt,name=set,proto3" json:"set,omitempty"`
+	// number of messages with OPCODE_DELETE
+	Delete uint64 `protobuf:"varint,3,opt,name=delete,proto3" json:"delete,omitempty"`
+	// number of messages resulting in error
+	Error uint64 `protobuf:"varint,4,opt,name=error,proto3" json:"error,omitempty"`
+	// counter of type (object|relation)
+	Type          string `protobuf:"bytes,5,opt,name=type,proto3" json:"type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ImportCounter) Reset() {
+	*x = ImportCounter{}
+	mi := &file_v3_writer_writer_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImportCounter) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImportCounter) ProtoMessage() {}
+
+func (x *ImportCounter) ProtoReflect() protoreflect.Message {
+	mi := &file_v3_writer_writer_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImportCounter.ProtoReflect.Descriptor instead.
+func (*ImportCounter) Descriptor() ([]byte, []int) {
+	return file_v3_writer_writer_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ImportCounter) GetRecv() uint64 {
+	if x != nil {
+		return x.Recv
+	}
+	return 0
+}
+
+func (x *ImportCounter) GetSet() uint64 {
+	if x != nil {
+		return x.Set
+	}
+	return 0
+}
+
+func (x *ImportCounter) GetDelete() uint64 {
+	if x != nil {
+		return x.Delete
+	}
+	return 0
+}
+
+func (x *ImportCounter) GetError() uint64 {
+	if x != nil {
+		return x.Error
+	}
+	return 0
+}
+
+func (x *ImportCounter) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+type ImportStatus struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// gRPC status code (google.golang.org/grpc/codes)
+	Code uint32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// gRPC status message (google.golang.org/grpc/status)
+	Msg string `protobuf:"bytes,2,opt,name=msg,proto3" json:"msg,omitempty"`
+	// req contains the original import request message
+	Req           *ImportRequest `protobuf:"bytes,3,opt,name=req,proto3" json:"req,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ImportStatus) Reset() {
+	*x = ImportStatus{}
+	mi := &file_v3_writer_writer_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImportStatus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImportStatus) ProtoMessage() {}
+
+func (x *ImportStatus) ProtoReflect() protoreflect.Message {
+	mi := &file_v3_writer_writer_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImportStatus.ProtoReflect.Descriptor instead.
+func (*ImportStatus) Descriptor() ([]byte, []int) {
+	return file_v3_writer_writer_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ImportStatus) GetCode() uint32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *ImportStatus) GetMsg() string {
+	if x != nil {
+		return x.Msg
+	}
+	return ""
+}
+
+func (x *ImportStatus) GetReq() *ImportRequest {
+	if x != nil {
+		return x.Req
+	}
+	return nil
+}
+
 var File_v3_writer_writer_proto protoreflect.FileDescriptor
 
 const file_v3_writer_writer_proto_rawDesc = "" +
@@ -477,7 +852,32 @@ const file_v3_writer_writer_proto_rawDesc = "" +
 	"subject_id\x122\n" +
 	"\x10subject_relation\x18\x06 \x01(\tB\x06\xe2A\x01\x01\x18\x00R\x10subject_relation\"P\n" +
 	"\x16DeleteRelationResponse\x126\n" +
-	"\x06result\x18\x01 \x01(\v2\x16.google.protobuf.EmptyB\x06\xe2A\x01\x03\x18\x00R\x06result2\x85\b\n" +
+	"\x06result\x18\x01 \x01(\v2\x16.google.protobuf.EmptyB\x06\xe2A\x01\x03\x18\x00R\x06result\"\xee\x01\n" +
+	"\rImportRequest\x12D\n" +
+	"\aop_code\x18\x01 \x01(\x0e2\".aserto.directory.writer.v3.OpcodeB\x06\xe2A\x01\x02\x18\x00R\aop_code\x12D\n" +
+	"\x06object\x18\x05 \x01(\v2\".aserto.directory.common.v3.ObjectB\x06\xe2A\x01\x01\x18\x00H\x00R\x06object\x12J\n" +
+	"\brelation\x18\x06 \x01(\v2$.aserto.directory.common.v3.RelationB\x06\xe2A\x01\x01\x18\x00H\x00R\brelationB\x05\n" +
+	"\x03msg\"\xd0\x01\n" +
+	"\x0eImportResponse\x12J\n" +
+	"\x06status\x18\x04 \x01(\v2(.aserto.directory.writer.v3.ImportStatusB\x06\xe2A\x01\x03\x18\x00H\x00R\x06status\x12M\n" +
+	"\acounter\x18\x05 \x01(\v2).aserto.directory.writer.v3.ImportCounterB\x06\xe2A\x01\x03\x18\x00H\x00R\acounterB\x05\n" +
+	"\x03msgJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03R\x06objectR\brelation\"\x9f\x01\n" +
+	"\rImportCounter\x12\x1a\n" +
+	"\x04recv\x18\x01 \x01(\x04B\x06\xe2A\x01\x03\x18\x00R\x04recv\x12\x18\n" +
+	"\x03set\x18\x02 \x01(\x04B\x06\xe2A\x01\x03\x18\x00R\x03set\x12\x1e\n" +
+	"\x06delete\x18\x03 \x01(\x04B\x06\xe2A\x01\x03\x18\x00R\x06delete\x12\x1c\n" +
+	"\x05error\x18\x04 \x01(\x04B\x06\xe2A\x01\x03\x18\x00R\x05error\x12\x1a\n" +
+	"\x04type\x18\x05 \x01(\tB\x06\xe2A\x01\x03\x18\x00R\x04type\"\x89\x01\n" +
+	"\fImportStatus\x12\x1a\n" +
+	"\x04code\x18\x01 \x01(\rB\x06\xe2A\x01\x03\x18\x00R\x04code\x12\x18\n" +
+	"\x03msg\x18\x02 \x01(\tB\x06\xe2A\x01\x03\x18\x00R\x03msg\x12C\n" +
+	"\x03req\x18\x03 \x01(\v2).aserto.directory.writer.v3.ImportRequestB\x06\xe2A\x01\x03\x18\x00R\x03req*a\n" +
+	"\x06Opcode\x12\x12\n" +
+	"\x0eOPCODE_UNKNOWN\x10\x00\x12\x0e\n" +
+	"\n" +
+	"OPCODE_SET\x10\x01\x12\x11\n" +
+	"\rOPCODE_DELETE\x10\x02\x12 \n" +
+	"\x1cOPCODE_DELETE_WITH_RELATIONS\x10\x032\xec\b\n" +
 	"\x06Writer\x12\xe4\x01\n" +
 	"\tSetObject\x12,.aserto.directory.writer.v3.SetObjectRequest\x1a-.aserto.directory.writer.v3.SetObjectResponse\"z\xfaPQ\n" +
 	"\tdirectory\n" +
@@ -495,7 +895,8 @@ const file_v3_writer_writer_proto_rawDesc = "" +
 	"\x0eDeleteRelation\x121.aserto.directory.writer.v3.DeleteRelationRequest\x1a2.aserto.directory.writer.v3.DeleteRelationResponse\"\x8d\x01\xfaPe\n" +
 	"\tdirectory\n" +
 	"\x06delete\n" +
-	"\brelation\x12\x0fDelete relation\x1a\x10Delete relation.*#directory.writer.v3.relation.delete\x82\xd3\xe4\x93\x02\x1c*\x1a/api/v3/directory/relation\x88\x02\x00B\x9c\x04\xfaP\xdc\x03\n" +
+	"\brelation\x12\x0fDelete relation\x1a\x10Delete relation.*#directory.writer.v3.relation.delete\x82\xd3\xe4\x93\x02\x1c*\x1a/api/v3/directory/relation\x88\x02\x00\x12e\n" +
+	"\x06Import\x12).aserto.directory.writer.v3.ImportRequest\x1a*.aserto.directory.writer.v3.ImportResponse\"\x00(\x010\x01B\x9c\x04\xfaP\xdc\x03\n" +
 	"\xc1\x01\n" +
 	"\x17Topaz Directory Service*T\n" +
 	"\x1bTopaz Authorization Project\x12#https://github.com/aserto-dev/topaz\x1a\x10support@topaz.sh2K\n" +
@@ -530,40 +931,54 @@ func file_v3_writer_writer_proto_rawDescGZIP() []byte {
 	return file_v3_writer_writer_proto_rawDescData
 }
 
-var file_v3_writer_writer_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_v3_writer_writer_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_v3_writer_writer_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_v3_writer_writer_proto_goTypes = []any{
-	(*SetObjectRequest)(nil),       // 0: aserto.directory.writer.v3.SetObjectRequest
-	(*SetObjectResponse)(nil),      // 1: aserto.directory.writer.v3.SetObjectResponse
-	(*DeleteObjectRequest)(nil),    // 2: aserto.directory.writer.v3.DeleteObjectRequest
-	(*DeleteObjectResponse)(nil),   // 3: aserto.directory.writer.v3.DeleteObjectResponse
-	(*SetRelationRequest)(nil),     // 4: aserto.directory.writer.v3.SetRelationRequest
-	(*SetRelationResponse)(nil),    // 5: aserto.directory.writer.v3.SetRelationResponse
-	(*DeleteRelationRequest)(nil),  // 6: aserto.directory.writer.v3.DeleteRelationRequest
-	(*DeleteRelationResponse)(nil), // 7: aserto.directory.writer.v3.DeleteRelationResponse
-	(*common.Object)(nil),          // 8: aserto.directory.common.v3.Object
-	(*emptypb.Empty)(nil),          // 9: google.protobuf.Empty
-	(*common.Relation)(nil),        // 10: aserto.directory.common.v3.Relation
+	(Opcode)(0),                    // 0: aserto.directory.writer.v3.Opcode
+	(*SetObjectRequest)(nil),       // 1: aserto.directory.writer.v3.SetObjectRequest
+	(*SetObjectResponse)(nil),      // 2: aserto.directory.writer.v3.SetObjectResponse
+	(*DeleteObjectRequest)(nil),    // 3: aserto.directory.writer.v3.DeleteObjectRequest
+	(*DeleteObjectResponse)(nil),   // 4: aserto.directory.writer.v3.DeleteObjectResponse
+	(*SetRelationRequest)(nil),     // 5: aserto.directory.writer.v3.SetRelationRequest
+	(*SetRelationResponse)(nil),    // 6: aserto.directory.writer.v3.SetRelationResponse
+	(*DeleteRelationRequest)(nil),  // 7: aserto.directory.writer.v3.DeleteRelationRequest
+	(*DeleteRelationResponse)(nil), // 8: aserto.directory.writer.v3.DeleteRelationResponse
+	(*ImportRequest)(nil),          // 9: aserto.directory.writer.v3.ImportRequest
+	(*ImportResponse)(nil),         // 10: aserto.directory.writer.v3.ImportResponse
+	(*ImportCounter)(nil),          // 11: aserto.directory.writer.v3.ImportCounter
+	(*ImportStatus)(nil),           // 12: aserto.directory.writer.v3.ImportStatus
+	(*common.Object)(nil),          // 13: aserto.directory.common.v3.Object
+	(*emptypb.Empty)(nil),          // 14: google.protobuf.Empty
+	(*common.Relation)(nil),        // 15: aserto.directory.common.v3.Relation
 }
 var file_v3_writer_writer_proto_depIdxs = []int32{
-	8,  // 0: aserto.directory.writer.v3.SetObjectRequest.object:type_name -> aserto.directory.common.v3.Object
-	8,  // 1: aserto.directory.writer.v3.SetObjectResponse.result:type_name -> aserto.directory.common.v3.Object
-	9,  // 2: aserto.directory.writer.v3.DeleteObjectResponse.result:type_name -> google.protobuf.Empty
-	10, // 3: aserto.directory.writer.v3.SetRelationRequest.relation:type_name -> aserto.directory.common.v3.Relation
-	10, // 4: aserto.directory.writer.v3.SetRelationResponse.result:type_name -> aserto.directory.common.v3.Relation
-	9,  // 5: aserto.directory.writer.v3.DeleteRelationResponse.result:type_name -> google.protobuf.Empty
-	0,  // 6: aserto.directory.writer.v3.Writer.SetObject:input_type -> aserto.directory.writer.v3.SetObjectRequest
-	2,  // 7: aserto.directory.writer.v3.Writer.DeleteObject:input_type -> aserto.directory.writer.v3.DeleteObjectRequest
-	4,  // 8: aserto.directory.writer.v3.Writer.SetRelation:input_type -> aserto.directory.writer.v3.SetRelationRequest
-	6,  // 9: aserto.directory.writer.v3.Writer.DeleteRelation:input_type -> aserto.directory.writer.v3.DeleteRelationRequest
-	1,  // 10: aserto.directory.writer.v3.Writer.SetObject:output_type -> aserto.directory.writer.v3.SetObjectResponse
-	3,  // 11: aserto.directory.writer.v3.Writer.DeleteObject:output_type -> aserto.directory.writer.v3.DeleteObjectResponse
-	5,  // 12: aserto.directory.writer.v3.Writer.SetRelation:output_type -> aserto.directory.writer.v3.SetRelationResponse
-	7,  // 13: aserto.directory.writer.v3.Writer.DeleteRelation:output_type -> aserto.directory.writer.v3.DeleteRelationResponse
-	10, // [10:14] is the sub-list for method output_type
-	6,  // [6:10] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	13, // 0: aserto.directory.writer.v3.SetObjectRequest.object:type_name -> aserto.directory.common.v3.Object
+	13, // 1: aserto.directory.writer.v3.SetObjectResponse.result:type_name -> aserto.directory.common.v3.Object
+	14, // 2: aserto.directory.writer.v3.DeleteObjectResponse.result:type_name -> google.protobuf.Empty
+	15, // 3: aserto.directory.writer.v3.SetRelationRequest.relation:type_name -> aserto.directory.common.v3.Relation
+	15, // 4: aserto.directory.writer.v3.SetRelationResponse.result:type_name -> aserto.directory.common.v3.Relation
+	14, // 5: aserto.directory.writer.v3.DeleteRelationResponse.result:type_name -> google.protobuf.Empty
+	0,  // 6: aserto.directory.writer.v3.ImportRequest.op_code:type_name -> aserto.directory.writer.v3.Opcode
+	13, // 7: aserto.directory.writer.v3.ImportRequest.object:type_name -> aserto.directory.common.v3.Object
+	15, // 8: aserto.directory.writer.v3.ImportRequest.relation:type_name -> aserto.directory.common.v3.Relation
+	12, // 9: aserto.directory.writer.v3.ImportResponse.status:type_name -> aserto.directory.writer.v3.ImportStatus
+	11, // 10: aserto.directory.writer.v3.ImportResponse.counter:type_name -> aserto.directory.writer.v3.ImportCounter
+	9,  // 11: aserto.directory.writer.v3.ImportStatus.req:type_name -> aserto.directory.writer.v3.ImportRequest
+	1,  // 12: aserto.directory.writer.v3.Writer.SetObject:input_type -> aserto.directory.writer.v3.SetObjectRequest
+	3,  // 13: aserto.directory.writer.v3.Writer.DeleteObject:input_type -> aserto.directory.writer.v3.DeleteObjectRequest
+	5,  // 14: aserto.directory.writer.v3.Writer.SetRelation:input_type -> aserto.directory.writer.v3.SetRelationRequest
+	7,  // 15: aserto.directory.writer.v3.Writer.DeleteRelation:input_type -> aserto.directory.writer.v3.DeleteRelationRequest
+	9,  // 16: aserto.directory.writer.v3.Writer.Import:input_type -> aserto.directory.writer.v3.ImportRequest
+	2,  // 17: aserto.directory.writer.v3.Writer.SetObject:output_type -> aserto.directory.writer.v3.SetObjectResponse
+	4,  // 18: aserto.directory.writer.v3.Writer.DeleteObject:output_type -> aserto.directory.writer.v3.DeleteObjectResponse
+	6,  // 19: aserto.directory.writer.v3.Writer.SetRelation:output_type -> aserto.directory.writer.v3.SetRelationResponse
+	8,  // 20: aserto.directory.writer.v3.Writer.DeleteRelation:output_type -> aserto.directory.writer.v3.DeleteRelationResponse
+	10, // 21: aserto.directory.writer.v3.Writer.Import:output_type -> aserto.directory.writer.v3.ImportResponse
+	17, // [17:22] is the sub-list for method output_type
+	12, // [12:17] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_v3_writer_writer_proto_init() }
@@ -571,18 +986,27 @@ func file_v3_writer_writer_proto_init() {
 	if File_v3_writer_writer_proto != nil {
 		return
 	}
+	file_v3_writer_writer_proto_msgTypes[8].OneofWrappers = []any{
+		(*ImportRequest_Object)(nil),
+		(*ImportRequest_Relation)(nil),
+	}
+	file_v3_writer_writer_proto_msgTypes[9].OneofWrappers = []any{
+		(*ImportResponse_Status)(nil),
+		(*ImportResponse_Counter)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_v3_writer_writer_proto_rawDesc), len(file_v3_writer_writer_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   8,
+			NumEnums:      1,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_v3_writer_writer_proto_goTypes,
 		DependencyIndexes: file_v3_writer_writer_proto_depIdxs,
+		EnumInfos:         file_v3_writer_writer_proto_enumTypes,
 		MessageInfos:      file_v3_writer_writer_proto_msgTypes,
 	}.Build()
 	File_v3_writer_writer_proto = out.File

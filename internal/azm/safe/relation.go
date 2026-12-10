@@ -5,8 +5,8 @@ import (
 	"hash/fnv"
 	"strconv"
 
-	dsc3 "github.com/aserto-dev/topaz/api/directory/v3/common"
-	dsr3 "github.com/aserto-dev/topaz/api/directory/v3/reader"
+	dsc "github.com/aserto-dev/topaz/api/directory/v3/common"
+	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	"github.com/aserto-dev/topaz/internal/azm/cache"
 	"github.com/aserto-dev/topaz/internal/azm/model"
 	"github.com/aserto-dev/topaz/pkg/directory/derr"
@@ -14,12 +14,12 @@ import (
 
 // SafeRelation identifier.
 type SafeRelation struct {
-	*dsc3.RelationIdentifier
+	*dsc.RelationIdentifier
 
 	HasSubjectRelation bool
 }
 
-func Relation(i *dsc3.RelationIdentifier) *SafeRelation { return &SafeRelation{i, true} }
+func Relation(i *dsc.RelationIdentifier) *SafeRelation { return &SafeRelation{i, true} }
 
 type SafeRelationIdentifier struct {
 	*model.RelationRef
@@ -34,10 +34,10 @@ type SafeRelations struct {
 	*SafeRelation
 }
 
-func GetRelation(i *dsr3.GetRelationRequest) *SafeRelations {
+func GetRelation(i *dsr.GetRelationRequest) *SafeRelations {
 	return &SafeRelations{
 		&SafeRelation{
-			RelationIdentifier: &dsc3.RelationIdentifier{
+			RelationIdentifier: &dsc.RelationIdentifier{
 				ObjectType:      i.GetObjectType(),
 				ObjectId:        i.GetObjectId(),
 				Relation:        i.GetRelation(),
@@ -50,10 +50,10 @@ func GetRelation(i *dsr3.GetRelationRequest) *SafeRelations {
 	}
 }
 
-func GetRelations(i *dsr3.GetRelationsRequest) *SafeRelations {
+func GetRelations(i *dsr.GetRelationsRequest) *SafeRelations {
 	return &SafeRelations{
 		&SafeRelation{
-			RelationIdentifier: &dsc3.RelationIdentifier{
+			RelationIdentifier: &dsc.RelationIdentifier{
 				ObjectType:      i.GetObjectType(),
 				ObjectId:        i.GetObjectId(),
 				Relation:        i.GetRelation(),
@@ -66,15 +66,15 @@ func GetRelations(i *dsr3.GetRelationsRequest) *SafeRelations {
 	}
 }
 
-func (i *SafeRelation) Object() *dsc3.ObjectIdentifier {
-	return &dsc3.ObjectIdentifier{
+func (i *SafeRelation) Object() *dsc.ObjectIdentifier {
+	return &dsc.ObjectIdentifier{
 		ObjectType: i.GetObjectType(),
 		ObjectId:   i.GetObjectId(),
 	}
 }
 
-func (i *SafeRelation) Subject() *dsc3.ObjectIdentifier {
-	return &dsc3.ObjectIdentifier{
+func (i *SafeRelation) Subject() *dsc.ObjectIdentifier {
+	return &dsc.ObjectIdentifier{
 		ObjectType: i.GetSubjectType(),
 		ObjectId:   i.GetSubjectId(),
 	}

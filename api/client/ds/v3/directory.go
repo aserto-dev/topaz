@@ -3,11 +3,11 @@ package ds
 import (
 	"github.com/aserto-dev/topaz/api/client"
 	"github.com/aserto-dev/topaz/api/client/internal/hosted"
-	des "github.com/aserto-dev/topaz/api/directory/v3/exporter"
-	dis "github.com/aserto-dev/topaz/api/directory/v3/importer"
-	dms "github.com/aserto-dev/topaz/api/directory/v3/model"
-	drs "github.com/aserto-dev/topaz/api/directory/v3/reader"
-	dws "github.com/aserto-dev/topaz/api/directory/v3/writer"
+	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
+	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
+	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
+	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
+	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 	"github.com/hashicorp/go-multierror"
 	"github.com/pkg/errors"
 	"google.golang.org/grpc"
@@ -16,19 +16,19 @@ import (
 // Client provides access to the Aserto Directory APIs.
 type Client struct {
 	// Client for the directory reader service.
-	Reader drs.ReaderClient
+	Reader dsr.ReaderClient
 
 	// Client for the directory writer service.
-	Writer dws.WriterClient
+	Writer dsw.WriterClient
 
 	// Client for the directory importer service.
-	Importer dis.ImporterClient
+	Importer dsi.ImporterClient
 
 	// Client for the directory exporter service.
-	Exporter des.ExporterClient
+	Exporter dse.ExporterClient
 
 	// Client for the directory model service.
-	Model dms.ModelClient
+	Model dsm.ModelClient
 
 	conns []*grpc.ClientConn
 }
@@ -50,11 +50,11 @@ func New(opts ...client.ConnectionOption) (*Client, error) {
 	}
 
 	return &Client{
-		Reader:   drs.NewReaderClient(conn),
-		Writer:   dws.NewWriterClient(conn),
-		Importer: dis.NewImporterClient(conn),
-		Exporter: des.NewExporterClient(conn),
-		Model:    dms.NewModelClient(conn),
+		Reader:   dsr.NewReaderClient(conn),
+		Writer:   dsw.NewWriterClient(conn),
+		Importer: dsi.NewImporterClient(conn),
+		Exporter: dse.NewExporterClient(conn),
+		Model:    dsm.NewModelClient(conn),
 		conns:    []*grpc.ClientConn{conn},
 	}, nil
 }
@@ -62,11 +62,11 @@ func New(opts ...client.ConnectionOption) (*Client, error) {
 // FromConnection returns a new Client using an existing connection.
 func FromConnection(conn *grpc.ClientConn) *Client {
 	return &Client{
-		Reader:   drs.NewReaderClient(conn),
-		Writer:   dws.NewWriterClient(conn),
-		Importer: dis.NewImporterClient(conn),
-		Exporter: des.NewExporterClient(conn),
-		Model:    dms.NewModelClient(conn),
+		Reader:   dsr.NewReaderClient(conn),
+		Writer:   dsw.NewWriterClient(conn),
+		Importer: dsi.NewImporterClient(conn),
+		Exporter: dse.NewExporterClient(conn),
+		Model:    dsm.NewModelClient(conn),
 		conns:    []*grpc.ClientConn{conn},
 	}
 }

@@ -144,6 +144,13 @@ linters:
       - path: internal/eds/pkg/directory/v3/exporter.go
         linters:
           - dupl
+      - path: internal/eds/pkg/directory/v3/importer.go
+        linters:
+          - dupl
+      - path: internal/eds/pkg/directory/v3/writer.import.go
+        linters:
+          - dupl
+
       # - path: topaz/cmd/certs/
       #   linters:
       #     - staticcheck # See https://github.com/dominikh/go-tools/issues/1737
