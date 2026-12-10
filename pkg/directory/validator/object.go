@@ -1,12 +1,12 @@
 package validator
 
 import (
-	dsc3 "github.com/aserto-dev/topaz/api/directory/v3/common"
-	dsr3 "github.com/aserto-dev/topaz/api/directory/v3/reader"
-	dsw3 "github.com/aserto-dev/topaz/api/directory/v3/writer"
+	dsc "github.com/aserto-dev/topaz/api/directory/v3/common"
+	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
+	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 )
 
-func Object(msg *dsc3.Object) error {
+func Object(msg *dsc.Object) error {
 	if msg == nil {
 		return nil
 	}
@@ -30,7 +30,7 @@ func Object(msg *dsc3.Object) error {
 	return nil
 }
 
-func ObjectIdentifier(msg *dsc3.ObjectIdentifier) error {
+func ObjectIdentifier(msg *dsc.ObjectIdentifier) error {
 	if msg == nil {
 		return nil
 	}
@@ -46,7 +46,7 @@ func ObjectIdentifier(msg *dsc3.ObjectIdentifier) error {
 	return nil
 }
 
-func GetObjectRequest(msg *dsr3.GetObjectRequest) error {
+func GetObjectRequest(msg *dsr.GetObjectRequest) error {
 	if msg == nil {
 		return nil
 	}
@@ -62,7 +62,7 @@ func GetObjectRequest(msg *dsr3.GetObjectRequest) error {
 	return nil
 }
 
-func GetObjectsRequest(msg *dsr3.GetObjectsRequest) error {
+func GetObjectsRequest(msg *dsr.GetObjectsRequest) error {
 	if msg == nil {
 		return nil
 	}
@@ -78,7 +78,7 @@ func GetObjectsRequest(msg *dsr3.GetObjectsRequest) error {
 	return nil
 }
 
-func GetObjectManyRequest(msg *dsr3.GetObjectManyRequest) error {
+func GetObjectManyRequest(msg *dsr.GetObjectManyRequest) error {
 	if msg == nil || msg.GetParam() == nil || len(msg.GetParam()) == 0 {
 		return nil
 	}
@@ -92,7 +92,7 @@ func GetObjectManyRequest(msg *dsr3.GetObjectManyRequest) error {
 	return nil
 }
 
-func SetObjectRequest(msg *dsw3.SetObjectRequest) error {
+func SetObjectRequest(msg *dsw.SetObjectRequest) error {
 	if msg == nil || msg.GetObject() == nil {
 		return nil
 	}
@@ -104,7 +104,7 @@ func SetObjectRequest(msg *dsw3.SetObjectRequest) error {
 	return nil
 }
 
-func DeleteObjectRequest(msg *dsw3.DeleteObjectRequest) error {
+func DeleteObjectRequest(msg *dsw.DeleteObjectRequest) error {
 	if msg == nil {
 		return nil
 	}
