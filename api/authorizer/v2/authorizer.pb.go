@@ -1240,7 +1240,7 @@ var File_v2_authorizer_proto protoreflect.FileDescriptor
 
 const file_v2_authorizer_proto_rawDesc = "" +
 	"\n" +
-	"\x13v2/authorizer.proto\x12\x14aserto.authorizer.v2\x1a\x10v2/api/api.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a.protoc-gen-openapiv3/options/annotations.proto\"\r\n" +
+	"\x13v2/authorizer.proto\x12\x14aserto.authorizer.v2\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a.protoc-gen-openapiv3/options/annotations.proto\x1a\x10v2/api/api.proto\"\r\n" +
 	"\vInfoRequest\"x\n" +
 	"\fInfoResponse\x12\x18\n" +
 	"\aversion\x18\x01 \x01(\tR\aversion\x12\x16\n" +
