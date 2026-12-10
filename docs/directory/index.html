@@ -381,6 +381,14 @@
                 </li>
               
                 <li>
+                  <a href="#aserto.directory.reader.v3.ExportRequest"><span class="badge">M</span>ExportRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.ExportResponse"><span class="badge">M</span>ExportResponse</a>
+                </li>
+              
+                <li>
                   <a href="#aserto.directory.reader.v3.GetGraphRequest"><span class="badge">M</span>GetGraphRequest</a>
                 </li>
               
@@ -436,6 +444,10 @@
                   <a href="#aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry"><span class="badge">M</span>GetRelationsResponse.ObjectsEntry</a>
                 </li>
               
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.Option"><span class="badge">E</span>Option</a>
+                </li>
               
               
               
@@ -991,6 +1003,27 @@
           </tbody>
         </table>
 
+        
+          
+          
+          <h4>Methods with deprecated option</h4>
+          <table>
+            <thead>
+              <tr>
+                <td>Method Name</td>
+                <td>Option</td>
+              </tr>
+            </thead>
+            <tbody>
+            
+              <tr>
+                <td>Export</td>
+                <td><p>true</p></td>
+              </tr>
+            
+            </tbody>
+          </table>
+          
         
     
       
@@ -1987,6 +2020,75 @@
 
         
       
+        <h3 id="aserto.directory.reader.v3.ExportRequest">ExportRequest</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>options</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>data export options mask </p></td>
+                </tr>
+              
+                <tr>
+                  <td>start_from</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>start export from timestamp (UTC) </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.ExportResponse">ExportResponse</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>object</td>
+                  <td><a href="#aserto.directory.common.v3.Object">aserto.directory.common.v3.Object</a></td>
+                  <td></td>
+                  <td><p>object instance (data) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>relation</td>
+                  <td><a href="#aserto.directory.common.v3.Relation">aserto.directory.common.v3.Relation</a></td>
+                  <td></td>
+                  <td><p>relation instance (data) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>stats</td>
+                  <td><a href="#google.protobuf.Struct">google.protobuf.Struct</a></td>
+                  <td></td>
+                  <td><p>object and/or relation stats (no data) </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="aserto.directory.reader.v3.GetGraphRequest">GetGraphRequest</h3>
         <p></p>
 
@@ -2556,6 +2658,47 @@
       
 
       
+        <h3 id="aserto.directory.reader.v3.Option">Option</h3>
+        <p></p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>OPTION_UNKNOWN</td>
+                <td>0</td>
+                <td><p>nothing selected (default initialization value)</p></td>
+              </tr>
+            
+              <tr>
+                <td>OPTION_DATA_OBJECTS</td>
+                <td>8</td>
+                <td><p>object instances</p></td>
+              </tr>
+            
+              <tr>
+                <td>OPTION_DATA_RELATIONS</td>
+                <td>16</td>
+                <td><p>relation instances</p></td>
+              </tr>
+            
+              <tr>
+                <td>OPTION_DATA</td>
+                <td>24</td>
+                <td><p>all data = OPTION_DATA_OBJECTS | OPTION_DATA_RELATIONS</p></td>
+              </tr>
+            
+              <tr>
+                <td>OPTION_STATS</td>
+                <td>64</td>
+                <td><p>stats</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
 
       
 
@@ -2638,6 +2781,13 @@ Deprecated: use directory.reader.v3.Check()</p></td>
                 <td><a href="#aserto.directory.reader.v3.GetGraphRequest">GetGraphRequest</a></td>
                 <td><a href="#aserto.directory.reader.v3.GetGraphResponse">GetGraphResponse</a></td>
                 <td><p>get object relationship graph</p></td>
+              </tr>
+            
+              <tr>
+                <td>Export</td>
+                <td><a href="#aserto.directory.reader.v3.ExportRequest">ExportRequest</a></td>
+                <td><a href="#aserto.directory.reader.v3.ExportResponse">ExportResponse</a> stream</td>
+                <td><p>export objects and relations as a stream</p></td>
               </tr>
             
           </tbody>
