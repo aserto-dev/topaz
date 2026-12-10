@@ -33,7 +33,7 @@ func (s *Exporter) Export(req *dse.ExportRequest, stream dse.Exporter_ExportServ
 	err := s.store.DB().View(func(tx *bolt.Tx) error {
 		// stats mode, short circuits when enabled
 		if req.GetOptions()&uint32(dse.Option_OPTION_STATS) != 0 {
-			if err := exportStats(tx, stream, req.GetOptions()); err != nil {
+			if err := s.exportStats(tx, stream, req.GetOptions()); err != nil {
 				logger.Error().Err(err).Msg("export_stats")
 				return err
 			}
@@ -42,14 +42,14 @@ func (s *Exporter) Export(req *dse.ExportRequest, stream dse.Exporter_ExportServ
 		}
 
 		if req.GetOptions()&uint32(dse.Option_OPTION_DATA_OBJECTS) != 0 {
-			if err := exportObjects(tx, stream); err != nil {
+			if err := s.exportObjects(tx, stream); err != nil {
 				logger.Error().Err(err).Msg("export_objects")
 				return err
 			}
 		}
 
 		if req.GetOptions()&uint32(dse.Option_OPTION_DATA_RELATIONS) != 0 {
-			if err := exportRelations(tx, stream); err != nil {
+			if err := s.exportRelations(tx, stream); err != nil {
 				logger.Error().Err(err).Msg("export_relations")
 				return err
 			}
@@ -61,7 +61,7 @@ func (s *Exporter) Export(req *dse.ExportRequest, stream dse.Exporter_ExportServ
 	return err
 }
 
-func exportObjects(tx *bolt.Tx, stream dse.Exporter_ExportServer) error {
+func (s *Exporter) exportObjects(tx *bolt.Tx, stream dse.Exporter_ExportServer) error {
 	iter, err := bdb.NewScanIterator[dsc.Object](stream.Context(), tx, bdb.ObjectsPath)
 	if err != nil {
 		return err
@@ -77,7 +77,7 @@ func exportObjects(tx *bolt.Tx, stream dse.Exporter_ExportServer) error {
 	return nil
 }
 
-func exportRelations(tx *bolt.Tx, stream dse.Exporter_ExportServer) error {
+func (s *Exporter) exportRelations(tx *bolt.Tx, stream dse.Exporter_ExportServer) error {
 	iter, err := bdb.NewScanIterator[dsc.Relation](stream.Context(), tx, bdb.RelationsObjPath)
 	if err != nil {
 		return err
@@ -92,7 +92,7 @@ func exportRelations(tx *bolt.Tx, stream dse.Exporter_ExportServer) error {
 	return nil
 }
 
-func exportStats(tx *bolt.Tx, stream dse.Exporter_ExportServer, opts uint32) error {
+func (s *Exporter) exportStats(tx *bolt.Tx, stream dse.Exporter_ExportServer, opts uint32) error {
 	stats := ds.NewStats()
 
 	// object stats.
