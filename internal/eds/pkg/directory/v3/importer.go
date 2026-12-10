@@ -60,9 +60,8 @@ func (s *Importer) Import(stream dsi.Importer_ImportServer) error {
 			if errors.Is(err, io.EOF) {
 				s.logger.Trace().Msg("import stream EOF")
 
-				s.sendCounters(ctr, stream)
+				return s.sendCounters(ctr, stream)
 
-				return nil
 			}
 
 			if err != nil {
@@ -325,12 +324,15 @@ func (s *Importer) relationDeleteHandler(ctx context.Context, tx *bolt.Tx, req *
 	return nil
 }
 
-func (s *Importer) sendCounters(ctr counters, stream dsi.Importer_ImportServer) {
+func (s *Importer) sendCounters(ctr counters, stream dsi.Importer_ImportServer) error {
 	for _, c := range ctr {
 		if err := stream.Send(&dsi.ImportResponse{Msg: &dsi.ImportResponse_Counter{Counter: c}}); err != nil {
 			s.logger.Error().Err(err).Msgf("sending %q counter to client", c.GetType())
+			return err
 		}
 	}
+
+	return nil
 }
 
 func updateCounter(c *dsi.ImportCounter, opCode dsi.Opcode, err error) *dsi.ImportCounter {
