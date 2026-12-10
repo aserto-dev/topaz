@@ -452,7 +452,7 @@ var File_v3_writer_writer_proto protoreflect.FileDescriptor
 
 const file_v3_writer_writer_proto_rawDesc = "" +
 	"\n" +
-	"\x16v3/writer/writer.proto\x12\x1aaserto.directory.writer.v3\x1a\x16v3/common/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a.protoc-gen-openapiv3/options/annotations.proto\"V\n" +
+	"\x16v3/writer/writer.proto\x12\x1aaserto.directory.writer.v3\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a.protoc-gen-openapiv3/options/annotations.proto\x1a\x16v3/common/common.proto\"V\n" +
 	"\x10SetObjectRequest\x12B\n" +
 	"\x06object\x18\x01 \x01(\v2\".aserto.directory.common.v3.ObjectB\x06\xe2A\x01\x02\x18\x00R\x06object\"W\n" +
 	"\x11SetObjectResponse\x12B\n" +

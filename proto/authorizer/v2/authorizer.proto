@@ -2,12 +2,12 @@ syntax = "proto3";
 
 package aserto.authorizer.v2;
 
-import "v2/api/api.proto";
 import "google/api/annotations.proto";
 import "google/api/field_behavior.proto";
 import "google/protobuf/field_mask.proto";
 import "google/protobuf/struct.proto";
 import "protoc-gen-openapiv3/options/annotations.proto";
+import "v2/api/api.proto";
 
 option go_package = "github.com/aserto-dev/topaz/api/authorizer/v2;authorizer";
 option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_document) = {
