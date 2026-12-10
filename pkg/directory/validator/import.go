@@ -1,9 +1,9 @@
 package validator
 
 import (
-	dsi3 "github.com/aserto-dev/topaz/api/directory/v3/importer"
+	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 )
 
-func ImportRequest(msg *dsi3.ImportRequest) error {
+func ImportRequest(msg *dsw.ImportRequest) error {
 	return nil
 }

@@ -1,12 +1,12 @@
 package validator
 
 import (
-	dsc3 "github.com/aserto-dev/topaz/api/directory/v3/common"
-	dsr3 "github.com/aserto-dev/topaz/api/directory/v3/reader"
-	dsw3 "github.com/aserto-dev/topaz/api/directory/v3/writer"
+	dsc "github.com/aserto-dev/topaz/api/directory/v3/common"
+	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
+	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 )
 
-func Relation(msg *dsc3.Relation) error {
+func Relation(msg *dsc.Relation) error {
 	if msg == nil {
 		return nil
 	}
@@ -42,7 +42,7 @@ func Relation(msg *dsc3.Relation) error {
 	return nil
 }
 
-func RelationIdentifier(msg *dsc3.RelationIdentifier) error {
+func RelationIdentifier(msg *dsc.RelationIdentifier) error {
 	if msg == nil {
 		return nil
 	}
@@ -74,7 +74,7 @@ func RelationIdentifier(msg *dsc3.RelationIdentifier) error {
 	return nil
 }
 
-func GetRelationRequest(msg *dsr3.GetRelationRequest) error {
+func GetRelationRequest(msg *dsr.GetRelationRequest) error {
 	if msg == nil {
 		return nil
 	}
@@ -115,7 +115,7 @@ func GetRelationRequest(msg *dsr3.GetRelationRequest) error {
 }
 
 //nolint:dupl // deprecated GetRelationsRequest, replaced by ListRelationsRequest
-func GetRelationsRequest(msg *dsr3.GetRelationsRequest) error {
+func GetRelationsRequest(msg *dsr.GetRelationsRequest) error {
 	if msg == nil {
 		return nil
 	}
@@ -160,7 +160,7 @@ func GetRelationsRequest(msg *dsr3.GetRelationsRequest) error {
 }
 
 //nolint:dupl // dup of deprecated GetRelationsRequest
-func ListRelationsRequest(msg *dsr3.ListRelationsRequest) error {
+func ListRelationsRequest(msg *dsr.ListRelationsRequest) error {
 	if msg == nil {
 		return nil
 	}
@@ -204,7 +204,7 @@ func ListRelationsRequest(msg *dsr3.ListRelationsRequest) error {
 	return nil
 }
 
-func SetRelationRequest(msg *dsw3.SetRelationRequest) error {
+func SetRelationRequest(msg *dsw.SetRelationRequest) error {
 	if msg == nil || msg.GetRelation() == nil {
 		return nil
 	}
@@ -216,7 +216,7 @@ func SetRelationRequest(msg *dsw3.SetRelationRequest) error {
 	return nil
 }
 
-func DeleteRelationRequest(msg *dsw3.DeleteRelationRequest) error {
+func DeleteRelationRequest(msg *dsw.DeleteRelationRequest) error {
 	if msg == nil {
 		return nil
 	}

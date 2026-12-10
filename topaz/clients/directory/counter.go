@@ -6,7 +6,7 @@ import (
 	"os"
 	"sync/atomic"
 
-	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
+	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 	"github.com/mattn/go-isatty"
 	"google.golang.org/grpc/codes"
 )
@@ -88,7 +88,7 @@ func (c *Counter) Print(w io.Writer) {
 	}
 }
 
-func printStatus(w io.Writer, status *dsi.ImportStatus) {
+func printStatus(w io.Writer, status *dsw.ImportStatus) {
 	fmt.Fprintf(w, "%-9s : %s - %s (%d)\n",
 		"error",
 		status.GetMsg(),
@@ -96,7 +96,7 @@ func printStatus(w io.Writer, status *dsi.ImportStatus) {
 		status.GetCode())
 }
 
-func printCounter(w io.Writer, ctr *dsi.ImportCounter) {
+func printCounter(w io.Writer, ctr *dsw.ImportCounter) {
 	fmt.Fprintf(w, "%-9s : %d (set:%d delete:%d error:%d)\n",
 		ctr.GetType(),
 		ctr.GetRecv(),

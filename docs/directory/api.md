@@ -58,6 +58,8 @@
     - [CheckResponse](#aserto-directory-reader-v3-CheckResponse)
     - [ChecksRequest](#aserto-directory-reader-v3-ChecksRequest)
     - [ChecksResponse](#aserto-directory-reader-v3-ChecksResponse)
+    - [ExportRequest](#aserto-directory-reader-v3-ExportRequest)
+    - [ExportResponse](#aserto-directory-reader-v3-ExportResponse)
     - [GetGraphRequest](#aserto-directory-reader-v3-GetGraphRequest)
     - [GetGraphResponse](#aserto-directory-reader-v3-GetGraphResponse)
     - [GetObjectManyRequest](#aserto-directory-reader-v3-GetObjectManyRequest)
@@ -78,6 +80,8 @@
     - [ListRelationsResponse](#aserto-directory-reader-v3-ListRelationsResponse)
     - [ListRelationsResponse.ObjectsEntry](#aserto-directory-reader-v3-ListRelationsResponse-ObjectsEntry)
   
+    - [Option](#aserto-directory-reader-v3-Option)
+  
     - [Reader](#aserto-directory-reader-v3-Reader)
   
 - [v3/writer/writer.proto](#v3_writer_writer-proto)
@@ -89,10 +93,16 @@
     - [DeleteObjectResponse](#aserto-directory-writer-v3-DeleteObjectResponse)
     - [DeleteRelationRequest](#aserto-directory-writer-v3-DeleteRelationRequest)
     - [DeleteRelationResponse](#aserto-directory-writer-v3-DeleteRelationResponse)
+    - [ImportCounter](#aserto-directory-writer-v3-ImportCounter)
+    - [ImportRequest](#aserto-directory-writer-v3-ImportRequest)
+    - [ImportResponse](#aserto-directory-writer-v3-ImportResponse)
+    - [ImportStatus](#aserto-directory-writer-v3-ImportStatus)
     - [SetObjectRequest](#aserto-directory-writer-v3-SetObjectRequest)
     - [SetObjectResponse](#aserto-directory-writer-v3-SetObjectResponse)
     - [SetRelationRequest](#aserto-directory-writer-v3-SetRelationRequest)
     - [SetRelationResponse](#aserto-directory-writer-v3-SetRelationResponse)
+  
+    - [Opcode](#aserto-directory-writer-v3-Opcode)
   
     - [Writer](#aserto-directory-writer-v3-Writer)
   
@@ -824,6 +834,39 @@ Relation identifier
 
 
 
+<a name="aserto-directory-reader-v3-ExportRequest"></a>
+
+### ExportRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| options | [uint32](#uint32) |  | data export options mask |
+| start_from | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | start export from timestamp (UTC) |
+
+
+
+
+
+
+<a name="aserto-directory-reader-v3-ExportResponse"></a>
+
+### ExportResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| object | [aserto.directory.common.v3.Object](#aserto-directory-common-v3-Object) |  | object instance (data) |
+| relation | [aserto.directory.common.v3.Relation](#aserto-directory-common-v3-Relation) |  | relation instance (data) |
+| stats | [google.protobuf.Struct](#google-protobuf-Struct) |  | object and/or relation stats (no data) |
+
+
+
+
+
+
 <a name="aserto-directory-reader-v3-GetGraphRequest"></a>
 
 ### GetGraphRequest
@@ -871,7 +914,7 @@ Relation identifier
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| param | [aserto.directory.common.v3.ObjectIdentifier](#aserto-directory-common-v3-ObjectIdentifier) | repeated | **Deprecated.** object identifier list |
+| param | [aserto.directory.common.v3.ObjectIdentifier](#aserto-directory-common-v3-ObjectIdentifier) | repeated | object identifier list |
 
 
 
@@ -1156,6 +1199,21 @@ Relation identifier
 
  
 
+
+<a name="aserto-directory-reader-v3-Option"></a>
+
+### Option
+
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| OPTION_UNKNOWN | 0 | nothing selected (default initialization value) |
+| OPTION_DATA_OBJECTS | 8 | object instances |
+| OPTION_DATA_RELATIONS | 16 | relation instances |
+| OPTION_DATA | 24 | all data = OPTION_DATA_OBJECTS | OPTION_DATA_RELATIONS |
+| OPTION_STATS | 64 | stats |
+
+
  
 
  
@@ -1181,6 +1239,7 @@ Relation identifier
 | CheckRelation | [CheckRelationRequest](#aserto-directory-reader-v3-CheckRelationRequest) | [CheckRelationResponse](#aserto-directory-reader-v3-CheckRelationResponse) | check relation (deprecated, use the check method) Deprecated: use directory.reader.v3.Check() |
 | GetGraph | [GetGraphRequest](#aserto-directory-reader-v3-GetGraphRequest) | [GetGraphResponse](#aserto-directory-reader-v3-GetGraphResponse) | get object relationship graph |
 | Batch | [BatchRequest](#aserto-directory-reader-v3-BatchRequest) | [BatchResponse](#aserto-directory-reader-v3-BatchResponse) | batch |
+| Export | [ExportRequest](#aserto-directory-reader-v3-ExportRequest) | [ExportResponse](#aserto-directory-reader-v3-ExportResponse) stream | export objects and relations as a stream |
 
  
 
@@ -1327,6 +1386,75 @@ reserved &#34;result&#34;;
 
 
 
+<a name="aserto-directory-writer-v3-ImportCounter"></a>
+
+### ImportCounter
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| recv | [uint64](#uint64) |  | number of messages received |
+| set | [uint64](#uint64) |  | number of messages with OPCODE_SET |
+| delete | [uint64](#uint64) |  | number of messages with OPCODE_DELETE |
+| error | [uint64](#uint64) |  | number of messages resulting in error |
+| type | [string](#string) |  | counter of type (object|relation) |
+
+
+
+
+
+
+<a name="aserto-directory-writer-v3-ImportRequest"></a>
+
+### ImportRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| op_code | [Opcode](#aserto-directory-writer-v3-Opcode) |  | operation Opcode enum value |
+| object | [aserto.directory.common.v3.Object](#aserto-directory-common-v3-Object) |  | object import message |
+| relation | [aserto.directory.common.v3.Relation](#aserto-directory-common-v3-Relation) |  | relation import message |
+
+
+
+
+
+
+<a name="aserto-directory-writer-v3-ImportResponse"></a>
+
+### ImportResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| status | [ImportStatus](#aserto-directory-writer-v3-ImportStatus) |  | import status message |
+| counter | [ImportCounter](#aserto-directory-writer-v3-ImportCounter) |  | import counter per type |
+
+
+
+
+
+
+<a name="aserto-directory-writer-v3-ImportStatus"></a>
+
+### ImportStatus
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| code | [uint32](#uint32) |  | gRPC status code (google.golang.org/grpc/codes) |
+| msg | [string](#string) |  | gRPC status message (google.golang.org/grpc/status) |
+| req | [ImportRequest](#aserto-directory-writer-v3-ImportRequest) |  | req contains the original import request message |
+
+
+
+
+
+
 <a name="aserto-directory-writer-v3-SetObjectRequest"></a>
 
 ### SetObjectRequest
@@ -1388,6 +1516,20 @@ reserved &#34;result&#34;;
 
  
 
+
+<a name="aserto-directory-writer-v3-Opcode"></a>
+
+### Opcode
+
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| OPCODE_UNKNOWN | 0 |  |
+| OPCODE_SET | 1 |  |
+| OPCODE_DELETE | 2 |  |
+| OPCODE_DELETE_WITH_RELATIONS | 3 |  |
+
+
  
 
  
@@ -1405,6 +1547,7 @@ reserved &#34;result&#34;;
 | SetRelation | [SetRelationRequest](#aserto-directory-writer-v3-SetRelationRequest) | [SetRelationResponse](#aserto-directory-writer-v3-SetRelationResponse) | set relation instance |
 | DeleteRelation | [DeleteRelationRequest](#aserto-directory-writer-v3-DeleteRelationRequest) | [DeleteRelationResponse](#aserto-directory-writer-v3-DeleteRelationResponse) | delete relation instance |
 | Batch | [BatchRequest](#aserto-directory-writer-v3-BatchRequest) | [BatchResponse](#aserto-directory-writer-v3-BatchResponse) | batch |
+| Import | [ImportRequest](#aserto-directory-writer-v3-ImportRequest) stream | [ImportResponse](#aserto-directory-writer-v3-ImportResponse) stream | import stream of objects and relations |
 
  
 

@@ -1,10 +1,10 @@
 package validator
 
 import (
-	dsr3 "github.com/aserto-dev/topaz/api/directory/v3/reader"
+	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 )
 
-func CheckRequest(msg *dsr3.CheckRequest) error {
+func CheckRequest(msg *dsr.CheckRequest) error {
 	if msg == nil {
 		return nil
 	}
@@ -32,7 +32,7 @@ func CheckRequest(msg *dsr3.CheckRequest) error {
 	return nil
 }
 
-func ChecksRequest(msg *dsr3.ChecksRequest) error {
+func ChecksRequest(msg *dsr.ChecksRequest) error {
 	if msg == nil {
 		return nil
 	}
@@ -53,16 +53,16 @@ func ChecksRequest(msg *dsr3.ChecksRequest) error {
 }
 
 // CheckPermissionRequest gets handled by CheckRequest, hence returns nil.
-func CheckPermissionRequest(msg *dsr3.CheckPermissionRequest) error {
+func CheckPermissionRequest(msg *dsr.CheckPermissionRequest) error {
 	return nil
 }
 
 // CheckRelationRequest gets handled by CheckRequest, hence returns nil.
-func CheckRelationRequest(msg *dsr3.CheckRelationRequest) error {
+func CheckRelationRequest(msg *dsr.CheckRelationRequest) error {
 	return nil
 }
 
-func GetGraphRequest(msg *dsr3.GetGraphRequest) error {
+func GetGraphRequest(msg *dsr.GetGraphRequest) error {
 	if msg == nil {
 		return nil
 	}

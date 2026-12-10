@@ -8,7 +8,7 @@ import (
 	"io"
 
 	dsc "github.com/aserto-dev/topaz/api/directory/v3/common"
-	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
+	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 	"github.com/aserto-dev/topaz/topaz/jsonx"
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/grpc/codes"
@@ -18,7 +18,7 @@ import (
 func (c *Client) ImportFromFile(ctx context.Context, r io.Reader) error {
 	errGrp, errGrpCtx := errgroup.WithContext(ctx)
 
-	stream, err := c.Importer.Import(errGrpCtx)
+	stream, err := c.Writer.Import(errGrpCtx)
 	if err != nil {
 		return err
 	}
@@ -30,7 +30,7 @@ func (c *Client) ImportFromFile(ctx context.Context, r io.Reader) error {
 	return errGrp.Wait()
 }
 
-func (c *Client) recv(stream dsi.Importer_ImportClient) func() error {
+func (c *Client) recv(stream dsw.Writer_ImportClient) func() error {
 	return func() error {
 		for {
 			msg, err := stream.Recv()
@@ -43,10 +43,10 @@ func (c *Client) recv(stream dsi.Importer_ImportClient) func() error {
 			}
 
 			switch m := msg.GetMsg().(type) {
-			case *dsi.ImportResponse_Status:
+			case *dsw.ImportResponse_Status:
 				_ = m.Status
 
-			case *dsi.ImportResponse_Counter:
+			case *dsw.ImportResponse_Counter:
 				_ = m.Counter
 
 			default:
@@ -56,7 +56,7 @@ func (c *Client) recv(stream dsi.Importer_ImportClient) func() error {
 	}
 }
 
-func (c *Client) sender(stream dsi.Importer_ImportClient, r io.Reader) func() error {
+func (c *Client) sender(stream dsw.Writer_ImportClient, r io.Reader) func() error {
 	return func() error {
 		if err := c.importFromReader(stream, r); err != nil {
 			return err
@@ -75,7 +75,7 @@ const (
 	max16Mb int = 16 * 1024 * 1024
 )
 
-func (c *Client) importFromReader(stream dsi.Importer_ImportClient, r io.Reader) error {
+func (c *Client) importFromReader(stream dsw.Writer_ImportClient, r io.Reader) error {
 	scanner := bufio.NewScanner(r)
 	// bufio.Scanner defaults to a 64K token limit, increase scanner to handle the token limit.
 	scanner.Buffer(make([]byte, buf64k), max16Mb)
@@ -85,9 +85,9 @@ func (c *Client) importFromReader(stream dsi.Importer_ImportClient, r io.Reader)
 		rel := &dsc.Relation{}
 
 		if err := jsonx.Unmarshal(scanner.Bytes(), obj); err == nil {
-			if err := stream.Send(&dsi.ImportRequest{
-				OpCode: dsi.Opcode_OPCODE_SET,
-				Msg: &dsi.ImportRequest_Object{
+			if err := stream.Send(&dsw.ImportRequest{
+				OpCode: dsw.Opcode_OPCODE_SET,
+				Msg: &dsw.ImportRequest_Object{
 					Object: obj,
 				},
 			}); err != nil {
@@ -98,9 +98,9 @@ func (c *Client) importFromReader(stream dsi.Importer_ImportClient, r io.Reader)
 		}
 
 		if err := jsonx.Unmarshal(scanner.Bytes(), rel); err == nil {
-			if err := stream.Send(&dsi.ImportRequest{
-				OpCode: dsi.Opcode_OPCODE_SET,
-				Msg: &dsi.ImportRequest_Relation{
+			if err := stream.Send(&dsw.ImportRequest{
+				OpCode: dsw.Opcode_OPCODE_SET,
+				Msg: &dsw.ImportRequest_Relation{
 					Relation: rel,
 				},
 			}); err != nil {

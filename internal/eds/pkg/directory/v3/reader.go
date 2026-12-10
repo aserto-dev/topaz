@@ -101,14 +101,14 @@ func (s *Reader) GetObjectMany(ctx context.Context, req *dsr.GetObjectManyReques
 	}
 
 	// validate all object identifiers first.
-	for _, i := range req.GetParam() { //nolint: staticcheck // deprecated
+	for _, i := range req.GetParam() {
 		if err := ds.ObjectIdentifier(i).Validate(s.store.MC()); err != nil {
 			return resp, err
 		}
 	}
 
 	err := s.store.DB().View(func(tx *bolt.Tx) error {
-		for _, i := range req.GetParam() { //nolint: staticcheck // deprecated
+		for _, i := range req.GetParam() {
 			obj, err := bdb.Get[dsc.Object](ctx, tx, bdb.ObjectsPath, ds.ObjectIdentifier(i).Key())
 			if err != nil {
 				return err

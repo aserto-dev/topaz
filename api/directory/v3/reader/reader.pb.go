@@ -14,6 +14,7 @@ import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -25,6 +26,66 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
+
+type Option int32
+
+const (
+	// nothing selected (default initialization value)
+	Option_OPTION_UNKNOWN Option = 0
+	// object instances
+	Option_OPTION_DATA_OBJECTS Option = 8
+	// relation instances
+	Option_OPTION_DATA_RELATIONS Option = 16
+	// all data = OPTION_DATA_OBJECTS | OPTION_DATA_RELATIONS
+	Option_OPTION_DATA Option = 24
+	// stats
+	Option_OPTION_STATS Option = 64
+)
+
+// Enum value maps for Option.
+var (
+	Option_name = map[int32]string{
+		0:  "OPTION_UNKNOWN",
+		8:  "OPTION_DATA_OBJECTS",
+		16: "OPTION_DATA_RELATIONS",
+		24: "OPTION_DATA",
+		64: "OPTION_STATS",
+	}
+	Option_value = map[string]int32{
+		"OPTION_UNKNOWN":        0,
+		"OPTION_DATA_OBJECTS":   8,
+		"OPTION_DATA_RELATIONS": 16,
+		"OPTION_DATA":           24,
+		"OPTION_STATS":          64,
+	}
+)
+
+func (x Option) Enum() *Option {
+	p := new(Option)
+	*p = x
+	return p
+}
+
+func (x Option) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Option) Descriptor() protoreflect.EnumDescriptor {
+	return file_v3_reader_reader_proto_enumTypes[0].Descriptor()
+}
+
+func (Option) Type() protoreflect.EnumType {
+	return &file_v3_reader_reader_proto_enumTypes[0]
+}
+
+func (x Option) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Option.Descriptor instead.
+func (Option) EnumDescriptor() ([]byte, []int) {
+	return file_v3_reader_reader_proto_rawDescGZIP(), []int{0}
+}
 
 type GetObjectRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -146,8 +207,6 @@ func (x *GetObjectResponse) GetRelations() []*common.Relation {
 type GetObjectManyRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// object identifier list
-	//
-	// Deprecated: Marked as deprecated in v3/reader/reader.proto.
 	Param         []*common.ObjectIdentifier `protobuf:"bytes,1,rep,name=param,proto3" json:"param,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -183,7 +242,6 @@ func (*GetObjectManyRequest) Descriptor() ([]byte, []int) {
 	return file_v3_reader_reader_proto_rawDescGZIP(), []int{2}
 }
 
-// Deprecated: Marked as deprecated in v3/reader/reader.proto.
 func (x *GetObjectManyRequest) GetParam() []*common.ObjectIdentifier {
 	if x != nil {
 		return x.Param
@@ -1949,11 +2007,166 @@ func (*BatchReadResponse_GetRelation) isBatchReadResponse_Msg() {}
 
 func (*BatchReadResponse_Error) isBatchReadResponse_Msg() {}
 
+type ExportRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// data export options mask
+	Options uint32 `protobuf:"varint,1,opt,name=options,proto3" json:"options,omitempty"`
+	// start export from timestamp (UTC)
+	StartFrom     *timestamppb.Timestamp `protobuf:"bytes,20,opt,name=start_from,proto3" json:"start_from,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExportRequest) Reset() {
+	*x = ExportRequest{}
+	mi := &file_v3_reader_reader_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExportRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExportRequest) ProtoMessage() {}
+
+func (x *ExportRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_v3_reader_reader_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExportRequest.ProtoReflect.Descriptor instead.
+func (*ExportRequest) Descriptor() ([]byte, []int) {
+	return file_v3_reader_reader_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ExportRequest) GetOptions() uint32 {
+	if x != nil {
+		return x.Options
+	}
+	return 0
+}
+
+func (x *ExportRequest) GetStartFrom() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartFrom
+	}
+	return nil
+}
+
+type ExportResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Msg:
+	//
+	//	*ExportResponse_Object
+	//	*ExportResponse_Relation
+	//	*ExportResponse_Stats
+	Msg           isExportResponse_Msg `protobuf_oneof:"msg"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExportResponse) Reset() {
+	*x = ExportResponse{}
+	mi := &file_v3_reader_reader_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExportResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExportResponse) ProtoMessage() {}
+
+func (x *ExportResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_v3_reader_reader_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExportResponse.ProtoReflect.Descriptor instead.
+func (*ExportResponse) Descriptor() ([]byte, []int) {
+	return file_v3_reader_reader_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ExportResponse) GetMsg() isExportResponse_Msg {
+	if x != nil {
+		return x.Msg
+	}
+	return nil
+}
+
+func (x *ExportResponse) GetObject() *common.Object {
+	if x != nil {
+		if x, ok := x.Msg.(*ExportResponse_Object); ok {
+			return x.Object
+		}
+	}
+	return nil
+}
+
+func (x *ExportResponse) GetRelation() *common.Relation {
+	if x != nil {
+		if x, ok := x.Msg.(*ExportResponse_Relation); ok {
+			return x.Relation
+		}
+	}
+	return nil
+}
+
+func (x *ExportResponse) GetStats() *structpb.Struct {
+	if x != nil {
+		if x, ok := x.Msg.(*ExportResponse_Stats); ok {
+			return x.Stats
+		}
+	}
+	return nil
+}
+
+type isExportResponse_Msg interface {
+	isExportResponse_Msg()
+}
+
+type ExportResponse_Object struct {
+	// object instance (data)
+	Object *common.Object `protobuf:"bytes,2,opt,name=object,proto3,oneof"`
+}
+
+type ExportResponse_Relation struct {
+	// relation instance (data)
+	Relation *common.Relation `protobuf:"bytes,4,opt,name=relation,proto3,oneof"`
+}
+
+type ExportResponse_Stats struct {
+	// object and/or relation stats (no data)
+	Stats *structpb.Struct `protobuf:"bytes,8,opt,name=stats,proto3,oneof"`
+}
+
+func (*ExportResponse_Object) isExportResponse_Msg() {}
+
+func (*ExportResponse_Relation) isExportResponse_Msg() {}
+
+func (*ExportResponse_Stats) isExportResponse_Msg() {}
+
 var File_v3_reader_reader_proto protoreflect.FileDescriptor
 
 const file_v3_reader_reader_proto_rawDesc = "" +
 	"\n" +
-	"\x16v3/reader/reader.proto\x12\x1aaserto.directory.reader.v3\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x17google/rpc/status.proto\x1a.protoc-gen-openapiv3/options/annotations.proto\x1a\x16v3/common/common.proto\"\x9e\x01\n" +
+	"\x16v3/reader/reader.proto\x12\x1aaserto.directory.reader.v3\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x17google/rpc/status.proto\x1a.protoc-gen-openapiv3/options/annotations.proto\x1a\x16v3/common/common.proto\"\x9e\x01\n" +
 	"\x10GetObjectRequest\x12(\n" +
 	"\vobject_type\x18\x01 \x01(\tB\x06\xe2A\x01\x02\x18\x00R\vobject_type\x12$\n" +
 	"\tobject_id\x18\x02 \x01(\tB\x06\xe2A\x01\x02\x18\x00R\tobject_id\x12.\n" +
@@ -1964,7 +2177,7 @@ const file_v3_reader_reader_proto_rawDesc = "" +
 	"\trelations\x18\x04 \x03(\v2$.aserto.directory.common.v3.RelationB\x06\xe2A\x01\x03\x18\x00R\trelationsJ\x04\b\t\x10\n" +
 	"R\x04page\"b\n" +
 	"\x14GetObjectManyRequest\x12J\n" +
-	"\x05param\x18\x01 \x03(\v2,.aserto.directory.common.v3.ObjectIdentifierB\x06\xe2A\x01\x02\x18\x01R\x05param\"]\n" +
+	"\x05param\x18\x01 \x03(\v2,.aserto.directory.common.v3.ObjectIdentifierB\x06\xe2A\x01\x02\x18\x00R\x05param\"]\n" +
 	"\x15GetObjectManyResponse\x12D\n" +
 	"\aresults\x18\x01 \x03(\v2\".aserto.directory.common.v3.ObjectB\x06\xe2A\x01\x03\x18\x00R\aresults\"\x88\x01\n" +
 	"\x11GetObjectsRequest\x12(\n" +
@@ -2109,7 +2322,23 @@ const file_v3_reader_reader_proto_rawDesc = "" +
 	"get_object\x12R\n" +
 	"\fget_relation\x18\x03 \x01(\v2$.aserto.directory.common.v3.RelationB\x06\xe2A\x01\x01\x18\x00H\x00R\fget_relation\x122\n" +
 	"\x05error\x18\x14 \x01(\v2\x12.google.rpc.StatusB\x06\xe2A\x01\x01\x18\x00H\x00R\x05errorB\x05\n" +
-	"\x03msg2\xa1\x18\n" +
+	"\x03msg\"u\n" +
+	"\rExportRequest\x12 \n" +
+	"\aoptions\x18\x01 \x01(\rB\x06\xe2A\x01\x02\x18\x00R\aoptions\x12B\n" +
+	"\n" +
+	"start_from\x18\x14 \x01(\v2\x1a.google.protobuf.TimestampB\x06\xe2A\x01\x01\x18\x00R\n" +
+	"start_from\"\xe2\x01\n" +
+	"\x0eExportResponse\x12D\n" +
+	"\x06object\x18\x02 \x01(\v2\".aserto.directory.common.v3.ObjectB\x06\xe2A\x01\x03\x18\x00H\x00R\x06object\x12J\n" +
+	"\brelation\x18\x04 \x01(\v2$.aserto.directory.common.v3.RelationB\x06\xe2A\x01\x03\x18\x00H\x00R\brelation\x127\n" +
+	"\x05stats\x18\b \x01(\v2\x17.google.protobuf.StructB\x06\xe2A\x01\x03\x18\x00H\x00R\x05statsB\x05\n" +
+	"\x03msg*s\n" +
+	"\x06Option\x12\x12\n" +
+	"\x0eOPTION_UNKNOWN\x10\x00\x12\x17\n" +
+	"\x13OPTION_DATA_OBJECTS\x10\b\x12\x19\n" +
+	"\x15OPTION_DATA_RELATIONS\x10\x10\x12\x0f\n" +
+	"\vOPTION_DATA\x10\x18\x12\x10\n" +
+	"\fOPTION_STATS\x10@2\x87\x19\n" +
 	"\x06Reader\x12\xb5\x02\n" +
 	"\tGetObject\x12,.aserto.directory.reader.v3.GetObjectRequest\x1a-.aserto.directory.reader.v3.GetObjectResponse\"\xca\x01\xfaP\x89\x01\n" +
 	"\tdirectory\n" +
@@ -2147,16 +2376,17 @@ const file_v3_reader_reader_proto_rawDesc = "" +
 	"\rCheckRelation\x120.aserto.directory.reader.v3.CheckRelationRequest\x1a1.aserto.directory.reader.v3.CheckRelationResponse\"\xa4\x01\xfaPs\n" +
 	"\tdirectory\n" +
 	"\x05check\n" +
-	"\brelation\x12\x0eCheck relation\x1a\x1fReturns check relation outcome.*\"directory.reader.v3.check.relation0\x01\x82\xd3\xe4\x93\x02%:\x01*\" /api/v3/directory/check/relation\x88\x02\x01\x12\xa7\x02\n" +
-	"\bGetGraph\x12+.aserto.directory.reader.v3.GetGraphRequest\x1a,.aserto.directory.reader.v3.GetGraphResponse\"\xbf\x01\xfaPu\n" +
+	"\brelation\x12\x0eCheck relation\x1a\x1fReturns check relation outcome.*\"directory.reader.v3.check.relation0\x01\x82\xd3\xe4\x93\x02%:\x01*\" /api/v3/directory/check/relation\x88\x02\x01\x12\xaa\x02\n" +
+	"\bGetGraph\x12+.aserto.directory.reader.v3.GetGraphRequest\x1a,.aserto.directory.reader.v3.GetGraphResponse\"\xc2\x01\xfaPu\n" +
 	"\tdirectory\n" +
 	"\x03get\n" +
-	"\x05graph\x12\tGet graph\x1a6Returns object graph from anchor to subject or object.*\x19directory.reader.v3.graph\x82\xd3\xe4\x93\x02A\x12?/api/v3/directory/graph/{object_type}/{relation}/{subject_type}\x12\xd1\x01\n" +
+	"\x05graph\x12\tGet graph\x1a6Returns object graph from anchor to subject or object.*\x19directory.reader.v3.graph\x82\xd3\xe4\x93\x02A\x12?/api/v3/directory/graph/{object_type}/{relation}/{subject_type}\x88\x02\x00\x12\xd1\x01\n" +
 	"\x05Batch\x12(.aserto.directory.reader.v3.BatchRequest\x1a).aserto.directory.reader.v3.BatchResponse\"s\xfaPN\n" +
 	"\tdirectory\n" +
 	"\x05batch\n" +
 	"\x06object\n" +
-	"\brelation\x12\x05Batch\x1a\x06Batch.*\x19directory.writer.v3.batch\x82\xd3\xe4\x93\x02\x19\"\x17/api/v3/directory/batch\x88\x02\x00\x1a\x03\x88\x02\x00B\xa5\x04\xfaP\xe5\x03\n" +
+	"\brelation\x12\x05Batch\x1a\x06Batch.*\x19directory.writer.v3.batch\x82\xd3\xe4\x93\x02\x19\"\x17/api/v3/directory/batch\x88\x02\x00\x12f\n" +
+	"\x06Export\x12).aserto.directory.reader.v3.ExportRequest\x1a*.aserto.directory.reader.v3.ExportResponse\"\x03\x88\x02\x000\x01B\xa5\x04\xfaP\xe5\x03\n" +
 	"\xc1\x01\n" +
 	"\x17Topaz Directory Service*T\n" +
 	"\x1bTopaz Authorization Project\x12#https://github.com/aserto-dev/topaz\x1a\x10support@topaz.sh2K\n" +
@@ -2192,116 +2422,127 @@ func file_v3_reader_reader_proto_rawDescGZIP() []byte {
 	return file_v3_reader_reader_proto_rawDescData
 }
 
-var file_v3_reader_reader_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
+var file_v3_reader_reader_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_v3_reader_reader_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
 var file_v3_reader_reader_proto_goTypes = []any{
-	(*GetObjectRequest)(nil),          // 0: aserto.directory.reader.v3.GetObjectRequest
-	(*GetObjectResponse)(nil),         // 1: aserto.directory.reader.v3.GetObjectResponse
-	(*GetObjectManyRequest)(nil),      // 2: aserto.directory.reader.v3.GetObjectManyRequest
-	(*GetObjectManyResponse)(nil),     // 3: aserto.directory.reader.v3.GetObjectManyResponse
-	(*GetObjectsRequest)(nil),         // 4: aserto.directory.reader.v3.GetObjectsRequest
-	(*GetObjectsResponse)(nil),        // 5: aserto.directory.reader.v3.GetObjectsResponse
-	(*ListObjectsRequest)(nil),        // 6: aserto.directory.reader.v3.ListObjectsRequest
-	(*ListObjectsResponse)(nil),       // 7: aserto.directory.reader.v3.ListObjectsResponse
-	(*GetRelationRequest)(nil),        // 8: aserto.directory.reader.v3.GetRelationRequest
-	(*GetRelationResponse)(nil),       // 9: aserto.directory.reader.v3.GetRelationResponse
-	(*GetRelationsRequest)(nil),       // 10: aserto.directory.reader.v3.GetRelationsRequest
-	(*GetRelationsResponse)(nil),      // 11: aserto.directory.reader.v3.GetRelationsResponse
-	(*ListRelationsRequest)(nil),      // 12: aserto.directory.reader.v3.ListRelationsRequest
-	(*ListRelationsResponse)(nil),     // 13: aserto.directory.reader.v3.ListRelationsResponse
-	(*CheckRequest)(nil),              // 14: aserto.directory.reader.v3.CheckRequest
-	(*CheckResponse)(nil),             // 15: aserto.directory.reader.v3.CheckResponse
-	(*ChecksRequest)(nil),             // 16: aserto.directory.reader.v3.ChecksRequest
-	(*ChecksResponse)(nil),            // 17: aserto.directory.reader.v3.ChecksResponse
-	(*CheckPermissionRequest)(nil),    // 18: aserto.directory.reader.v3.CheckPermissionRequest
-	(*CheckPermissionResponse)(nil),   // 19: aserto.directory.reader.v3.CheckPermissionResponse
-	(*CheckRelationRequest)(nil),      // 20: aserto.directory.reader.v3.CheckRelationRequest
-	(*CheckRelationResponse)(nil),     // 21: aserto.directory.reader.v3.CheckRelationResponse
-	(*GetGraphRequest)(nil),           // 22: aserto.directory.reader.v3.GetGraphRequest
-	(*GetGraphResponse)(nil),          // 23: aserto.directory.reader.v3.GetGraphResponse
-	(*BatchRequest)(nil),              // 24: aserto.directory.reader.v3.BatchRequest
-	(*BatchReadRequest)(nil),          // 25: aserto.directory.reader.v3.BatchReadRequest
-	(*BatchResponse)(nil),             // 26: aserto.directory.reader.v3.BatchResponse
-	(*BatchReadResponse)(nil),         // 27: aserto.directory.reader.v3.BatchReadResponse
-	nil,                               // 28: aserto.directory.reader.v3.GetRelationResponse.ObjectsEntry
-	nil,                               // 29: aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry
-	nil,                               // 30: aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry
-	(*common.Object)(nil),             // 31: aserto.directory.common.v3.Object
-	(*common.Relation)(nil),           // 32: aserto.directory.common.v3.Relation
-	(*common.ObjectIdentifier)(nil),   // 33: aserto.directory.common.v3.ObjectIdentifier
-	(*common.PaginationRequest)(nil),  // 34: aserto.directory.common.v3.PaginationRequest
-	(*common.PaginationResponse)(nil), // 35: aserto.directory.common.v3.PaginationResponse
-	(*structpb.Struct)(nil),           // 36: google.protobuf.Struct
-	(*common.RelationIdentifier)(nil), // 37: aserto.directory.common.v3.RelationIdentifier
-	(*status.Status)(nil),             // 38: google.rpc.Status
+	(Option)(0),                       // 0: aserto.directory.reader.v3.Option
+	(*GetObjectRequest)(nil),          // 1: aserto.directory.reader.v3.GetObjectRequest
+	(*GetObjectResponse)(nil),         // 2: aserto.directory.reader.v3.GetObjectResponse
+	(*GetObjectManyRequest)(nil),      // 3: aserto.directory.reader.v3.GetObjectManyRequest
+	(*GetObjectManyResponse)(nil),     // 4: aserto.directory.reader.v3.GetObjectManyResponse
+	(*GetObjectsRequest)(nil),         // 5: aserto.directory.reader.v3.GetObjectsRequest
+	(*GetObjectsResponse)(nil),        // 6: aserto.directory.reader.v3.GetObjectsResponse
+	(*ListObjectsRequest)(nil),        // 7: aserto.directory.reader.v3.ListObjectsRequest
+	(*ListObjectsResponse)(nil),       // 8: aserto.directory.reader.v3.ListObjectsResponse
+	(*GetRelationRequest)(nil),        // 9: aserto.directory.reader.v3.GetRelationRequest
+	(*GetRelationResponse)(nil),       // 10: aserto.directory.reader.v3.GetRelationResponse
+	(*GetRelationsRequest)(nil),       // 11: aserto.directory.reader.v3.GetRelationsRequest
+	(*GetRelationsResponse)(nil),      // 12: aserto.directory.reader.v3.GetRelationsResponse
+	(*ListRelationsRequest)(nil),      // 13: aserto.directory.reader.v3.ListRelationsRequest
+	(*ListRelationsResponse)(nil),     // 14: aserto.directory.reader.v3.ListRelationsResponse
+	(*CheckRequest)(nil),              // 15: aserto.directory.reader.v3.CheckRequest
+	(*CheckResponse)(nil),             // 16: aserto.directory.reader.v3.CheckResponse
+	(*ChecksRequest)(nil),             // 17: aserto.directory.reader.v3.ChecksRequest
+	(*ChecksResponse)(nil),            // 18: aserto.directory.reader.v3.ChecksResponse
+	(*CheckPermissionRequest)(nil),    // 19: aserto.directory.reader.v3.CheckPermissionRequest
+	(*CheckPermissionResponse)(nil),   // 20: aserto.directory.reader.v3.CheckPermissionResponse
+	(*CheckRelationRequest)(nil),      // 21: aserto.directory.reader.v3.CheckRelationRequest
+	(*CheckRelationResponse)(nil),     // 22: aserto.directory.reader.v3.CheckRelationResponse
+	(*GetGraphRequest)(nil),           // 23: aserto.directory.reader.v3.GetGraphRequest
+	(*GetGraphResponse)(nil),          // 24: aserto.directory.reader.v3.GetGraphResponse
+	(*BatchRequest)(nil),              // 25: aserto.directory.reader.v3.BatchRequest
+	(*BatchReadRequest)(nil),          // 26: aserto.directory.reader.v3.BatchReadRequest
+	(*BatchResponse)(nil),             // 27: aserto.directory.reader.v3.BatchResponse
+	(*BatchReadResponse)(nil),         // 28: aserto.directory.reader.v3.BatchReadResponse
+	(*ExportRequest)(nil),             // 29: aserto.directory.reader.v3.ExportRequest
+	(*ExportResponse)(nil),            // 30: aserto.directory.reader.v3.ExportResponse
+	nil,                               // 31: aserto.directory.reader.v3.GetRelationResponse.ObjectsEntry
+	nil,                               // 32: aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry
+	nil,                               // 33: aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry
+	(*common.Object)(nil),             // 34: aserto.directory.common.v3.Object
+	(*common.Relation)(nil),           // 35: aserto.directory.common.v3.Relation
+	(*common.ObjectIdentifier)(nil),   // 36: aserto.directory.common.v3.ObjectIdentifier
+	(*common.PaginationRequest)(nil),  // 37: aserto.directory.common.v3.PaginationRequest
+	(*common.PaginationResponse)(nil), // 38: aserto.directory.common.v3.PaginationResponse
+	(*structpb.Struct)(nil),           // 39: google.protobuf.Struct
+	(*common.RelationIdentifier)(nil), // 40: aserto.directory.common.v3.RelationIdentifier
+	(*status.Status)(nil),             // 41: google.rpc.Status
+	(*timestamppb.Timestamp)(nil),     // 42: google.protobuf.Timestamp
 }
 var file_v3_reader_reader_proto_depIdxs = []int32{
-	31, // 0: aserto.directory.reader.v3.GetObjectResponse.result:type_name -> aserto.directory.common.v3.Object
-	32, // 1: aserto.directory.reader.v3.GetObjectResponse.relations:type_name -> aserto.directory.common.v3.Relation
-	33, // 2: aserto.directory.reader.v3.GetObjectManyRequest.param:type_name -> aserto.directory.common.v3.ObjectIdentifier
-	31, // 3: aserto.directory.reader.v3.GetObjectManyResponse.results:type_name -> aserto.directory.common.v3.Object
-	34, // 4: aserto.directory.reader.v3.GetObjectsRequest.page:type_name -> aserto.directory.common.v3.PaginationRequest
-	31, // 5: aserto.directory.reader.v3.GetObjectsResponse.results:type_name -> aserto.directory.common.v3.Object
-	35, // 6: aserto.directory.reader.v3.GetObjectsResponse.page:type_name -> aserto.directory.common.v3.PaginationResponse
-	34, // 7: aserto.directory.reader.v3.ListObjectsRequest.page:type_name -> aserto.directory.common.v3.PaginationRequest
-	31, // 8: aserto.directory.reader.v3.ListObjectsResponse.results:type_name -> aserto.directory.common.v3.Object
-	35, // 9: aserto.directory.reader.v3.ListObjectsResponse.page:type_name -> aserto.directory.common.v3.PaginationResponse
-	32, // 10: aserto.directory.reader.v3.GetRelationResponse.result:type_name -> aserto.directory.common.v3.Relation
-	28, // 11: aserto.directory.reader.v3.GetRelationResponse.objects:type_name -> aserto.directory.reader.v3.GetRelationResponse.ObjectsEntry
-	34, // 12: aserto.directory.reader.v3.GetRelationsRequest.page:type_name -> aserto.directory.common.v3.PaginationRequest
-	32, // 13: aserto.directory.reader.v3.GetRelationsResponse.results:type_name -> aserto.directory.common.v3.Relation
-	29, // 14: aserto.directory.reader.v3.GetRelationsResponse.objects:type_name -> aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry
-	35, // 15: aserto.directory.reader.v3.GetRelationsResponse.page:type_name -> aserto.directory.common.v3.PaginationResponse
-	34, // 16: aserto.directory.reader.v3.ListRelationsRequest.page:type_name -> aserto.directory.common.v3.PaginationRequest
-	32, // 17: aserto.directory.reader.v3.ListRelationsResponse.results:type_name -> aserto.directory.common.v3.Relation
-	30, // 18: aserto.directory.reader.v3.ListRelationsResponse.objects:type_name -> aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry
-	35, // 19: aserto.directory.reader.v3.ListRelationsResponse.page:type_name -> aserto.directory.common.v3.PaginationResponse
-	36, // 20: aserto.directory.reader.v3.CheckResponse.context:type_name -> google.protobuf.Struct
-	14, // 21: aserto.directory.reader.v3.ChecksRequest.default:type_name -> aserto.directory.reader.v3.CheckRequest
-	14, // 22: aserto.directory.reader.v3.ChecksRequest.checks:type_name -> aserto.directory.reader.v3.CheckRequest
-	15, // 23: aserto.directory.reader.v3.ChecksResponse.checks:type_name -> aserto.directory.reader.v3.CheckResponse
-	33, // 24: aserto.directory.reader.v3.GetGraphResponse.results:type_name -> aserto.directory.common.v3.ObjectIdentifier
-	36, // 25: aserto.directory.reader.v3.GetGraphResponse.explanation:type_name -> google.protobuf.Struct
-	25, // 26: aserto.directory.reader.v3.BatchRequest.requests:type_name -> aserto.directory.reader.v3.BatchReadRequest
-	33, // 27: aserto.directory.reader.v3.BatchReadRequest.get_object:type_name -> aserto.directory.common.v3.ObjectIdentifier
-	37, // 28: aserto.directory.reader.v3.BatchReadRequest.get_relation:type_name -> aserto.directory.common.v3.RelationIdentifier
-	27, // 29: aserto.directory.reader.v3.BatchResponse.responses:type_name -> aserto.directory.reader.v3.BatchReadResponse
-	31, // 30: aserto.directory.reader.v3.BatchReadResponse.get_object:type_name -> aserto.directory.common.v3.Object
-	32, // 31: aserto.directory.reader.v3.BatchReadResponse.get_relation:type_name -> aserto.directory.common.v3.Relation
-	38, // 32: aserto.directory.reader.v3.BatchReadResponse.error:type_name -> google.rpc.Status
-	31, // 33: aserto.directory.reader.v3.GetRelationResponse.ObjectsEntry.value:type_name -> aserto.directory.common.v3.Object
-	31, // 34: aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry.value:type_name -> aserto.directory.common.v3.Object
-	31, // 35: aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry.value:type_name -> aserto.directory.common.v3.Object
-	0,  // 36: aserto.directory.reader.v3.Reader.GetObject:input_type -> aserto.directory.reader.v3.GetObjectRequest
-	2,  // 37: aserto.directory.reader.v3.Reader.GetObjectMany:input_type -> aserto.directory.reader.v3.GetObjectManyRequest
-	4,  // 38: aserto.directory.reader.v3.Reader.GetObjects:input_type -> aserto.directory.reader.v3.GetObjectsRequest
-	6,  // 39: aserto.directory.reader.v3.Reader.ListObjects:input_type -> aserto.directory.reader.v3.ListObjectsRequest
-	8,  // 40: aserto.directory.reader.v3.Reader.GetRelation:input_type -> aserto.directory.reader.v3.GetRelationRequest
-	10, // 41: aserto.directory.reader.v3.Reader.GetRelations:input_type -> aserto.directory.reader.v3.GetRelationsRequest
-	12, // 42: aserto.directory.reader.v3.Reader.ListRelations:input_type -> aserto.directory.reader.v3.ListRelationsRequest
-	14, // 43: aserto.directory.reader.v3.Reader.Check:input_type -> aserto.directory.reader.v3.CheckRequest
-	16, // 44: aserto.directory.reader.v3.Reader.Checks:input_type -> aserto.directory.reader.v3.ChecksRequest
-	18, // 45: aserto.directory.reader.v3.Reader.CheckPermission:input_type -> aserto.directory.reader.v3.CheckPermissionRequest
-	20, // 46: aserto.directory.reader.v3.Reader.CheckRelation:input_type -> aserto.directory.reader.v3.CheckRelationRequest
-	22, // 47: aserto.directory.reader.v3.Reader.GetGraph:input_type -> aserto.directory.reader.v3.GetGraphRequest
-	24, // 48: aserto.directory.reader.v3.Reader.Batch:input_type -> aserto.directory.reader.v3.BatchRequest
-	1,  // 49: aserto.directory.reader.v3.Reader.GetObject:output_type -> aserto.directory.reader.v3.GetObjectResponse
-	3,  // 50: aserto.directory.reader.v3.Reader.GetObjectMany:output_type -> aserto.directory.reader.v3.GetObjectManyResponse
-	5,  // 51: aserto.directory.reader.v3.Reader.GetObjects:output_type -> aserto.directory.reader.v3.GetObjectsResponse
-	7,  // 52: aserto.directory.reader.v3.Reader.ListObjects:output_type -> aserto.directory.reader.v3.ListObjectsResponse
-	9,  // 53: aserto.directory.reader.v3.Reader.GetRelation:output_type -> aserto.directory.reader.v3.GetRelationResponse
-	11, // 54: aserto.directory.reader.v3.Reader.GetRelations:output_type -> aserto.directory.reader.v3.GetRelationsResponse
-	13, // 55: aserto.directory.reader.v3.Reader.ListRelations:output_type -> aserto.directory.reader.v3.ListRelationsResponse
-	15, // 56: aserto.directory.reader.v3.Reader.Check:output_type -> aserto.directory.reader.v3.CheckResponse
-	17, // 57: aserto.directory.reader.v3.Reader.Checks:output_type -> aserto.directory.reader.v3.ChecksResponse
-	19, // 58: aserto.directory.reader.v3.Reader.CheckPermission:output_type -> aserto.directory.reader.v3.CheckPermissionResponse
-	21, // 59: aserto.directory.reader.v3.Reader.CheckRelation:output_type -> aserto.directory.reader.v3.CheckRelationResponse
-	23, // 60: aserto.directory.reader.v3.Reader.GetGraph:output_type -> aserto.directory.reader.v3.GetGraphResponse
-	26, // 61: aserto.directory.reader.v3.Reader.Batch:output_type -> aserto.directory.reader.v3.BatchResponse
-	49, // [49:62] is the sub-list for method output_type
-	36, // [36:49] is the sub-list for method input_type
-	36, // [36:36] is the sub-list for extension type_name
-	36, // [36:36] is the sub-list for extension extendee
-	0,  // [0:36] is the sub-list for field type_name
+	34, // 0: aserto.directory.reader.v3.GetObjectResponse.result:type_name -> aserto.directory.common.v3.Object
+	35, // 1: aserto.directory.reader.v3.GetObjectResponse.relations:type_name -> aserto.directory.common.v3.Relation
+	36, // 2: aserto.directory.reader.v3.GetObjectManyRequest.param:type_name -> aserto.directory.common.v3.ObjectIdentifier
+	34, // 3: aserto.directory.reader.v3.GetObjectManyResponse.results:type_name -> aserto.directory.common.v3.Object
+	37, // 4: aserto.directory.reader.v3.GetObjectsRequest.page:type_name -> aserto.directory.common.v3.PaginationRequest
+	34, // 5: aserto.directory.reader.v3.GetObjectsResponse.results:type_name -> aserto.directory.common.v3.Object
+	38, // 6: aserto.directory.reader.v3.GetObjectsResponse.page:type_name -> aserto.directory.common.v3.PaginationResponse
+	37, // 7: aserto.directory.reader.v3.ListObjectsRequest.page:type_name -> aserto.directory.common.v3.PaginationRequest
+	34, // 8: aserto.directory.reader.v3.ListObjectsResponse.results:type_name -> aserto.directory.common.v3.Object
+	38, // 9: aserto.directory.reader.v3.ListObjectsResponse.page:type_name -> aserto.directory.common.v3.PaginationResponse
+	35, // 10: aserto.directory.reader.v3.GetRelationResponse.result:type_name -> aserto.directory.common.v3.Relation
+	31, // 11: aserto.directory.reader.v3.GetRelationResponse.objects:type_name -> aserto.directory.reader.v3.GetRelationResponse.ObjectsEntry
+	37, // 12: aserto.directory.reader.v3.GetRelationsRequest.page:type_name -> aserto.directory.common.v3.PaginationRequest
+	35, // 13: aserto.directory.reader.v3.GetRelationsResponse.results:type_name -> aserto.directory.common.v3.Relation
+	32, // 14: aserto.directory.reader.v3.GetRelationsResponse.objects:type_name -> aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry
+	38, // 15: aserto.directory.reader.v3.GetRelationsResponse.page:type_name -> aserto.directory.common.v3.PaginationResponse
+	37, // 16: aserto.directory.reader.v3.ListRelationsRequest.page:type_name -> aserto.directory.common.v3.PaginationRequest
+	35, // 17: aserto.directory.reader.v3.ListRelationsResponse.results:type_name -> aserto.directory.common.v3.Relation
+	33, // 18: aserto.directory.reader.v3.ListRelationsResponse.objects:type_name -> aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry
+	38, // 19: aserto.directory.reader.v3.ListRelationsResponse.page:type_name -> aserto.directory.common.v3.PaginationResponse
+	39, // 20: aserto.directory.reader.v3.CheckResponse.context:type_name -> google.protobuf.Struct
+	15, // 21: aserto.directory.reader.v3.ChecksRequest.default:type_name -> aserto.directory.reader.v3.CheckRequest
+	15, // 22: aserto.directory.reader.v3.ChecksRequest.checks:type_name -> aserto.directory.reader.v3.CheckRequest
+	16, // 23: aserto.directory.reader.v3.ChecksResponse.checks:type_name -> aserto.directory.reader.v3.CheckResponse
+	36, // 24: aserto.directory.reader.v3.GetGraphResponse.results:type_name -> aserto.directory.common.v3.ObjectIdentifier
+	39, // 25: aserto.directory.reader.v3.GetGraphResponse.explanation:type_name -> google.protobuf.Struct
+	26, // 26: aserto.directory.reader.v3.BatchRequest.requests:type_name -> aserto.directory.reader.v3.BatchReadRequest
+	36, // 27: aserto.directory.reader.v3.BatchReadRequest.get_object:type_name -> aserto.directory.common.v3.ObjectIdentifier
+	40, // 28: aserto.directory.reader.v3.BatchReadRequest.get_relation:type_name -> aserto.directory.common.v3.RelationIdentifier
+	28, // 29: aserto.directory.reader.v3.BatchResponse.responses:type_name -> aserto.directory.reader.v3.BatchReadResponse
+	34, // 30: aserto.directory.reader.v3.BatchReadResponse.get_object:type_name -> aserto.directory.common.v3.Object
+	35, // 31: aserto.directory.reader.v3.BatchReadResponse.get_relation:type_name -> aserto.directory.common.v3.Relation
+	41, // 32: aserto.directory.reader.v3.BatchReadResponse.error:type_name -> google.rpc.Status
+	42, // 33: aserto.directory.reader.v3.ExportRequest.start_from:type_name -> google.protobuf.Timestamp
+	34, // 34: aserto.directory.reader.v3.ExportResponse.object:type_name -> aserto.directory.common.v3.Object
+	35, // 35: aserto.directory.reader.v3.ExportResponse.relation:type_name -> aserto.directory.common.v3.Relation
+	39, // 36: aserto.directory.reader.v3.ExportResponse.stats:type_name -> google.protobuf.Struct
+	34, // 37: aserto.directory.reader.v3.GetRelationResponse.ObjectsEntry.value:type_name -> aserto.directory.common.v3.Object
+	34, // 38: aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry.value:type_name -> aserto.directory.common.v3.Object
+	34, // 39: aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry.value:type_name -> aserto.directory.common.v3.Object
+	1,  // 40: aserto.directory.reader.v3.Reader.GetObject:input_type -> aserto.directory.reader.v3.GetObjectRequest
+	3,  // 41: aserto.directory.reader.v3.Reader.GetObjectMany:input_type -> aserto.directory.reader.v3.GetObjectManyRequest
+	5,  // 42: aserto.directory.reader.v3.Reader.GetObjects:input_type -> aserto.directory.reader.v3.GetObjectsRequest
+	7,  // 43: aserto.directory.reader.v3.Reader.ListObjects:input_type -> aserto.directory.reader.v3.ListObjectsRequest
+	9,  // 44: aserto.directory.reader.v3.Reader.GetRelation:input_type -> aserto.directory.reader.v3.GetRelationRequest
+	11, // 45: aserto.directory.reader.v3.Reader.GetRelations:input_type -> aserto.directory.reader.v3.GetRelationsRequest
+	13, // 46: aserto.directory.reader.v3.Reader.ListRelations:input_type -> aserto.directory.reader.v3.ListRelationsRequest
+	15, // 47: aserto.directory.reader.v3.Reader.Check:input_type -> aserto.directory.reader.v3.CheckRequest
+	17, // 48: aserto.directory.reader.v3.Reader.Checks:input_type -> aserto.directory.reader.v3.ChecksRequest
+	19, // 49: aserto.directory.reader.v3.Reader.CheckPermission:input_type -> aserto.directory.reader.v3.CheckPermissionRequest
+	21, // 50: aserto.directory.reader.v3.Reader.CheckRelation:input_type -> aserto.directory.reader.v3.CheckRelationRequest
+	23, // 51: aserto.directory.reader.v3.Reader.GetGraph:input_type -> aserto.directory.reader.v3.GetGraphRequest
+	25, // 52: aserto.directory.reader.v3.Reader.Batch:input_type -> aserto.directory.reader.v3.BatchRequest
+	29, // 53: aserto.directory.reader.v3.Reader.Export:input_type -> aserto.directory.reader.v3.ExportRequest
+	2,  // 54: aserto.directory.reader.v3.Reader.GetObject:output_type -> aserto.directory.reader.v3.GetObjectResponse
+	4,  // 55: aserto.directory.reader.v3.Reader.GetObjectMany:output_type -> aserto.directory.reader.v3.GetObjectManyResponse
+	6,  // 56: aserto.directory.reader.v3.Reader.GetObjects:output_type -> aserto.directory.reader.v3.GetObjectsResponse
+	8,  // 57: aserto.directory.reader.v3.Reader.ListObjects:output_type -> aserto.directory.reader.v3.ListObjectsResponse
+	10, // 58: aserto.directory.reader.v3.Reader.GetRelation:output_type -> aserto.directory.reader.v3.GetRelationResponse
+	12, // 59: aserto.directory.reader.v3.Reader.GetRelations:output_type -> aserto.directory.reader.v3.GetRelationsResponse
+	14, // 60: aserto.directory.reader.v3.Reader.ListRelations:output_type -> aserto.directory.reader.v3.ListRelationsResponse
+	16, // 61: aserto.directory.reader.v3.Reader.Check:output_type -> aserto.directory.reader.v3.CheckResponse
+	18, // 62: aserto.directory.reader.v3.Reader.Checks:output_type -> aserto.directory.reader.v3.ChecksResponse
+	20, // 63: aserto.directory.reader.v3.Reader.CheckPermission:output_type -> aserto.directory.reader.v3.CheckPermissionResponse
+	22, // 64: aserto.directory.reader.v3.Reader.CheckRelation:output_type -> aserto.directory.reader.v3.CheckRelationResponse
+	24, // 65: aserto.directory.reader.v3.Reader.GetGraph:output_type -> aserto.directory.reader.v3.GetGraphResponse
+	27, // 66: aserto.directory.reader.v3.Reader.Batch:output_type -> aserto.directory.reader.v3.BatchResponse
+	30, // 67: aserto.directory.reader.v3.Reader.Export:output_type -> aserto.directory.reader.v3.ExportResponse
+	54, // [54:68] is the sub-list for method output_type
+	40, // [40:54] is the sub-list for method input_type
+	40, // [40:40] is the sub-list for extension type_name
+	40, // [40:40] is the sub-list for extension extendee
+	0,  // [0:40] is the sub-list for field type_name
 }
 
 func init() { file_v3_reader_reader_proto_init() }
@@ -2318,18 +2559,24 @@ func file_v3_reader_reader_proto_init() {
 		(*BatchReadResponse_GetRelation)(nil),
 		(*BatchReadResponse_Error)(nil),
 	}
+	file_v3_reader_reader_proto_msgTypes[29].OneofWrappers = []any{
+		(*ExportResponse_Object)(nil),
+		(*ExportResponse_Relation)(nil),
+		(*ExportResponse_Stats)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_v3_reader_reader_proto_rawDesc), len(file_v3_reader_reader_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   31,
+			NumEnums:      1,
+			NumMessages:   33,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_v3_reader_reader_proto_goTypes,
 		DependencyIndexes: file_v3_reader_reader_proto_depIdxs,
+		EnumInfos:         file_v3_reader_reader_proto_enumTypes,
 		MessageInfos:      file_v3_reader_reader_proto_msgTypes,
 	}.Build()
 	File_v3_reader_reader_proto = out.File

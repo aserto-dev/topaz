@@ -11,7 +11,6 @@ import (
 	"time"
 
 	dsc "github.com/aserto-dev/topaz/api/directory/v3/common"
-	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/directory"
@@ -68,7 +67,7 @@ func TestMain(m *testing.M) {
 	os.Exit(exitVal)
 }
 
-func importFile(stream dsi.Importer_ImportClient, file string) error {
+func importFile(stream dsw.Writer_ImportClient, file string) error {
 	r, err := os.Open(file)
 	if err != nil {
 		return errors.Wrapf(err, "failed to open file: [%s]", file)
@@ -104,7 +103,7 @@ func importFile(stream dsi.Importer_ImportClient, file string) error {
 	return nil
 }
 
-func loadObjects(stream dsi.Importer_ImportClient, objects *Reader) error {
+func loadObjects(stream dsw.Writer_ImportClient, objects *Reader) error {
 	defer objects.Close()
 
 	var m dsc.Object
@@ -123,9 +122,9 @@ func loadObjects(stream dsi.Importer_ImportClient, objects *Reader) error {
 			return err
 		}
 
-		if err := stream.Send(&dsi.ImportRequest{
-			OpCode: dsi.Opcode_OPCODE_SET,
-			Msg: &dsi.ImportRequest_Object{
+		if err := stream.Send(&dsw.ImportRequest{
+			OpCode: dsw.Opcode_OPCODE_SET,
+			Msg: &dsw.ImportRequest_Object{
 				Object: &m,
 			},
 		}); err != nil {
@@ -136,7 +135,7 @@ func loadObjects(stream dsi.Importer_ImportClient, objects *Reader) error {
 	return nil
 }
 
-func loadRelations(stream dsi.Importer_ImportClient, relations *Reader) error {
+func loadRelations(stream dsw.Writer_ImportClient, relations *Reader) error {
 	defer relations.Close()
 
 	var m dsc.Relation
@@ -155,9 +154,9 @@ func loadRelations(stream dsi.Importer_ImportClient, relations *Reader) error {
 			return err
 		}
 
-		if err := stream.Send(&dsi.ImportRequest{
-			OpCode: dsi.Opcode_OPCODE_SET,
-			Msg: &dsi.ImportRequest_Relation{
+		if err := stream.Send(&dsw.ImportRequest{
+			OpCode: dsw.Opcode_OPCODE_SET,
+			Msg: &dsw.ImportRequest_Relation{
 				Relation: &m,
 			},
 		}); err != nil {
