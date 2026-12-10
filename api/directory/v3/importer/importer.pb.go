@@ -79,6 +79,8 @@ type ImportRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// operation Opcode enum value
 	OpCode Opcode `protobuf:"varint,1,opt,name=op_code,proto3,enum=aserto.directory.importer.v3.Opcode" json:"op_code,omitempty"`
+	// one of message Object or Relation
+	//
 	// Types that are valid to be assigned to Msg:
 	//
 	//	*ImportRequest_Object
@@ -170,14 +172,6 @@ func (*ImportRequest_Relation) isImportRequest_Msg() {}
 
 type ImportResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// object import counter
-	//
-	// Deprecated: Marked as deprecated in v3/importer/importer.proto.
-	Object *ImportCounter `protobuf:"bytes,1,opt,name=object,proto3" json:"object,omitempty"`
-	// relation import counter
-	//
-	// Deprecated: Marked as deprecated in v3/importer/importer.proto.
-	Relation *ImportCounter `protobuf:"bytes,2,opt,name=relation,proto3" json:"relation,omitempty"`
 	// Types that are valid to be assigned to Msg:
 	//
 	//	*ImportResponse_Status
@@ -215,22 +209,6 @@ func (x *ImportResponse) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ImportResponse.ProtoReflect.Descriptor instead.
 func (*ImportResponse) Descriptor() ([]byte, []int) {
 	return file_v3_importer_importer_proto_rawDescGZIP(), []int{1}
-}
-
-// Deprecated: Marked as deprecated in v3/importer/importer.proto.
-func (x *ImportResponse) GetObject() *ImportCounter {
-	if x != nil {
-		return x.Object
-	}
-	return nil
-}
-
-// Deprecated: Marked as deprecated in v3/importer/importer.proto.
-func (x *ImportResponse) GetRelation() *ImportCounter {
-	if x != nil {
-		return x.Relation
-	}
-	return nil
 }
 
 func (x *ImportResponse) GetMsg() isImportResponse_Msg {
@@ -429,13 +407,11 @@ const file_v3_importer_importer_proto_rawDesc = "" +
 	"\aop_code\x18\x01 \x01(\x0e2$.aserto.directory.importer.v3.OpcodeB\x06\xe2A\x01\x02\x18\x00R\aop_code\x12D\n" +
 	"\x06object\x18\x05 \x01(\v2\".aserto.directory.common.v3.ObjectB\x06\xe2A\x01\x01\x18\x00H\x00R\x06object\x12J\n" +
 	"\brelation\x18\x06 \x01(\v2$.aserto.directory.common.v3.RelationB\x06\xe2A\x01\x01\x18\x00H\x00R\brelationB\x05\n" +
-	"\x03msg\"\xd4\x02\n" +
-	"\x0eImportResponse\x12K\n" +
-	"\x06object\x18\x01 \x01(\v2+.aserto.directory.importer.v3.ImportCounterB\x06\xe2A\x01\x03\x18\x01R\x06object\x12O\n" +
-	"\brelation\x18\x02 \x01(\v2+.aserto.directory.importer.v3.ImportCounterB\x06\xe2A\x01\x03\x18\x01R\brelation\x12L\n" +
+	"\x03msg\"\xd4\x01\n" +
+	"\x0eImportResponse\x12L\n" +
 	"\x06status\x18\x04 \x01(\v2*.aserto.directory.importer.v3.ImportStatusB\x06\xe2A\x01\x03\x18\x00H\x00R\x06status\x12O\n" +
 	"\acounter\x18\x05 \x01(\v2+.aserto.directory.importer.v3.ImportCounterB\x06\xe2A\x01\x03\x18\x00H\x00R\acounterB\x05\n" +
-	"\x03msg\"\x9f\x01\n" +
+	"\x03msgJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03R\x06objectR\brelation\"\x9f\x01\n" +
 	"\rImportCounter\x12\x1a\n" +
 	"\x04recv\x18\x01 \x01(\x04B\x06\xe2A\x01\x03\x18\x00R\x04recv\x12\x18\n" +
 	"\x03set\x18\x02 \x01(\x04B\x06\xe2A\x01\x03\x18\x00R\x03set\x12\x1e\n" +
@@ -482,18 +458,16 @@ var file_v3_importer_importer_proto_depIdxs = []int32{
 	0, // 0: aserto.directory.importer.v3.ImportRequest.op_code:type_name -> aserto.directory.importer.v3.Opcode
 	5, // 1: aserto.directory.importer.v3.ImportRequest.object:type_name -> aserto.directory.common.v3.Object
 	6, // 2: aserto.directory.importer.v3.ImportRequest.relation:type_name -> aserto.directory.common.v3.Relation
-	3, // 3: aserto.directory.importer.v3.ImportResponse.object:type_name -> aserto.directory.importer.v3.ImportCounter
-	3, // 4: aserto.directory.importer.v3.ImportResponse.relation:type_name -> aserto.directory.importer.v3.ImportCounter
-	4, // 5: aserto.directory.importer.v3.ImportResponse.status:type_name -> aserto.directory.importer.v3.ImportStatus
-	3, // 6: aserto.directory.importer.v3.ImportResponse.counter:type_name -> aserto.directory.importer.v3.ImportCounter
-	1, // 7: aserto.directory.importer.v3.ImportStatus.req:type_name -> aserto.directory.importer.v3.ImportRequest
-	1, // 8: aserto.directory.importer.v3.Importer.Import:input_type -> aserto.directory.importer.v3.ImportRequest
-	2, // 9: aserto.directory.importer.v3.Importer.Import:output_type -> aserto.directory.importer.v3.ImportResponse
-	9, // [9:10] is the sub-list for method output_type
-	8, // [8:9] is the sub-list for method input_type
-	8, // [8:8] is the sub-list for extension type_name
-	8, // [8:8] is the sub-list for extension extendee
-	0, // [0:8] is the sub-list for field type_name
+	4, // 3: aserto.directory.importer.v3.ImportResponse.status:type_name -> aserto.directory.importer.v3.ImportStatus
+	3, // 4: aserto.directory.importer.v3.ImportResponse.counter:type_name -> aserto.directory.importer.v3.ImportCounter
+	1, // 5: aserto.directory.importer.v3.ImportStatus.req:type_name -> aserto.directory.importer.v3.ImportRequest
+	1, // 6: aserto.directory.importer.v3.Importer.Import:input_type -> aserto.directory.importer.v3.ImportRequest
+	2, // 7: aserto.directory.importer.v3.Importer.Import:output_type -> aserto.directory.importer.v3.ImportResponse
+	7, // [7:8] is the sub-list for method output_type
+	6, // [6:7] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_v3_importer_importer_proto_init() }

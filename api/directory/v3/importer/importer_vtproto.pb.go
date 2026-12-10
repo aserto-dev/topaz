@@ -63,8 +63,6 @@ func (m *ImportResponse) CloneVT() *ImportResponse {
 		return (*ImportResponse)(nil)
 	}
 	r := new(ImportResponse)
-	r.Object = m.Object.CloneVT()
-	r.Relation = m.Relation.CloneVT()
 	if m.Msg != nil {
 		r.Msg = m.Msg.(interface{ CloneVT() isImportResponse_Msg }).CloneVT()
 	}
@@ -235,12 +233,6 @@ func (this *ImportResponse) EqualVT(that *ImportResponse) bool {
 		}).EqualVT(that.Msg) {
 			return false
 		}
-	}
-	if !this.Object.EqualVT(that.Object) {
-		return false
-	}
-	if !this.Relation.EqualVT(that.Relation) {
-		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
@@ -482,26 +474,6 @@ func (m *ImportResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		}
 		i -= size
 	}
-	if m.Relation != nil {
-		size, err := m.Relation.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
-		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
-		i--
-		dAtA[i] = 0x12
-	}
-	if m.Object != nil {
-		size, err := m.Object.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
-		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
-		i--
-		dAtA[i] = 0xa
-	}
 	return len(dAtA) - i, nil
 }
 
@@ -704,14 +676,6 @@ func (m *ImportResponse) SizeVT() (n int) {
 	}
 	var l int
 	_ = l
-	if m.Object != nil {
-		l = m.Object.SizeVT()
-		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
-	}
-	if m.Relation != nil {
-		l = m.Relation.SizeVT()
-		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
-	}
 	if vtmsg, ok := m.Msg.(interface{ SizeVT() int }); ok {
 		n += vtmsg.SizeVT()
 	}
@@ -971,78 +935,6 @@ func (m *ImportResponse) UnmarshalVT(dAtA []byte) error {
 			return fmt.Errorf("proto: ImportResponse: illegal tag %d (wire type %d)", fieldNum, wire)
 		}
 		switch fieldNum {
-		case 1:
-			if wireType != 2 {
-				return fmt.Errorf("proto: wrong wireType = %d for field Object", wireType)
-			}
-			var msglen int
-			for shift := uint(0); ; shift += 7 {
-				if shift >= 64 {
-					return protohelpers.ErrIntOverflow
-				}
-				if iNdEx >= l {
-					return io.ErrUnexpectedEOF
-				}
-				b := dAtA[iNdEx]
-				iNdEx++
-				msglen |= int(b&0x7F) << shift
-				if b < 0x80 {
-					break
-				}
-			}
-			if msglen < 0 {
-				return protohelpers.ErrInvalidLength
-			}
-			postIndex := iNdEx + msglen
-			if postIndex < 0 {
-				return protohelpers.ErrInvalidLength
-			}
-			if postIndex > l {
-				return io.ErrUnexpectedEOF
-			}
-			if m.Object == nil {
-				m.Object = &ImportCounter{}
-			}
-			if err := m.Object.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
-			}
-			iNdEx = postIndex
-		case 2:
-			if wireType != 2 {
-				return fmt.Errorf("proto: wrong wireType = %d for field Relation", wireType)
-			}
-			var msglen int
-			for shift := uint(0); ; shift += 7 {
-				if shift >= 64 {
-					return protohelpers.ErrIntOverflow
-				}
-				if iNdEx >= l {
-					return io.ErrUnexpectedEOF
-				}
-				b := dAtA[iNdEx]
-				iNdEx++
-				msglen |= int(b&0x7F) << shift
-				if b < 0x80 {
-					break
-				}
-			}
-			if msglen < 0 {
-				return protohelpers.ErrInvalidLength
-			}
-			postIndex := iNdEx + msglen
-			if postIndex < 0 {
-				return protohelpers.ErrInvalidLength
-			}
-			if postIndex > l {
-				return io.ErrUnexpectedEOF
-			}
-			if m.Relation == nil {
-				m.Relation = &ImportCounter{}
-			}
-			if err := m.Relation.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
-			}
-			iNdEx = postIndex
 		case 4:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Status", wireType)
