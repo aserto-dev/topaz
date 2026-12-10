@@ -24,7 +24,7 @@ permissions:
 env:
   PRE_RELEASE: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
   GH_TOKEN: ${{ github.token }}
-  GO_RELEASER_VER: "v2.20.3"
+  GO_RELEASER_VER: "v2.20.5"
   GO_LANGCI_LINT_VER: "v2.15.0"
   SYFT_VER: "v1.13.0"
 

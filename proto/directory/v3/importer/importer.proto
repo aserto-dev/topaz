@@ -12,6 +12,13 @@ service Importer {
   rpc Import(stream ImportRequest) returns (stream ImportResponse) {}
 }
 
+enum Opcode {
+  OPCODE_UNKNOWN = 0;
+  OPCODE_SET = 1;
+  OPCODE_DELETE = 2;
+  OPCODE_DELETE_WITH_RELATIONS = 3;
+}
+
 message ImportRequest {
   // operation Opcode enum value
   Opcode op_code = 1 [
@@ -19,6 +26,7 @@ message ImportRequest {
     (google.api.field_behavior) = REQUIRED,
     deprecated = false
   ];
+  // one of message Object or Relation
   oneof msg {
     // object import message
     aserto.directory.common.v3.Object object = 5 [
@@ -36,18 +44,9 @@ message ImportRequest {
 }
 
 message ImportResponse {
-  // object import counter
-  ImportCounter object = 1 [
-    json_name = "object",
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    deprecated = true
-  ];
-  // relation import counter
-  ImportCounter relation = 2 [
-    json_name = "relation",
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    deprecated = true
-  ];
+  reserved 1, 2;
+  reserved "object", "relation";
+
 
   oneof msg {
     // import status message
@@ -98,12 +97,6 @@ message ImportCounter {
   ];
 }
 
-enum Opcode {
-  OPCODE_UNKNOWN = 0;
-  OPCODE_SET = 1;
-  OPCODE_DELETE = 2;
-  OPCODE_DELETE_WITH_RELATIONS = 3;
-}
 
 message ImportStatus {
   // gRPC status code (google.golang.org/grpc/codes)
