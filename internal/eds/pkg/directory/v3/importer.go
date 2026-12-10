@@ -59,9 +59,7 @@ func (s *Importer) Import(stream dsi.Importer_ImportServer) error {
 			req, err := stream.Recv()
 			if errors.Is(err, io.EOF) {
 				s.logger.Trace().Msg("import stream EOF")
-
 				return s.sendCounters(ctr, stream)
-
 			}
 
 			if err != nil {
