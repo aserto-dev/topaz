@@ -339,8 +339,6 @@ Relation identifier
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| object | [ImportCounter](#aserto-directory-importer-v3-ImportCounter) |  | **Deprecated.** object import counter |
-| relation | [ImportCounter](#aserto-directory-importer-v3-ImportCounter) |  | **Deprecated.** relation import counter |
 | status | [ImportStatus](#aserto-directory-importer-v3-ImportStatus) |  | import status message |
 | counter | [ImportCounter](#aserto-directory-importer-v3-ImportCounter) |  | import counter per type |
 

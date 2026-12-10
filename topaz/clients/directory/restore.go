@@ -54,14 +54,6 @@ func (c *Client) Restore(ctx context.Context, file string) error {
 
 func (c *Client) receiver(stream dsi.Importer_ImportClient) func() error {
 	return func() error {
-		objCounter := &dsi.ImportCounter{Type: objectsCounter}
-		relCounter := &dsi.ImportCounter{Type: relationsCounter}
-
-		defer func() {
-			printCounter(os.Stderr, objCounter)
-			printCounter(os.Stderr, relCounter)
-		}()
-
 		for {
 			msg, err := stream.Recv()
 			if errors.Is(err, io.EOF) {
@@ -75,22 +67,9 @@ func (c *Client) receiver(stream dsi.Importer_ImportClient) func() error {
 			switch m := msg.GetMsg().(type) {
 			case *dsi.ImportResponse_Status:
 				printStatus(os.Stderr, m.Status)
-
 			case *dsi.ImportResponse_Counter:
-				switch m.Counter.GetType() {
-				case objectsCounter:
-					objCounter = m.Counter
-				case relationsCounter:
-					relCounter = m.Counter
-				}
-
-			// handle obsolete message usage as the default.
-			//nolint:staticcheck // SA1019
+				printCounter(os.Stderr, m.Counter)
 			default:
-				msg.Object.Type = objectsCounter
-				objCounter = msg.GetObject()
-				msg.Relation.Type = relationsCounter
-				relCounter = msg.GetRelation()
 			}
 		}
 	}
