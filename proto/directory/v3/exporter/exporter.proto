@@ -2,16 +2,31 @@ syntax = "proto3";
 
 package aserto.directory.exporter.v3;
 
-import "v3/common/common.proto";
 import "google/api/field_behavior.proto";
 import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
+import "v3/common/common.proto";
 
 option go_package = "github.com/aserto-dev/topaz/api/directory/v3/exporter;exporter";
 
 service Exporter {
   // export objects and relations as a stream
-  rpc Export(ExportRequest) returns (stream ExportResponse) {}
+  rpc Export(ExportRequest) returns (stream ExportResponse) {
+    option deprecated = true;
+  }
+}
+
+enum Option {
+  // nothing selected (default initialization value)
+  OPTION_UNKNOWN = 0x0;
+  // object instances
+  OPTION_DATA_OBJECTS = 0x8;
+  // relation instances
+  OPTION_DATA_RELATIONS = 0x10;
+  // all data = OPTION_DATA_OBJECTS | OPTION_DATA_RELATIONS
+  OPTION_DATA = 0x18;
+  // stats
+  OPTION_STATS = 0x40;
 }
 
 message ExportRequest {
@@ -50,17 +65,4 @@ message ExportResponse {
       deprecated = false
     ];
   }
-}
-
-enum Option {
-  // nothing selected (default initialization value)
-  OPTION_UNKNOWN = 0x0;
-  // object instances
-  OPTION_DATA_OBJECTS = 0x8;
-  // relation instances
-  OPTION_DATA_RELATIONS = 0x10;
-  // all data = OPTION_DATA_OBJECTS | OPTION_DATA_RELATIONS
-  OPTION_DATA = 0x18;
-  // stats
-  OPTION_STATS = 0x40;
 }
