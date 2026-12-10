@@ -130,7 +130,7 @@ func (s *Writer) DeleteObject(ctx context.Context, req *dsw.DeleteObjectRequest)
 			}
 		}
 
-		resp.Result = &emptypb.Empty{}
+		resp.Result = &emptypb.Empty{} //nolint:staticcheck // deprecated
 
 		return nil
 	})
@@ -242,7 +242,88 @@ func (s *Writer) DeleteRelation(ctx context.Context, req *dsw.DeleteRelationRequ
 			return err
 		}
 
-		resp.Result = &emptypb.Empty{}
+		resp.Result = &emptypb.Empty{} //nolint:staticcheck // deprecated
+
+		return nil
+	})
+
+	return resp, err
+}
+
+// Batch write requests.
+//
+//nolint:gocognit
+func (s *Writer) Batch(ctx context.Context, req *dsw.BatchRequest) (*dsw.BatchResponse, error) {
+	// allocate responses.
+	resp := &dsw.BatchResponse{Responses: []*dsw.BatchWriteResponse{}}
+	resp.Responses = make([]*dsw.BatchWriteResponse, len(req.GetRequests()))
+
+	// per message type:
+	// #1 validate request identifier against model.
+	// #2 execute request.
+	// #3 set response in responses array slot of the request.
+	err := s.store.DB().Update(func(tx *bolt.Tx) error {
+		for i, r := range req.GetRequests() {
+			switch m := r.GetMsg().(type) {
+			case *dsw.BatchWriteRequest_SetObject:
+				oid := ds.Object(m.SetObject)
+				if err := oid.Validate(s.store.MC()); err != nil {
+					return err
+				}
+
+				obj, err := bdb.Set(ctx, tx, bdb.ObjectsPath, oid.Key(), m.SetObject)
+				if err != nil {
+					return err
+				}
+
+				resp.Responses[i] = &dsw.BatchWriteResponse{Msg: &dsw.BatchWriteResponse_SetObject{SetObject: obj}}
+
+			case *dsw.BatchWriteRequest_DeleteObject:
+				oid := ds.ObjectIdentifier(m.DeleteObject)
+				if err := oid.Validate(s.store.MC()); err != nil {
+					return err
+				}
+
+				if err := bdb.Delete(ctx, tx, bdb.ObjectsPath, oid.Key()); err != nil {
+					return err
+				}
+
+				resp.Responses[i] = &dsw.BatchWriteResponse{Msg: &dsw.BatchWriteResponse_DeleteObject{DeleteObject: &dsw.DeleteObjectResponse{}}}
+
+			case *dsw.BatchWriteRequest_SetRelation:
+				rid := ds.Relation(m.SetRelation)
+				if err := rid.Validate(s.store.MC()); err != nil {
+					return err
+				}
+
+				r1, err := bdb.Set(ctx, tx, bdb.RelationsObjPath, rid.ObjKey(), m.SetRelation)
+				if err != nil {
+					return err
+				}
+
+				if _, err := bdb.Set(ctx, tx, bdb.RelationsObjPath, rid.SubKey(), m.SetRelation); err != nil {
+					return err
+				}
+
+				resp.Responses[i] = &dsw.BatchWriteResponse{Msg: &dsw.BatchWriteResponse_SetRelation{SetRelation: r1}}
+
+			case *dsw.BatchWriteRequest_DeleteRelation:
+				rid := ds.RelationIdentifier(m.DeleteRelation)
+				if err := rid.Validate(s.store.MC()); err != nil {
+					return err
+				}
+
+				if err := bdb.Delete(ctx, tx, bdb.RelationsObjPath, rid.ObjKey()); err != nil {
+					return err
+				}
+
+				if err := bdb.Delete(ctx, tx, bdb.RelationsSubPath, rid.SubKey()); err != nil {
+					return err
+				}
+
+				resp.Responses[i] = &dsw.BatchWriteResponse{Msg: &dsw.BatchWriteResponse_DeleteRelation{DeleteRelation: &dsw.DeleteRelationResponse{}}}
+			}
+		}
 
 		return nil
 	})

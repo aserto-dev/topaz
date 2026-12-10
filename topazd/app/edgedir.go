@@ -11,7 +11,7 @@ import (
 	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/directory"
 	dsOpenAPI "github.com/aserto-dev/topaz/openapi/directory"
-	dsm3stream "github.com/aserto-dev/topaz/pkg/directory/gateway/model/v3"
+	dsmStream "github.com/aserto-dev/topaz/pkg/directory/gateway/model/v3"
 	"github.com/aserto-dev/topaz/topazd/app/handlers"
 	"github.com/aserto-dev/topaz/topazd/service/builder"
 	dsa "github.com/authzen/access.go/api/access/v1"
@@ -86,7 +86,7 @@ func (e *EdgeDir) GetGatewayRegistration(port string, services ...string) builde
 				return err
 			}
 
-			if err := dsm3stream.RegisterModelStreamHandlersFromEndpoint(ctx, mux, grpcEndpoint, opts); err != nil {
+			if err := dsmStream.RegisterModelStreamHandlersFromEndpoint(ctx, mux, grpcEndpoint, opts); err != nil {
 				return err
 			}
 		}

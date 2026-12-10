@@ -158,7 +158,7 @@ var objectTestCasesWithID = []*TestCase{
 			case *dsw.DeleteObjectResponse:
 				require.NoError(t, tErr)
 				assert.NotNil(t, resp)
-				assert.NotNil(t, resp.GetResult())
+				assert.NotNil(t, resp.GetResult()) //nolint:staticcheck // deprecated
 			}
 
 			return func(req proto.Message) {}
@@ -191,7 +191,7 @@ var objectTestCasesWithID = []*TestCase{
 			case *dsw.DeleteObjectResponse:
 				require.NoError(t, tErr)
 				assert.NotNil(t, resp)
-				assert.NotNil(t, resp.GetResult())
+				assert.NotNil(t, resp.GetResult()) //nolint:staticcheck // deprecated
 			}
 
 			return func(req proto.Message) {}
@@ -356,7 +356,7 @@ var objectTestCasesWithoutID = []*TestCase{
 			case *dsw.DeleteObjectResponse:
 				require.NoError(t, tErr)
 				assert.NotNil(t, resp)
-				assert.NotNil(t, resp.GetResult())
+				assert.NotNil(t, resp.GetResult()) //nolint:staticcheck // deprecated
 			}
 
 			return func(req proto.Message) {}

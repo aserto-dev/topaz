@@ -78,6 +78,22 @@ func GetObjectsRequest(msg *dsr.GetObjectsRequest) error {
 	return nil
 }
 
+func ListObjectsRequest(msg *dsr.ListObjectsRequest) error {
+	if msg == nil {
+		return nil
+	}
+
+	if err := TypeIdentifier(fieldObjectType, msg.GetObjectType()); err != nil {
+		return err
+	}
+
+	if err := PaginationRequest(msg.GetPage()); err != nil {
+		return err
+	}
+
+	return nil
+}
+
 func GetObjectManyRequest(msg *dsr.GetObjectManyRequest) error {
 	if msg == nil || msg.GetParam() == nil || len(msg.GetParam()) == 0 {
 		return nil

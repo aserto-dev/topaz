@@ -83,7 +83,7 @@ var relationTestCasesV3 = []*TestCase{
 	},
 	{
 		Name: "list all members of parent group",
-		Req: &dsr.GetRelationsRequest{
+		Req: &dsr.ListRelationsRequest{
 			ObjectType: "group",
 			ObjectId:   "parent-group",
 			Relation:   "member",
@@ -92,7 +92,7 @@ var relationTestCasesV3 = []*TestCase{
 			require.NoError(t, tErr)
 
 			switch resp := msg.(type) {
-			case *dsr.GetRelationsResponse:
+			case *dsr.ListRelationsResponse:
 				require.NoError(t, tErr)
 				assert.NotNil(t, resp)
 				assert.Len(t, resp.GetResults(), 2)
@@ -103,7 +103,7 @@ var relationTestCasesV3 = []*TestCase{
 	},
 	{
 		Name: "list member relations of parent group excluding subject relation",
-		Req: &dsr.GetRelationsRequest{
+		Req: &dsr.ListRelationsRequest{
 			ObjectType:               "group",
 			ObjectId:                 "parent-group",
 			Relation:                 "member",
@@ -113,7 +113,7 @@ var relationTestCasesV3 = []*TestCase{
 			require.NoError(t, tErr)
 
 			switch resp := msg.(type) {
-			case *dsr.GetRelationsResponse:
+			case *dsr.ListRelationsResponse:
 				require.NoError(t, tErr)
 				assert.NotNil(t, resp)
 				assert.Len(t, resp.GetResults(), 1)

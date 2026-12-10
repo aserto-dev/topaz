@@ -349,6 +349,22 @@
             <ul>
               
                 <li>
+                  <a href="#aserto.directory.reader.v3.BatchReadRequest"><span class="badge">M</span>BatchReadRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.BatchReadResponse"><span class="badge">M</span>BatchReadResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.BatchRequest"><span class="badge">M</span>BatchRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.BatchResponse"><span class="badge">M</span>BatchResponse</a>
+                </li>
+              
+                <li>
                   <a href="#aserto.directory.reader.v3.CheckPermissionRequest"><span class="badge">M</span>CheckPermissionRequest</a>
                 </li>
               
@@ -444,6 +460,26 @@
                   <a href="#aserto.directory.reader.v3.GetRelationsResponse.ObjectsEntry"><span class="badge">M</span>GetRelationsResponse.ObjectsEntry</a>
                 </li>
               
+                <li>
+                  <a href="#aserto.directory.reader.v3.ListObjectsRequest"><span class="badge">M</span>ListObjectsRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.ListObjectsResponse"><span class="badge">M</span>ListObjectsResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.ListRelationsRequest"><span class="badge">M</span>ListRelationsRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.ListRelationsResponse"><span class="badge">M</span>ListRelationsResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry"><span class="badge">M</span>ListRelationsResponse.ObjectsEntry</a>
+                </li>
+              
               
                 <li>
                   <a href="#aserto.directory.reader.v3.Option"><span class="badge">E</span>Option</a>
@@ -462,6 +498,22 @@
           <li>
             <a href="#v3%2fwriter%2fwriter.proto">v3/writer/writer.proto</a>
             <ul>
+              
+                <li>
+                  <a href="#aserto.directory.writer.v3.BatchRequest"><span class="badge">M</span>BatchRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.writer.v3.BatchResponse"><span class="badge">M</span>BatchResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.writer.v3.BatchWriteRequest"><span class="badge">M</span>BatchWriteRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.writer.v3.BatchWriteResponse"><span class="badge">M</span>BatchWriteResponse</a>
+                </li>
               
                 <li>
                   <a href="#aserto.directory.writer.v3.DeleteObjectRequest"><span class="badge">M</span>DeleteObjectRequest</a>
@@ -1729,6 +1781,123 @@
       <p></p>
 
       
+        <h3 id="aserto.directory.reader.v3.BatchReadRequest">BatchReadRequest</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>get_object</td>
+                  <td><a href="#aserto.directory.common.v3.ObjectIdentifier">aserto.directory.common.v3.ObjectIdentifier</a></td>
+                  <td></td>
+                  <td><p>get object message </p></td>
+                </tr>
+              
+                <tr>
+                  <td>get_relation</td>
+                  <td><a href="#aserto.directory.common.v3.RelationIdentifier">aserto.directory.common.v3.RelationIdentifier</a></td>
+                  <td></td>
+                  <td><p>get relation message </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.BatchReadResponse">BatchReadResponse</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>get_object</td>
+                  <td><a href="#aserto.directory.common.v3.Object">aserto.directory.common.v3.Object</a></td>
+                  <td></td>
+                  <td><p>get object message </p></td>
+                </tr>
+              
+                <tr>
+                  <td>get_relation</td>
+                  <td><a href="#aserto.directory.common.v3.Relation">aserto.directory.common.v3.Relation</a></td>
+                  <td></td>
+                  <td><p>get relation message </p></td>
+                </tr>
+              
+                <tr>
+                  <td>error</td>
+                  <td><a href="#google.rpc.Status">google.rpc.Status</a></td>
+                  <td></td>
+                  <td><p>error </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.BatchRequest">BatchRequest</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>requests</td>
+                  <td><a href="#aserto.directory.reader.v3.BatchReadRequest">BatchReadRequest</a></td>
+                  <td>repeated</td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.BatchResponse">BatchResponse</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>responses</td>
+                  <td><a href="#aserto.directory.reader.v3.BatchReadResponse">BatchReadResponse</a></td>
+                  <td>repeated</td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="aserto.directory.reader.v3.CheckPermissionRequest">CheckPermissionRequest</h3>
         <p></p>
 
@@ -2697,6 +2866,217 @@
 
         
       
+        <h3 id="aserto.directory.reader.v3.ListObjectsRequest">ListObjectsRequest</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>object_type</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>object type identifier (optional) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>page</td>
+                  <td><a href="#aserto.directory.common.v3.PaginationRequest">aserto.directory.common.v3.PaginationRequest</a></td>
+                  <td></td>
+                  <td><p>pagination request (optional) </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.ListObjectsResponse">ListObjectsResponse</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>results</td>
+                  <td><a href="#aserto.directory.common.v3.Object">aserto.directory.common.v3.Object</a></td>
+                  <td>repeated</td>
+                  <td><p>array of object instances </p></td>
+                </tr>
+              
+                <tr>
+                  <td>page</td>
+                  <td><a href="#aserto.directory.common.v3.PaginationResponse">aserto.directory.common.v3.PaginationResponse</a></td>
+                  <td></td>
+                  <td><p>pagination response </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.ListRelationsRequest">ListRelationsRequest</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>object_type</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>object type identifier (optional) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>object_id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>object instance identifier (optional) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>relation</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>relation name (optional) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>subject_type</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>subject type identifier (optional) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>subject_id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>subject instance identifier (optional) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>subject_relation</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>subject relation name (optional) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>with_objects</td>
+                  <td><a href="#bool">bool</a></td>
+                  <td></td>
+                  <td><p>materialize relation objects (optional) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>with_empty_subject_relation</td>
+                  <td><a href="#bool">bool</a></td>
+                  <td></td>
+                  <td><p>only return relations that do not have a subject relation  (optional) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>page</td>
+                  <td><a href="#aserto.directory.common.v3.PaginationRequest">aserto.directory.common.v3.PaginationRequest</a></td>
+                  <td></td>
+                  <td><p>pagination request (optional) </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.ListRelationsResponse">ListRelationsResponse</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>results</td>
+                  <td><a href="#aserto.directory.common.v3.Relation">aserto.directory.common.v3.Relation</a></td>
+                  <td>repeated</td>
+                  <td><p>array of relation instances </p></td>
+                </tr>
+              
+                <tr>
+                  <td>objects</td>
+                  <td><a href="#aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry">ListRelationsResponse.ObjectsEntry</a></td>
+                  <td>repeated</td>
+                  <td><p>map of materialized relation objects </p></td>
+                </tr>
+              
+                <tr>
+                  <td>page</td>
+                  <td><a href="#aserto.directory.common.v3.PaginationResponse">aserto.directory.common.v3.PaginationResponse</a></td>
+                  <td></td>
+                  <td><p>pagination response </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.ListRelationsResponse.ObjectsEntry">ListRelationsResponse.ObjectsEntry</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>key</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p> </p></td>
+                </tr>
+              
+                <tr>
+                  <td>value</td>
+                  <td><a href="#aserto.directory.common.v3.Object">aserto.directory.common.v3.Object</a></td>
+                  <td></td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
 
       
         <h3 id="aserto.directory.reader.v3.Option">Option</h3>
@@ -2770,6 +3150,13 @@
                 <td>GetObjects</td>
                 <td><a href="#aserto.directory.reader.v3.GetObjectsRequest">GetObjectsRequest</a></td>
                 <td><a href="#aserto.directory.reader.v3.GetObjectsResponse">GetObjectsResponse</a></td>
+                <td><p>get  objects</p></td>
+              </tr>
+            
+              <tr>
+                <td>ListObjects</td>
+                <td><a href="#aserto.directory.reader.v3.ListObjectsRequest">ListObjectsRequest</a></td>
+                <td><a href="#aserto.directory.reader.v3.ListObjectsResponse">ListObjectsResponse</a></td>
                 <td><p>list objects</p></td>
               </tr>
             
@@ -2784,6 +3171,13 @@
                 <td>GetRelations</td>
                 <td><a href="#aserto.directory.reader.v3.GetRelationsRequest">GetRelationsRequest</a></td>
                 <td><a href="#aserto.directory.reader.v3.GetRelationsResponse">GetRelationsResponse</a></td>
+                <td><p>get relations</p></td>
+              </tr>
+            
+              <tr>
+                <td>ListRelations</td>
+                <td><a href="#aserto.directory.reader.v3.ListRelationsRequest">ListRelationsRequest</a></td>
+                <td><a href="#aserto.directory.reader.v3.ListRelationsResponse">ListRelationsResponse</a></td>
                 <td><p>list relations</p></td>
               </tr>
             
@@ -2825,6 +3219,13 @@ Deprecated: use directory.reader.v3.Check()</p></td>
               </tr>
             
               <tr>
+                <td>Batch</td>
+                <td><a href="#aserto.directory.reader.v3.BatchRequest">BatchRequest</a></td>
+                <td><a href="#aserto.directory.reader.v3.BatchResponse">BatchResponse</a></td>
+                <td><p>batch</p></td>
+              </tr>
+            
+              <tr>
                 <td>Export</td>
                 <td><a href="#aserto.directory.reader.v3.ExportRequest">ExportRequest</a></td>
                 <td><a href="#aserto.directory.reader.v3.ExportResponse">ExportResponse</a> stream</td>
@@ -2846,6 +3247,21 @@ Deprecated: use directory.reader.v3.Check()</p></td>
               </tr>
             </thead>
             <tbody>
+            
+              <tr>
+                <td>GetObjectMany</td>
+                <td><p>true</p></td>
+              </tr>
+            
+              <tr>
+                <td>GetObjects</td>
+                <td><p>true</p></td>
+              </tr>
+            
+              <tr>
+                <td>GetRelations</td>
+                <td><p>true</p></td>
+              </tr>
             
               <tr>
                 <td>CheckPermission</td>
@@ -2888,7 +3304,7 @@ Deprecated: use directory.reader.v3.Check()</p></td>
               
               
               <tr>
-                <td>GetObjects</td>
+                <td>ListObjects</td>
                 <td>GET</td>
                 <td>/api/v3/directory/objects</td>
                 <td></td>
@@ -2908,7 +3324,7 @@ Deprecated: use directory.reader.v3.Check()</p></td>
               
               
               <tr>
-                <td>GetRelations</td>
+                <td>ListRelations</td>
                 <td>GET</td>
                 <td>/api/v3/directory/relations</td>
                 <td></td>
@@ -2965,6 +3381,16 @@ Deprecated: use directory.reader.v3.Check()</p></td>
               </tr>
               
             
+              
+              
+              <tr>
+                <td>Batch</td>
+                <td>POST</td>
+                <td>/api/v3/directory/batch</td>
+                <td></td>
+              </tr>
+              
+            
             </tbody>
           </table>
           
@@ -2976,6 +3402,144 @@ Deprecated: use directory.reader.v3.Check()</p></td>
       </div>
       <p></p>
 
+      
+        <h3 id="aserto.directory.writer.v3.BatchRequest">BatchRequest</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>requests</td>
+                  <td><a href="#aserto.directory.writer.v3.BatchWriteRequest">BatchWriteRequest</a></td>
+                  <td>repeated</td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.writer.v3.BatchResponse">BatchResponse</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>responses</td>
+                  <td><a href="#aserto.directory.writer.v3.BatchWriteResponse">BatchWriteResponse</a></td>
+                  <td>repeated</td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.writer.v3.BatchWriteRequest">BatchWriteRequest</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>set_object</td>
+                  <td><a href="#aserto.directory.common.v3.Object">aserto.directory.common.v3.Object</a></td>
+                  <td></td>
+                  <td><p>set object message </p></td>
+                </tr>
+              
+                <tr>
+                  <td>delete_object</td>
+                  <td><a href="#aserto.directory.common.v3.ObjectIdentifier">aserto.directory.common.v3.ObjectIdentifier</a></td>
+                  <td></td>
+                  <td><p>delete object message </p></td>
+                </tr>
+              
+                <tr>
+                  <td>set_relation</td>
+                  <td><a href="#aserto.directory.common.v3.Relation">aserto.directory.common.v3.Relation</a></td>
+                  <td></td>
+                  <td><p>set relation message </p></td>
+                </tr>
+              
+                <tr>
+                  <td>delete_relation</td>
+                  <td><a href="#aserto.directory.common.v3.RelationIdentifier">aserto.directory.common.v3.RelationIdentifier</a></td>
+                  <td></td>
+                  <td><p>delete relation message </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.writer.v3.BatchWriteResponse">BatchWriteResponse</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>set_object</td>
+                  <td><a href="#aserto.directory.common.v3.Object">aserto.directory.common.v3.Object</a></td>
+                  <td></td>
+                  <td><p>set object message </p></td>
+                </tr>
+              
+                <tr>
+                  <td>delete_object</td>
+                  <td><a href="#aserto.directory.writer.v3.DeleteObjectResponse">DeleteObjectResponse</a></td>
+                  <td></td>
+                  <td><p>delete object message </p></td>
+                </tr>
+              
+                <tr>
+                  <td>set_relation</td>
+                  <td><a href="#aserto.directory.common.v3.Relation">aserto.directory.common.v3.Relation</a></td>
+                  <td></td>
+                  <td><p>set relation message </p></td>
+                </tr>
+              
+                <tr>
+                  <td>delete_relation</td>
+                  <td><a href="#aserto.directory.writer.v3.DeleteRelationResponse">DeleteRelationResponse</a></td>
+                  <td></td>
+                  <td><p>delete relation message </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
       
         <h3 id="aserto.directory.writer.v3.DeleteObjectRequest">DeleteObjectRequest</h3>
         <p></p>
@@ -3029,12 +3593,35 @@ Deprecated: use directory.reader.v3.Check()</p></td>
                   <td>result</td>
                   <td><a href="#google.protobuf.Empty">google.protobuf.Empty</a></td>
                   <td></td>
-                  <td><p>empty result </p></td>
+                  <td><p><strong>Deprecated.</strong> reserved 1;
+reserved &#34;result&#34;;
+empty result </p></td>
                 </tr>
               
             </tbody>
           </table>
 
+          
+            
+            
+            <h4>Fields with deprecated option</h4>
+            <table>
+              <thead>
+                <tr>
+                  <td>Name</td>
+                  <td>Option</td>
+                </tr>
+              </thead>
+              <tbody>
+              
+                <tr>
+                  <td>result</td>
+                  <td><p>true</p></td>
+                </tr>
+              
+              </tbody>
+            </table>
+            
           
 
         
@@ -3099,7 +3686,7 @@ Deprecated: use directory.reader.v3.Check()</p></td>
         
       
         <h3 id="aserto.directory.writer.v3.DeleteRelationResponse">DeleteRelationResponse</h3>
-        <p></p>
+        <p>reserved 1;</p><p>reserved "result";</p>
 
         
           <table class="field-table">
@@ -3112,12 +3699,33 @@ Deprecated: use directory.reader.v3.Check()</p></td>
                   <td>result</td>
                   <td><a href="#google.protobuf.Empty">google.protobuf.Empty</a></td>
                   <td></td>
-                  <td><p>empty result </p></td>
+                  <td><p><strong>Deprecated.</strong> empty result </p></td>
                 </tr>
               
             </tbody>
           </table>
 
+          
+            
+            
+            <h4>Fields with deprecated option</h4>
+            <table>
+              <thead>
+                <tr>
+                  <td>Name</td>
+                  <td>Option</td>
+                </tr>
+              </thead>
+              <tbody>
+              
+                <tr>
+                  <td>result</td>
+                  <td><p>true</p></td>
+                </tr>
+              
+              </tbody>
+            </table>
+            
           
 
         
@@ -3455,6 +4063,13 @@ Deprecated: use directory.reader.v3.Check()</p></td>
               </tr>
             
               <tr>
+                <td>Batch</td>
+                <td><a href="#aserto.directory.writer.v3.BatchRequest">BatchRequest</a></td>
+                <td><a href="#aserto.directory.writer.v3.BatchResponse">BatchResponse</a></td>
+                <td><p>batch</p></td>
+              </tr>
+            
+              <tr>
                 <td>Import</td>
                 <td><a href="#aserto.directory.writer.v3.ImportRequest">ImportRequest</a> stream</td>
                 <td><a href="#aserto.directory.writer.v3.ImportResponse">ImportResponse</a> stream</td>
@@ -3515,6 +4130,16 @@ Deprecated: use directory.reader.v3.Check()</p></td>
                 <td>DeleteRelation</td>
                 <td>DELETE</td>
                 <td>/api/v3/directory/relation</td>
+                <td></td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>Batch</td>
+                <td>POST</td>
+                <td>/api/v3/directory/batch</td>
                 <td></td>
               </tr>
               

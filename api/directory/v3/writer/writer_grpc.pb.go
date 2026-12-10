@@ -23,6 +23,7 @@ const (
 	Writer_DeleteObject_FullMethodName   = "/aserto.directory.writer.v3.Writer/DeleteObject"
 	Writer_SetRelation_FullMethodName    = "/aserto.directory.writer.v3.Writer/SetRelation"
 	Writer_DeleteRelation_FullMethodName = "/aserto.directory.writer.v3.Writer/DeleteRelation"
+	Writer_Batch_FullMethodName          = "/aserto.directory.writer.v3.Writer/Batch"
 	Writer_Import_FullMethodName         = "/aserto.directory.writer.v3.Writer/Import"
 )
 
@@ -38,6 +39,8 @@ type WriterClient interface {
 	SetRelation(ctx context.Context, in *SetRelationRequest, opts ...grpc.CallOption) (*SetRelationResponse, error)
 	// delete relation instance
 	DeleteRelation(ctx context.Context, in *DeleteRelationRequest, opts ...grpc.CallOption) (*DeleteRelationResponse, error)
+	// batch
+	Batch(ctx context.Context, in *BatchRequest, opts ...grpc.CallOption) (*BatchResponse, error)
 	// import stream of objects and relations
 	Import(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[ImportRequest, ImportResponse], error)
 }
@@ -90,6 +93,16 @@ func (c *writerClient) DeleteRelation(ctx context.Context, in *DeleteRelationReq
 	return out, nil
 }
 
+func (c *writerClient) Batch(ctx context.Context, in *BatchRequest, opts ...grpc.CallOption) (*BatchResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BatchResponse)
+	err := c.cc.Invoke(ctx, Writer_Batch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *writerClient) Import(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[ImportRequest, ImportResponse], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	stream, err := c.cc.NewStream(ctx, &Writer_ServiceDesc.Streams[0], Writer_Import_FullMethodName, cOpts...)
@@ -115,6 +128,8 @@ type WriterServer interface {
 	SetRelation(context.Context, *SetRelationRequest) (*SetRelationResponse, error)
 	// delete relation instance
 	DeleteRelation(context.Context, *DeleteRelationRequest) (*DeleteRelationResponse, error)
+	// batch
+	Batch(context.Context, *BatchRequest) (*BatchResponse, error)
 	// import stream of objects and relations
 	Import(grpc.BidiStreamingServer[ImportRequest, ImportResponse]) error
 }
@@ -137,6 +152,9 @@ func (UnimplementedWriterServer) SetRelation(context.Context, *SetRelationReques
 }
 func (UnimplementedWriterServer) DeleteRelation(context.Context, *DeleteRelationRequest) (*DeleteRelationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteRelation not implemented")
+}
+func (UnimplementedWriterServer) Batch(context.Context, *BatchRequest) (*BatchResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Batch not implemented")
 }
 func (UnimplementedWriterServer) Import(grpc.BidiStreamingServer[ImportRequest, ImportResponse]) error {
 	return status.Error(codes.Unimplemented, "method Import not implemented")
@@ -233,6 +251,24 @@ func _Writer_DeleteRelation_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Writer_Batch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WriterServer).Batch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Writer_Batch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WriterServer).Batch(ctx, req.(*BatchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Writer_Import_Handler(srv interface{}, stream grpc.ServerStream) error {
 	return srv.(WriterServer).Import(&grpc.GenericServerStream[ImportRequest, ImportResponse]{ServerStream: stream})
 }
@@ -262,6 +298,10 @@ var Writer_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteRelation",
 			Handler:    _Writer_DeleteRelation_Handler,
+		},
+		{
+			MethodName: "Batch",
+			Handler:    _Writer_Batch_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{
