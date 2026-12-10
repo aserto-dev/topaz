@@ -402,7 +402,7 @@ var File_v3_importer_importer_proto protoreflect.FileDescriptor
 
 const file_v3_importer_importer_proto_rawDesc = "" +
 	"\n" +
-	"\x1av3/importer/importer.proto\x12\x1caserto.directory.importer.v3\x1a\x16v3/common/common.proto\x1a\x1fgoogle/api/field_behavior.proto\"\xf0\x01\n" +
+	"\x1av3/importer/importer.proto\x12\x1caserto.directory.importer.v3\x1a\x1fgoogle/api/field_behavior.proto\x1a\x16v3/common/common.proto\"\xf0\x01\n" +
 	"\rImportRequest\x12F\n" +
 	"\aop_code\x18\x01 \x01(\x0e2$.aserto.directory.importer.v3.OpcodeB\x06\xe2A\x01\x02\x18\x00R\aop_code\x12D\n" +
 	"\x06object\x18\x05 \x01(\v2\".aserto.directory.common.v3.ObjectB\x06\xe2A\x01\x01\x18\x00H\x00R\x06object\x12J\n" +
@@ -427,9 +427,9 @@ const file_v3_importer_importer_proto_rawDesc = "" +
 	"\n" +
 	"OPCODE_SET\x10\x01\x12\x11\n" +
 	"\rOPCODE_DELETE\x10\x02\x12 \n" +
-	"\x1cOPCODE_DELETE_WITH_RELATIONS\x10\x032u\n" +
-	"\bImporter\x12i\n" +
-	"\x06Import\x12+.aserto.directory.importer.v3.ImportRequest\x1a,.aserto.directory.importer.v3.ImportResponse\"\x00(\x010\x01B@Z>github.com/aserto-dev/topaz/api/directory/v3/importer;importerb\x06proto3"
+	"\x1cOPCODE_DELETE_WITH_RELATIONS\x10\x032x\n" +
+	"\bImporter\x12l\n" +
+	"\x06Import\x12+.aserto.directory.importer.v3.ImportRequest\x1a,.aserto.directory.importer.v3.ImportResponse\"\x03\x88\x02\x01(\x010\x01B@Z>github.com/aserto-dev/topaz/api/directory/v3/importer;importerb\x06proto3"
 
 var (
 	file_v3_importer_importer_proto_rawDescOnce sync.Once

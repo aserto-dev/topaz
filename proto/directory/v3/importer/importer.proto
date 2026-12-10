@@ -2,14 +2,16 @@ syntax = "proto3";
 
 package aserto.directory.importer.v3;
 
-import "v3/common/common.proto";
 import "google/api/field_behavior.proto";
+import "v3/common/common.proto";
 
 option go_package = "github.com/aserto-dev/topaz/api/directory/v3/importer;importer";
 
 service Importer {
   // import stream of objects and relations
-  rpc Import(stream ImportRequest) returns (stream ImportResponse) {}
+  rpc Import(stream ImportRequest) returns (stream ImportResponse) {
+    option deprecated = true;
+  }
 }
 
 enum Opcode {
@@ -46,7 +48,6 @@ message ImportRequest {
 message ImportResponse {
   reserved 1, 2;
   reserved "object", "relation";
-
 
   oneof msg {
     // import status message
@@ -96,7 +97,6 @@ message ImportCounter {
     deprecated = false
   ];
 }
-
 
 message ImportStatus {
   // gRPC status code (google.golang.org/grpc/codes)

@@ -2,10 +2,10 @@ syntax = "proto3";
 
 package aserto.directory.exporter.v3;
 
-import "v3/common/common.proto";
 import "google/api/field_behavior.proto";
 import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
+import "v3/common/common.proto";
 
 option go_package = "github.com/aserto-dev/topaz/api/directory/v3/exporter;exporter";
 
