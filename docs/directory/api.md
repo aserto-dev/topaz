@@ -76,10 +76,16 @@
     - [DeleteObjectResponse](#aserto-directory-writer-v3-DeleteObjectResponse)
     - [DeleteRelationRequest](#aserto-directory-writer-v3-DeleteRelationRequest)
     - [DeleteRelationResponse](#aserto-directory-writer-v3-DeleteRelationResponse)
+    - [ImportCounter](#aserto-directory-writer-v3-ImportCounter)
+    - [ImportRequest](#aserto-directory-writer-v3-ImportRequest)
+    - [ImportResponse](#aserto-directory-writer-v3-ImportResponse)
+    - [ImportStatus](#aserto-directory-writer-v3-ImportStatus)
     - [SetObjectRequest](#aserto-directory-writer-v3-SetObjectRequest)
     - [SetObjectResponse](#aserto-directory-writer-v3-SetObjectResponse)
     - [SetRelationRequest](#aserto-directory-writer-v3-SetRelationRequest)
     - [SetRelationResponse](#aserto-directory-writer-v3-SetRelationResponse)
+  
+    - [Opcode](#aserto-directory-writer-v3-Opcode)
   
     - [Writer](#aserto-directory-writer-v3-Writer)
   
@@ -1093,6 +1099,75 @@ Relation identifier
 
 
 
+<a name="aserto-directory-writer-v3-ImportCounter"></a>
+
+### ImportCounter
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| recv | [uint64](#uint64) |  | number of messages received |
+| set | [uint64](#uint64) |  | number of messages with OPCODE_SET |
+| delete | [uint64](#uint64) |  | number of messages with OPCODE_DELETE |
+| error | [uint64](#uint64) |  | number of messages resulting in error |
+| type | [string](#string) |  | counter of type (object|relation) |
+
+
+
+
+
+
+<a name="aserto-directory-writer-v3-ImportRequest"></a>
+
+### ImportRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| op_code | [Opcode](#aserto-directory-writer-v3-Opcode) |  | operation Opcode enum value |
+| object | [aserto.directory.common.v3.Object](#aserto-directory-common-v3-Object) |  | object import message |
+| relation | [aserto.directory.common.v3.Relation](#aserto-directory-common-v3-Relation) |  | relation import message |
+
+
+
+
+
+
+<a name="aserto-directory-writer-v3-ImportResponse"></a>
+
+### ImportResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| status | [ImportStatus](#aserto-directory-writer-v3-ImportStatus) |  | import status message |
+| counter | [ImportCounter](#aserto-directory-writer-v3-ImportCounter) |  | import counter per type |
+
+
+
+
+
+
+<a name="aserto-directory-writer-v3-ImportStatus"></a>
+
+### ImportStatus
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| code | [uint32](#uint32) |  | gRPC status code (google.golang.org/grpc/codes) |
+| msg | [string](#string) |  | gRPC status message (google.golang.org/grpc/status) |
+| req | [ImportRequest](#aserto-directory-writer-v3-ImportRequest) |  | req contains the original import request message |
+
+
+
+
+
+
 <a name="aserto-directory-writer-v3-SetObjectRequest"></a>
 
 ### SetObjectRequest
@@ -1154,6 +1229,20 @@ Relation identifier
 
  
 
+
+<a name="aserto-directory-writer-v3-Opcode"></a>
+
+### Opcode
+
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| OPCODE_UNKNOWN | 0 |  |
+| OPCODE_SET | 1 |  |
+| OPCODE_DELETE | 2 |  |
+| OPCODE_DELETE_WITH_RELATIONS | 3 |  |
+
+
  
 
  
@@ -1170,6 +1259,7 @@ Relation identifier
 | DeleteObject | [DeleteObjectRequest](#aserto-directory-writer-v3-DeleteObjectRequest) | [DeleteObjectResponse](#aserto-directory-writer-v3-DeleteObjectResponse) | delete object instance |
 | SetRelation | [SetRelationRequest](#aserto-directory-writer-v3-SetRelationRequest) | [SetRelationResponse](#aserto-directory-writer-v3-SetRelationResponse) | set relation instance |
 | DeleteRelation | [DeleteRelationRequest](#aserto-directory-writer-v3-DeleteRelationRequest) | [DeleteRelationResponse](#aserto-directory-writer-v3-DeleteRelationResponse) | delete relation instance |
+| Import | [ImportRequest](#aserto-directory-writer-v3-ImportRequest) stream | [ImportResponse](#aserto-directory-writer-v3-ImportResponse) stream | import stream of objects and relations |
 
  
 

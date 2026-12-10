@@ -23,6 +23,7 @@ const (
 	Writer_DeleteObject_FullMethodName   = "/aserto.directory.writer.v3.Writer/DeleteObject"
 	Writer_SetRelation_FullMethodName    = "/aserto.directory.writer.v3.Writer/SetRelation"
 	Writer_DeleteRelation_FullMethodName = "/aserto.directory.writer.v3.Writer/DeleteRelation"
+	Writer_Import_FullMethodName         = "/aserto.directory.writer.v3.Writer/Import"
 )
 
 // WriterClient is the client API for Writer service.
@@ -37,6 +38,8 @@ type WriterClient interface {
 	SetRelation(ctx context.Context, in *SetRelationRequest, opts ...grpc.CallOption) (*SetRelationResponse, error)
 	// delete relation instance
 	DeleteRelation(ctx context.Context, in *DeleteRelationRequest, opts ...grpc.CallOption) (*DeleteRelationResponse, error)
+	// import stream of objects and relations
+	Import(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[ImportRequest, ImportResponse], error)
 }
 
 type writerClient struct {
@@ -87,6 +90,19 @@ func (c *writerClient) DeleteRelation(ctx context.Context, in *DeleteRelationReq
 	return out, nil
 }
 
+func (c *writerClient) Import(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[ImportRequest, ImportResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &Writer_ServiceDesc.Streams[0], Writer_Import_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[ImportRequest, ImportResponse]{ClientStream: stream}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Writer_ImportClient = grpc.BidiStreamingClient[ImportRequest, ImportResponse]
+
 // WriterServer is the server API for Writer service.
 // All implementations should embed UnimplementedWriterServer
 // for forward compatibility.
@@ -99,6 +115,8 @@ type WriterServer interface {
 	SetRelation(context.Context, *SetRelationRequest) (*SetRelationResponse, error)
 	// delete relation instance
 	DeleteRelation(context.Context, *DeleteRelationRequest) (*DeleteRelationResponse, error)
+	// import stream of objects and relations
+	Import(grpc.BidiStreamingServer[ImportRequest, ImportResponse]) error
 }
 
 // UnimplementedWriterServer should be embedded to have
@@ -119,6 +137,9 @@ func (UnimplementedWriterServer) SetRelation(context.Context, *SetRelationReques
 }
 func (UnimplementedWriterServer) DeleteRelation(context.Context, *DeleteRelationRequest) (*DeleteRelationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteRelation not implemented")
+}
+func (UnimplementedWriterServer) Import(grpc.BidiStreamingServer[ImportRequest, ImportResponse]) error {
+	return status.Error(codes.Unimplemented, "method Import not implemented")
 }
 func (UnimplementedWriterServer) testEmbeddedByValue() {}
 
@@ -212,6 +233,13 @@ func _Writer_DeleteRelation_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Writer_Import_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(WriterServer).Import(&grpc.GenericServerStream[ImportRequest, ImportResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Writer_ImportServer = grpc.BidiStreamingServer[ImportRequest, ImportResponse]
+
 // Writer_ServiceDesc is the grpc.ServiceDesc for Writer service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -236,6 +264,13 @@ var Writer_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Writer_DeleteRelation_Handler,
 		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "Import",
+			Handler:       _Writer_Import_Handler,
+			ServerStreams: true,
+			ClientStreams: true,
+		},
+	},
 	Metadata: "v3/writer/writer.proto",
 }
