@@ -29,6 +29,7 @@ const (
 	Reader_CheckPermission_FullMethodName = "/aserto.directory.reader.v3.Reader/CheckPermission"
 	Reader_CheckRelation_FullMethodName   = "/aserto.directory.reader.v3.Reader/CheckRelation"
 	Reader_GetGraph_FullMethodName        = "/aserto.directory.reader.v3.Reader/GetGraph"
+	Reader_Export_FullMethodName          = "/aserto.directory.reader.v3.Reader/Export"
 )
 
 // ReaderClient is the client API for Reader service.
@@ -59,6 +60,8 @@ type ReaderClient interface {
 	CheckRelation(ctx context.Context, in *CheckRelationRequest, opts ...grpc.CallOption) (*CheckRelationResponse, error)
 	// get object relationship graph
 	GetGraph(ctx context.Context, in *GetGraphRequest, opts ...grpc.CallOption) (*GetGraphResponse, error)
+	// export objects and relations as a stream
+	Export(ctx context.Context, in *ExportRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[ExportResponse], error)
 }
 
 type readerClient struct {
@@ -171,6 +174,25 @@ func (c *readerClient) GetGraph(ctx context.Context, in *GetGraphRequest, opts .
 	return out, nil
 }
 
+func (c *readerClient) Export(ctx context.Context, in *ExportRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[ExportResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &Reader_ServiceDesc.Streams[0], Reader_Export_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[ExportRequest, ExportResponse]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Reader_ExportClient = grpc.ServerStreamingClient[ExportResponse]
+
 // ReaderServer is the server API for Reader service.
 // All implementations should embed UnimplementedReaderServer
 // for forward compatibility.
@@ -199,6 +221,8 @@ type ReaderServer interface {
 	CheckRelation(context.Context, *CheckRelationRequest) (*CheckRelationResponse, error)
 	// get object relationship graph
 	GetGraph(context.Context, *GetGraphRequest) (*GetGraphResponse, error)
+	// export objects and relations as a stream
+	Export(*ExportRequest, grpc.ServerStreamingServer[ExportResponse]) error
 }
 
 // UnimplementedReaderServer should be embedded to have
@@ -237,6 +261,9 @@ func (UnimplementedReaderServer) CheckRelation(context.Context, *CheckRelationRe
 }
 func (UnimplementedReaderServer) GetGraph(context.Context, *GetGraphRequest) (*GetGraphResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetGraph not implemented")
+}
+func (UnimplementedReaderServer) Export(*ExportRequest, grpc.ServerStreamingServer[ExportResponse]) error {
+	return status.Error(codes.Unimplemented, "method Export not implemented")
 }
 func (UnimplementedReaderServer) testEmbeddedByValue() {}
 
@@ -438,6 +465,17 @@ func _Reader_GetGraph_Handler(srv interface{}, ctx context.Context, dec func(int
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Reader_Export_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(ExportRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(ReaderServer).Export(m, &grpc.GenericServerStream[ExportRequest, ExportResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Reader_ExportServer = grpc.ServerStreamingServer[ExportResponse]
+
 // Reader_ServiceDesc is the grpc.ServiceDesc for Reader service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -486,6 +524,12 @@ var Reader_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Reader_GetGraph_Handler,
 		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "Export",
+			Handler:       _Reader_Export_Handler,
+			ServerStreams: true,
+		},
+	},
 	Metadata: "v3/reader/reader.proto",
 }

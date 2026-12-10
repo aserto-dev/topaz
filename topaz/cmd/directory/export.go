@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
+	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	"github.com/aserto-dev/topaz/internal/fs"
 	"github.com/aserto-dev/topaz/topaz/cc"
 	"github.com/aserto-dev/topaz/topaz/clients"
@@ -86,12 +86,12 @@ func (cmd *ExportCmd) checkPath() error {
 func (cmd *ExportCmd) opts() uint32 {
 	switch cmd.Export {
 	case expObjects:
-		return uint32(dse.Option_OPTION_DATA_OBJECTS)
+		return uint32(dsr.Option_OPTION_DATA_OBJECTS)
 	case expRelations:
-		return uint32(dse.Option_OPTION_DATA_RELATIONS)
+		return uint32(dsr.Option_OPTION_DATA_RELATIONS)
 	case expAll:
 		fallthrough
 	default:
-		return uint32(dse.Option_OPTION_DATA)
+		return uint32(dsr.Option_OPTION_DATA)
 	}
 }

@@ -54,6 +54,8 @@
     - [CheckResponse](#aserto-directory-reader-v3-CheckResponse)
     - [ChecksRequest](#aserto-directory-reader-v3-ChecksRequest)
     - [ChecksResponse](#aserto-directory-reader-v3-ChecksResponse)
+    - [ExportRequest](#aserto-directory-reader-v3-ExportRequest)
+    - [ExportResponse](#aserto-directory-reader-v3-ExportResponse)
     - [GetGraphRequest](#aserto-directory-reader-v3-GetGraphRequest)
     - [GetGraphResponse](#aserto-directory-reader-v3-GetGraphResponse)
     - [GetObjectManyRequest](#aserto-directory-reader-v3-GetObjectManyRequest)
@@ -68,6 +70,8 @@
     - [GetRelationsRequest](#aserto-directory-reader-v3-GetRelationsRequest)
     - [GetRelationsResponse](#aserto-directory-reader-v3-GetRelationsResponse)
     - [GetRelationsResponse.ObjectsEntry](#aserto-directory-reader-v3-GetRelationsResponse-ObjectsEntry)
+  
+    - [Option](#aserto-directory-reader-v3-Option)
   
     - [Reader](#aserto-directory-reader-v3-Reader)
   
@@ -754,6 +758,39 @@ Relation identifier
 
 
 
+<a name="aserto-directory-reader-v3-ExportRequest"></a>
+
+### ExportRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| options | [uint32](#uint32) |  | data export options mask |
+| start_from | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | start export from timestamp (UTC) |
+
+
+
+
+
+
+<a name="aserto-directory-reader-v3-ExportResponse"></a>
+
+### ExportResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| object | [aserto.directory.common.v3.Object](#aserto-directory-common-v3-Object) |  | object instance (data) |
+| relation | [aserto.directory.common.v3.Relation](#aserto-directory-common-v3-Relation) |  | relation instance (data) |
+| stats | [google.protobuf.Struct](#google-protobuf-Struct) |  | object and/or relation stats (no data) |
+
+
+
+
+
+
 <a name="aserto-directory-reader-v3-GetGraphRequest"></a>
 
 ### GetGraphRequest
@@ -998,6 +1035,21 @@ Relation identifier
 
  
 
+
+<a name="aserto-directory-reader-v3-Option"></a>
+
+### Option
+
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| OPTION_UNKNOWN | 0 | nothing selected (default initialization value) |
+| OPTION_DATA_OBJECTS | 8 | object instances |
+| OPTION_DATA_RELATIONS | 16 | relation instances |
+| OPTION_DATA | 24 | all data = OPTION_DATA_OBJECTS | OPTION_DATA_RELATIONS |
+| OPTION_STATS | 64 | stats |
+
+
  
 
  
@@ -1020,6 +1072,7 @@ Relation identifier
 | CheckPermission | [CheckPermissionRequest](#aserto-directory-reader-v3-CheckPermissionRequest) | [CheckPermissionResponse](#aserto-directory-reader-v3-CheckPermissionResponse) | check permission (deprecated, use the check method) Deprecated: use directory.reader.v3.Check() |
 | CheckRelation | [CheckRelationRequest](#aserto-directory-reader-v3-CheckRelationRequest) | [CheckRelationResponse](#aserto-directory-reader-v3-CheckRelationResponse) | check relation (deprecated, use the check method) Deprecated: use directory.reader.v3.Check() |
 | GetGraph | [GetGraphRequest](#aserto-directory-reader-v3-GetGraphRequest) | [GetGraphResponse](#aserto-directory-reader-v3-GetGraphResponse) | get object relationship graph |
+| Export | [ExportRequest](#aserto-directory-reader-v3-ExportRequest) | [ExportResponse](#aserto-directory-reader-v3-ExportResponse) stream | export objects and relations as a stream |
 
  
 

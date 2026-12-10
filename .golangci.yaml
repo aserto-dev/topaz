@@ -138,6 +138,12 @@ linters:
       - path: topazd/tests
         linters:
           - goconst
+      - path: internal/eds/pkg/directory/v3/reader.export.go
+        linters:
+          - dupl
+      - path: internal/eds/pkg/directory/v3/exporter.go
+        linters:
+          - dupl
       - path: internal/eds/pkg/directory/v3/importer.go
         linters:
           - dupl
