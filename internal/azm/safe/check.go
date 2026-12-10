@@ -4,28 +4,28 @@ import (
 	"github.com/aserto-dev/topaz/internal/azm/cache"
 	"github.com/aserto-dev/topaz/internal/azm/model"
 
-	dsc3 "github.com/aserto-dev/topaz/api/directory/v3/common"
-	dsr3 "github.com/aserto-dev/topaz/api/directory/v3/reader"
+	dsc "github.com/aserto-dev/topaz/api/directory/v3/common"
+	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	"github.com/aserto-dev/topaz/pkg/directory/derr"
 )
 
 type SafeCheck struct {
-	*dsr3.CheckRequest
+	*dsr.CheckRequest
 }
 
-func Check(i *dsr3.CheckRequest) *SafeCheck {
+func Check(i *dsr.CheckRequest) *SafeCheck {
 	return &SafeCheck{i}
 }
 
-func (i *SafeCheck) Object() *dsc3.ObjectIdentifier {
-	return &dsc3.ObjectIdentifier{
+func (i *SafeCheck) Object() *dsc.ObjectIdentifier {
+	return &dsc.ObjectIdentifier{
 		ObjectType: i.ObjectType,
 		ObjectId:   i.ObjectId,
 	}
 }
 
-func (i *SafeCheck) Subject() *dsc3.ObjectIdentifier {
-	return &dsc3.ObjectIdentifier{
+func (i *SafeCheck) Subject() *dsc.ObjectIdentifier {
+	return &dsc.ObjectIdentifier{
 		ObjectType: i.SubjectType,
 		ObjectId:   i.SubjectId,
 	}

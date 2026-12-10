@@ -1,30 +1,30 @@
 package safe
 
 import (
-	dsc3 "github.com/aserto-dev/topaz/api/directory/v3/common"
-	dsr3 "github.com/aserto-dev/topaz/api/directory/v3/reader"
+	dsc "github.com/aserto-dev/topaz/api/directory/v3/common"
+	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	"github.com/aserto-dev/topaz/internal/azm/cache"
 	"github.com/aserto-dev/topaz/internal/azm/model"
 	"github.com/aserto-dev/topaz/pkg/directory/derr"
 )
 
 type SafeGetGraph struct {
-	*dsr3.GetGraphRequest
+	*dsr.GetGraphRequest
 }
 
-func GetGraph(i *dsr3.GetGraphRequest) *SafeGetGraph {
+func GetGraph(i *dsr.GetGraphRequest) *SafeGetGraph {
 	return &SafeGetGraph{i}
 }
 
-func (i *SafeGetGraph) Object() *dsc3.ObjectIdentifier {
-	return &dsc3.ObjectIdentifier{
+func (i *SafeGetGraph) Object() *dsc.ObjectIdentifier {
+	return &dsc.ObjectIdentifier{
 		ObjectType: i.ObjectType,
 		ObjectId:   i.ObjectId,
 	}
 }
 
-func (i *SafeGetGraph) Subject() *dsc3.ObjectIdentifier {
-	return &dsc3.ObjectIdentifier{
+func (i *SafeGetGraph) Subject() *dsc.ObjectIdentifier {
+	return &dsc.ObjectIdentifier{
 		ObjectType: i.SubjectType,
 		ObjectId:   i.SubjectId,
 	}
