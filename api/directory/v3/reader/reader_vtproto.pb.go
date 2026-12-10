@@ -49,11 +49,21 @@ func (m *GetObjectResponse) CloneVT() *GetObjectResponse {
 		return (*GetObjectResponse)(nil)
 	}
 	r := new(GetObjectResponse)
-	r.Result = m.Result.CloneVT()
+	if rhs := m.Result; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface{ CloneVT() *common.Object }); ok {
+			r.Result = vtpb.CloneVT()
+		} else {
+			r.Result = proto.Clone(rhs).(*common.Object)
+		}
+	}
 	if rhs := m.Relations; rhs != nil {
 		tmpContainer := make([]*common.Relation, len(rhs))
 		for k, v := range rhs {
-			tmpContainer[k] = v.CloneVT()
+			if vtpb, ok := interface{}(v).(interface{ CloneVT() *common.Relation }); ok {
+				tmpContainer[k] = vtpb.CloneVT()
+			} else {
+				tmpContainer[k] = proto.Clone(v).(*common.Relation)
+			}
 		}
 		r.Relations = tmpContainer
 	}
@@ -76,7 +86,13 @@ func (m *GetObjectManyRequest) CloneVT() *GetObjectManyRequest {
 	if rhs := m.Param; rhs != nil {
 		tmpContainer := make([]*common.ObjectIdentifier, len(rhs))
 		for k, v := range rhs {
-			tmpContainer[k] = v.CloneVT()
+			if vtpb, ok := interface{}(v).(interface {
+				CloneVT() *common.ObjectIdentifier
+			}); ok {
+				tmpContainer[k] = vtpb.CloneVT()
+			} else {
+				tmpContainer[k] = proto.Clone(v).(*common.ObjectIdentifier)
+			}
 		}
 		r.Param = tmpContainer
 	}
@@ -99,7 +115,11 @@ func (m *GetObjectManyResponse) CloneVT() *GetObjectManyResponse {
 	if rhs := m.Results; rhs != nil {
 		tmpContainer := make([]*common.Object, len(rhs))
 		for k, v := range rhs {
-			tmpContainer[k] = v.CloneVT()
+			if vtpb, ok := interface{}(v).(interface{ CloneVT() *common.Object }); ok {
+				tmpContainer[k] = vtpb.CloneVT()
+			} else {
+				tmpContainer[k] = proto.Clone(v).(*common.Object)
+			}
 		}
 		r.Results = tmpContainer
 	}
@@ -120,7 +140,15 @@ func (m *GetObjectsRequest) CloneVT() *GetObjectsRequest {
 	}
 	r := new(GetObjectsRequest)
 	r.ObjectType = m.ObjectType
-	r.Page = m.Page.CloneVT()
+	if rhs := m.Page; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface {
+			CloneVT() *common.PaginationRequest
+		}); ok {
+			r.Page = vtpb.CloneVT()
+		} else {
+			r.Page = proto.Clone(rhs).(*common.PaginationRequest)
+		}
+	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
 		copy(r.unknownFields, m.unknownFields)
@@ -137,13 +165,25 @@ func (m *GetObjectsResponse) CloneVT() *GetObjectsResponse {
 		return (*GetObjectsResponse)(nil)
 	}
 	r := new(GetObjectsResponse)
-	r.Page = m.Page.CloneVT()
 	if rhs := m.Results; rhs != nil {
 		tmpContainer := make([]*common.Object, len(rhs))
 		for k, v := range rhs {
-			tmpContainer[k] = v.CloneVT()
+			if vtpb, ok := interface{}(v).(interface{ CloneVT() *common.Object }); ok {
+				tmpContainer[k] = vtpb.CloneVT()
+			} else {
+				tmpContainer[k] = proto.Clone(v).(*common.Object)
+			}
 		}
 		r.Results = tmpContainer
+	}
+	if rhs := m.Page; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface {
+			CloneVT() *common.PaginationResponse
+		}); ok {
+			r.Page = vtpb.CloneVT()
+		} else {
+			r.Page = proto.Clone(rhs).(*common.PaginationResponse)
+		}
 	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
@@ -162,7 +202,15 @@ func (m *ListObjectsRequest) CloneVT() *ListObjectsRequest {
 	}
 	r := new(ListObjectsRequest)
 	r.ObjectType = m.ObjectType
-	r.Page = m.Page.CloneVT()
+	if rhs := m.Page; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface {
+			CloneVT() *common.PaginationRequest
+		}); ok {
+			r.Page = vtpb.CloneVT()
+		} else {
+			r.Page = proto.Clone(rhs).(*common.PaginationRequest)
+		}
+	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
 		copy(r.unknownFields, m.unknownFields)
@@ -179,13 +227,25 @@ func (m *ListObjectsResponse) CloneVT() *ListObjectsResponse {
 		return (*ListObjectsResponse)(nil)
 	}
 	r := new(ListObjectsResponse)
-	r.Page = m.Page.CloneVT()
 	if rhs := m.Results; rhs != nil {
 		tmpContainer := make([]*common.Object, len(rhs))
 		for k, v := range rhs {
-			tmpContainer[k] = v.CloneVT()
+			if vtpb, ok := interface{}(v).(interface{ CloneVT() *common.Object }); ok {
+				tmpContainer[k] = vtpb.CloneVT()
+			} else {
+				tmpContainer[k] = proto.Clone(v).(*common.Object)
+			}
 		}
 		r.Results = tmpContainer
+	}
+	if rhs := m.Page; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface {
+			CloneVT() *common.PaginationResponse
+		}); ok {
+			r.Page = vtpb.CloneVT()
+		} else {
+			r.Page = proto.Clone(rhs).(*common.PaginationResponse)
+		}
 	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
@@ -226,11 +286,21 @@ func (m *GetRelationResponse) CloneVT() *GetRelationResponse {
 		return (*GetRelationResponse)(nil)
 	}
 	r := new(GetRelationResponse)
-	r.Result = m.Result.CloneVT()
+	if rhs := m.Result; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface{ CloneVT() *common.Relation }); ok {
+			r.Result = vtpb.CloneVT()
+		} else {
+			r.Result = proto.Clone(rhs).(*common.Relation)
+		}
+	}
 	if rhs := m.Objects; rhs != nil {
 		tmpContainer := make(map[string]*common.Object, len(rhs))
 		for k, v := range rhs {
-			tmpContainer[k] = v.CloneVT()
+			if vtpb, ok := interface{}(v).(interface{ CloneVT() *common.Object }); ok {
+				tmpContainer[k] = vtpb.CloneVT()
+			} else {
+				tmpContainer[k] = proto.Clone(v).(*common.Object)
+			}
 		}
 		r.Objects = tmpContainer
 	}
@@ -258,7 +328,15 @@ func (m *GetRelationsRequest) CloneVT() *GetRelationsRequest {
 	r.SubjectRelation = m.SubjectRelation
 	r.WithObjects = m.WithObjects
 	r.WithEmptySubjectRelation = m.WithEmptySubjectRelation
-	r.Page = m.Page.CloneVT()
+	if rhs := m.Page; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface {
+			CloneVT() *common.PaginationRequest
+		}); ok {
+			r.Page = vtpb.CloneVT()
+		} else {
+			r.Page = proto.Clone(rhs).(*common.PaginationRequest)
+		}
+	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
 		copy(r.unknownFields, m.unknownFields)
@@ -275,20 +353,36 @@ func (m *GetRelationsResponse) CloneVT() *GetRelationsResponse {
 		return (*GetRelationsResponse)(nil)
 	}
 	r := new(GetRelationsResponse)
-	r.Page = m.Page.CloneVT()
 	if rhs := m.Results; rhs != nil {
 		tmpContainer := make([]*common.Relation, len(rhs))
 		for k, v := range rhs {
-			tmpContainer[k] = v.CloneVT()
+			if vtpb, ok := interface{}(v).(interface{ CloneVT() *common.Relation }); ok {
+				tmpContainer[k] = vtpb.CloneVT()
+			} else {
+				tmpContainer[k] = proto.Clone(v).(*common.Relation)
+			}
 		}
 		r.Results = tmpContainer
 	}
 	if rhs := m.Objects; rhs != nil {
 		tmpContainer := make(map[string]*common.Object, len(rhs))
 		for k, v := range rhs {
-			tmpContainer[k] = v.CloneVT()
+			if vtpb, ok := interface{}(v).(interface{ CloneVT() *common.Object }); ok {
+				tmpContainer[k] = vtpb.CloneVT()
+			} else {
+				tmpContainer[k] = proto.Clone(v).(*common.Object)
+			}
 		}
 		r.Objects = tmpContainer
+	}
+	if rhs := m.Page; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface {
+			CloneVT() *common.PaginationResponse
+		}); ok {
+			r.Page = vtpb.CloneVT()
+		} else {
+			r.Page = proto.Clone(rhs).(*common.PaginationResponse)
+		}
 	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
@@ -314,7 +408,15 @@ func (m *ListRelationsRequest) CloneVT() *ListRelationsRequest {
 	r.SubjectRelation = m.SubjectRelation
 	r.WithObjects = m.WithObjects
 	r.WithEmptySubjectRelation = m.WithEmptySubjectRelation
-	r.Page = m.Page.CloneVT()
+	if rhs := m.Page; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface {
+			CloneVT() *common.PaginationRequest
+		}); ok {
+			r.Page = vtpb.CloneVT()
+		} else {
+			r.Page = proto.Clone(rhs).(*common.PaginationRequest)
+		}
+	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
 		copy(r.unknownFields, m.unknownFields)
@@ -331,20 +433,36 @@ func (m *ListRelationsResponse) CloneVT() *ListRelationsResponse {
 		return (*ListRelationsResponse)(nil)
 	}
 	r := new(ListRelationsResponse)
-	r.Page = m.Page.CloneVT()
 	if rhs := m.Results; rhs != nil {
 		tmpContainer := make([]*common.Relation, len(rhs))
 		for k, v := range rhs {
-			tmpContainer[k] = v.CloneVT()
+			if vtpb, ok := interface{}(v).(interface{ CloneVT() *common.Relation }); ok {
+				tmpContainer[k] = vtpb.CloneVT()
+			} else {
+				tmpContainer[k] = proto.Clone(v).(*common.Relation)
+			}
 		}
 		r.Results = tmpContainer
 	}
 	if rhs := m.Objects; rhs != nil {
 		tmpContainer := make(map[string]*common.Object, len(rhs))
 		for k, v := range rhs {
-			tmpContainer[k] = v.CloneVT()
+			if vtpb, ok := interface{}(v).(interface{ CloneVT() *common.Object }); ok {
+				tmpContainer[k] = vtpb.CloneVT()
+			} else {
+				tmpContainer[k] = proto.Clone(v).(*common.Object)
+			}
 		}
 		r.Objects = tmpContainer
+	}
+	if rhs := m.Page; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface {
+			CloneVT() *common.PaginationResponse
+		}); ok {
+			r.Page = vtpb.CloneVT()
+		} else {
+			r.Page = proto.Clone(rhs).(*common.PaginationResponse)
+		}
 	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
@@ -570,7 +688,13 @@ func (m *GetGraphResponse) CloneVT() *GetGraphResponse {
 	if rhs := m.Results; rhs != nil {
 		tmpContainer := make([]*common.ObjectIdentifier, len(rhs))
 		for k, v := range rhs {
-			tmpContainer[k] = v.CloneVT()
+			if vtpb, ok := interface{}(v).(interface {
+				CloneVT() *common.ObjectIdentifier
+			}); ok {
+				tmpContainer[k] = vtpb.CloneVT()
+			} else {
+				tmpContainer[k] = proto.Clone(v).(*common.ObjectIdentifier)
+			}
 		}
 		r.Results = tmpContainer
 	}
@@ -637,7 +761,15 @@ func (m *BatchReadRequest_GetObject) CloneVT() isBatchReadRequest_Msg {
 		return (*BatchReadRequest_GetObject)(nil)
 	}
 	r := new(BatchReadRequest_GetObject)
-	r.GetObject = m.GetObject.CloneVT()
+	if rhs := m.GetObject; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface {
+			CloneVT() *common.ObjectIdentifier
+		}); ok {
+			r.GetObject = vtpb.CloneVT()
+		} else {
+			r.GetObject = proto.Clone(rhs).(*common.ObjectIdentifier)
+		}
+	}
 	return r
 }
 
@@ -646,7 +778,15 @@ func (m *BatchReadRequest_GetRelation) CloneVT() isBatchReadRequest_Msg {
 		return (*BatchReadRequest_GetRelation)(nil)
 	}
 	r := new(BatchReadRequest_GetRelation)
-	r.GetRelation = m.GetRelation.CloneVT()
+	if rhs := m.GetRelation; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface {
+			CloneVT() *common.RelationIdentifier
+		}); ok {
+			r.GetRelation = vtpb.CloneVT()
+		} else {
+			r.GetRelation = proto.Clone(rhs).(*common.RelationIdentifier)
+		}
+	}
 	return r
 }
 
@@ -699,7 +839,13 @@ func (m *BatchReadResponse_GetObject) CloneVT() isBatchReadResponse_Msg {
 		return (*BatchReadResponse_GetObject)(nil)
 	}
 	r := new(BatchReadResponse_GetObject)
-	r.GetObject = m.GetObject.CloneVT()
+	if rhs := m.GetObject; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface{ CloneVT() *common.Object }); ok {
+			r.GetObject = vtpb.CloneVT()
+		} else {
+			r.GetObject = proto.Clone(rhs).(*common.Object)
+		}
+	}
 	return r
 }
 
@@ -708,7 +854,13 @@ func (m *BatchReadResponse_GetRelation) CloneVT() isBatchReadResponse_Msg {
 		return (*BatchReadResponse_GetRelation)(nil)
 	}
 	r := new(BatchReadResponse_GetRelation)
-	r.GetRelation = m.GetRelation.CloneVT()
+	if rhs := m.GetRelation; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface{ CloneVT() *common.Relation }); ok {
+			r.GetRelation = vtpb.CloneVT()
+		} else {
+			r.GetRelation = proto.Clone(rhs).(*common.Relation)
+		}
+	}
 	return r
 }
 
@@ -769,7 +921,13 @@ func (m *ExportResponse_Object) CloneVT() isExportResponse_Msg {
 		return (*ExportResponse_Object)(nil)
 	}
 	r := new(ExportResponse_Object)
-	r.Object = m.Object.CloneVT()
+	if rhs := m.Object; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface{ CloneVT() *common.Object }); ok {
+			r.Object = vtpb.CloneVT()
+		} else {
+			r.Object = proto.Clone(rhs).(*common.Object)
+		}
+	}
 	return r
 }
 
@@ -778,7 +936,13 @@ func (m *ExportResponse_Relation) CloneVT() isExportResponse_Msg {
 		return (*ExportResponse_Relation)(nil)
 	}
 	r := new(ExportResponse_Relation)
-	r.Relation = m.Relation.CloneVT()
+	if rhs := m.Relation; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface{ CloneVT() *common.Relation }); ok {
+			r.Relation = vtpb.CloneVT()
+		} else {
+			r.Relation = proto.Clone(rhs).(*common.Relation)
+		}
+	}
 	return r
 }
 
@@ -822,7 +986,11 @@ func (this *GetObjectResponse) EqualVT(that *GetObjectResponse) bool {
 	} else if this == nil || that == nil {
 		return false
 	}
-	if !this.Result.EqualVT(that.Result) {
+	if equal, ok := interface{}(this.Result).(interface{ EqualVT(*common.Object) bool }); ok {
+		if !equal.EqualVT(that.Result) {
+			return false
+		}
+	} else if !proto.Equal(this.Result, that.Result) {
 		return false
 	}
 	if len(this.Relations) != len(that.Relations) {
@@ -837,7 +1005,11 @@ func (this *GetObjectResponse) EqualVT(that *GetObjectResponse) bool {
 			if q == nil {
 				q = &common.Relation{}
 			}
-			if !p.EqualVT(q) {
+			if equal, ok := interface{}(p).(interface{ EqualVT(*common.Relation) bool }); ok {
+				if !equal.EqualVT(q) {
+					return false
+				}
+			} else if !proto.Equal(p, q) {
 				return false
 			}
 		}
@@ -870,7 +1042,13 @@ func (this *GetObjectManyRequest) EqualVT(that *GetObjectManyRequest) bool {
 			if q == nil {
 				q = &common.ObjectIdentifier{}
 			}
-			if !p.EqualVT(q) {
+			if equal, ok := interface{}(p).(interface {
+				EqualVT(*common.ObjectIdentifier) bool
+			}); ok {
+				if !equal.EqualVT(q) {
+					return false
+				}
+			} else if !proto.Equal(p, q) {
 				return false
 			}
 		}
@@ -903,7 +1081,11 @@ func (this *GetObjectManyResponse) EqualVT(that *GetObjectManyResponse) bool {
 			if q == nil {
 				q = &common.Object{}
 			}
-			if !p.EqualVT(q) {
+			if equal, ok := interface{}(p).(interface{ EqualVT(*common.Object) bool }); ok {
+				if !equal.EqualVT(q) {
+					return false
+				}
+			} else if !proto.Equal(p, q) {
 				return false
 			}
 		}
@@ -927,7 +1109,13 @@ func (this *GetObjectsRequest) EqualVT(that *GetObjectsRequest) bool {
 	if this.ObjectType != that.ObjectType {
 		return false
 	}
-	if !this.Page.EqualVT(that.Page) {
+	if equal, ok := interface{}(this.Page).(interface {
+		EqualVT(*common.PaginationRequest) bool
+	}); ok {
+		if !equal.EqualVT(that.Page) {
+			return false
+		}
+	} else if !proto.Equal(this.Page, that.Page) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -958,12 +1146,22 @@ func (this *GetObjectsResponse) EqualVT(that *GetObjectsResponse) bool {
 			if q == nil {
 				q = &common.Object{}
 			}
-			if !p.EqualVT(q) {
+			if equal, ok := interface{}(p).(interface{ EqualVT(*common.Object) bool }); ok {
+				if !equal.EqualVT(q) {
+					return false
+				}
+			} else if !proto.Equal(p, q) {
 				return false
 			}
 		}
 	}
-	if !this.Page.EqualVT(that.Page) {
+	if equal, ok := interface{}(this.Page).(interface {
+		EqualVT(*common.PaginationResponse) bool
+	}); ok {
+		if !equal.EqualVT(that.Page) {
+			return false
+		}
+	} else if !proto.Equal(this.Page, that.Page) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -985,7 +1183,13 @@ func (this *ListObjectsRequest) EqualVT(that *ListObjectsRequest) bool {
 	if this.ObjectType != that.ObjectType {
 		return false
 	}
-	if !this.Page.EqualVT(that.Page) {
+	if equal, ok := interface{}(this.Page).(interface {
+		EqualVT(*common.PaginationRequest) bool
+	}); ok {
+		if !equal.EqualVT(that.Page) {
+			return false
+		}
+	} else if !proto.Equal(this.Page, that.Page) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -1016,12 +1220,22 @@ func (this *ListObjectsResponse) EqualVT(that *ListObjectsResponse) bool {
 			if q == nil {
 				q = &common.Object{}
 			}
-			if !p.EqualVT(q) {
+			if equal, ok := interface{}(p).(interface{ EqualVT(*common.Object) bool }); ok {
+				if !equal.EqualVT(q) {
+					return false
+				}
+			} else if !proto.Equal(p, q) {
 				return false
 			}
 		}
 	}
-	if !this.Page.EqualVT(that.Page) {
+	if equal, ok := interface{}(this.Page).(interface {
+		EqualVT(*common.PaginationResponse) bool
+	}); ok {
+		if !equal.EqualVT(that.Page) {
+			return false
+		}
+	} else if !proto.Equal(this.Page, that.Page) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -1077,7 +1291,11 @@ func (this *GetRelationResponse) EqualVT(that *GetRelationResponse) bool {
 	} else if this == nil || that == nil {
 		return false
 	}
-	if !this.Result.EqualVT(that.Result) {
+	if equal, ok := interface{}(this.Result).(interface{ EqualVT(*common.Relation) bool }); ok {
+		if !equal.EqualVT(that.Result) {
+			return false
+		}
+	} else if !proto.Equal(this.Result, that.Result) {
 		return false
 	}
 	if len(this.Objects) != len(that.Objects) {
@@ -1095,7 +1313,11 @@ func (this *GetRelationResponse) EqualVT(that *GetRelationResponse) bool {
 			if q == nil {
 				q = &common.Object{}
 			}
-			if !p.EqualVT(q) {
+			if equal, ok := interface{}(p).(interface{ EqualVT(*common.Object) bool }); ok {
+				if !equal.EqualVT(q) {
+					return false
+				}
+			} else if !proto.Equal(p, q) {
 				return false
 			}
 		}
@@ -1140,7 +1362,13 @@ func (this *GetRelationsRequest) EqualVT(that *GetRelationsRequest) bool {
 	if this.WithEmptySubjectRelation != that.WithEmptySubjectRelation {
 		return false
 	}
-	if !this.Page.EqualVT(that.Page) {
+	if equal, ok := interface{}(this.Page).(interface {
+		EqualVT(*common.PaginationRequest) bool
+	}); ok {
+		if !equal.EqualVT(that.Page) {
+			return false
+		}
+	} else if !proto.Equal(this.Page, that.Page) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -1171,7 +1399,11 @@ func (this *GetRelationsResponse) EqualVT(that *GetRelationsResponse) bool {
 			if q == nil {
 				q = &common.Relation{}
 			}
-			if !p.EqualVT(q) {
+			if equal, ok := interface{}(p).(interface{ EqualVT(*common.Relation) bool }); ok {
+				if !equal.EqualVT(q) {
+					return false
+				}
+			} else if !proto.Equal(p, q) {
 				return false
 			}
 		}
@@ -1191,12 +1423,22 @@ func (this *GetRelationsResponse) EqualVT(that *GetRelationsResponse) bool {
 			if q == nil {
 				q = &common.Object{}
 			}
-			if !p.EqualVT(q) {
+			if equal, ok := interface{}(p).(interface{ EqualVT(*common.Object) bool }); ok {
+				if !equal.EqualVT(q) {
+					return false
+				}
+			} else if !proto.Equal(p, q) {
 				return false
 			}
 		}
 	}
-	if !this.Page.EqualVT(that.Page) {
+	if equal, ok := interface{}(this.Page).(interface {
+		EqualVT(*common.PaginationResponse) bool
+	}); ok {
+		if !equal.EqualVT(that.Page) {
+			return false
+		}
+	} else if !proto.Equal(this.Page, that.Page) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -1239,7 +1481,13 @@ func (this *ListRelationsRequest) EqualVT(that *ListRelationsRequest) bool {
 	if this.WithEmptySubjectRelation != that.WithEmptySubjectRelation {
 		return false
 	}
-	if !this.Page.EqualVT(that.Page) {
+	if equal, ok := interface{}(this.Page).(interface {
+		EqualVT(*common.PaginationRequest) bool
+	}); ok {
+		if !equal.EqualVT(that.Page) {
+			return false
+		}
+	} else if !proto.Equal(this.Page, that.Page) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -1270,7 +1518,11 @@ func (this *ListRelationsResponse) EqualVT(that *ListRelationsResponse) bool {
 			if q == nil {
 				q = &common.Relation{}
 			}
-			if !p.EqualVT(q) {
+			if equal, ok := interface{}(p).(interface{ EqualVT(*common.Relation) bool }); ok {
+				if !equal.EqualVT(q) {
+					return false
+				}
+			} else if !proto.Equal(p, q) {
 				return false
 			}
 		}
@@ -1290,12 +1542,22 @@ func (this *ListRelationsResponse) EqualVT(that *ListRelationsResponse) bool {
 			if q == nil {
 				q = &common.Object{}
 			}
-			if !p.EqualVT(q) {
+			if equal, ok := interface{}(p).(interface{ EqualVT(*common.Object) bool }); ok {
+				if !equal.EqualVT(q) {
+					return false
+				}
+			} else if !proto.Equal(p, q) {
 				return false
 			}
 		}
 	}
-	if !this.Page.EqualVT(that.Page) {
+	if equal, ok := interface{}(this.Page).(interface {
+		EqualVT(*common.PaginationResponse) bool
+	}); ok {
+		if !equal.EqualVT(that.Page) {
+			return false
+		}
+	} else if !proto.Equal(this.Page, that.Page) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -1624,7 +1886,13 @@ func (this *GetGraphResponse) EqualVT(that *GetGraphResponse) bool {
 			if q == nil {
 				q = &common.ObjectIdentifier{}
 			}
-			if !p.EqualVT(q) {
+			if equal, ok := interface{}(p).(interface {
+				EqualVT(*common.ObjectIdentifier) bool
+			}); ok {
+				if !equal.EqualVT(q) {
+					return false
+				}
+			} else if !proto.Equal(p, q) {
 				return false
 			}
 		}
@@ -1730,7 +1998,13 @@ func (this *BatchReadRequest_GetObject) EqualVT(thatIface isBatchReadRequest_Msg
 		if q == nil {
 			q = &common.ObjectIdentifier{}
 		}
-		if !p.EqualVT(q) {
+		if equal, ok := interface{}(p).(interface {
+			EqualVT(*common.ObjectIdentifier) bool
+		}); ok {
+			if !equal.EqualVT(q) {
+				return false
+			}
+		} else if !proto.Equal(p, q) {
 			return false
 		}
 	}
@@ -1755,7 +2029,13 @@ func (this *BatchReadRequest_GetRelation) EqualVT(thatIface isBatchReadRequest_M
 		if q == nil {
 			q = &common.RelationIdentifier{}
 		}
-		if !p.EqualVT(q) {
+		if equal, ok := interface{}(p).(interface {
+			EqualVT(*common.RelationIdentifier) bool
+		}); ok {
+			if !equal.EqualVT(q) {
+				return false
+			}
+		} else if !proto.Equal(p, q) {
 			return false
 		}
 	}
@@ -1841,7 +2121,11 @@ func (this *BatchReadResponse_GetObject) EqualVT(thatIface isBatchReadResponse_M
 		if q == nil {
 			q = &common.Object{}
 		}
-		if !p.EqualVT(q) {
+		if equal, ok := interface{}(p).(interface{ EqualVT(*common.Object) bool }); ok {
+			if !equal.EqualVT(q) {
+				return false
+			}
+		} else if !proto.Equal(p, q) {
 			return false
 		}
 	}
@@ -1866,7 +2150,11 @@ func (this *BatchReadResponse_GetRelation) EqualVT(thatIface isBatchReadResponse
 		if q == nil {
 			q = &common.Relation{}
 		}
-		if !p.EqualVT(q) {
+		if equal, ok := interface{}(p).(interface{ EqualVT(*common.Relation) bool }); ok {
+			if !equal.EqualVT(q) {
+				return false
+			}
+		} else if !proto.Equal(p, q) {
 			return false
 		}
 	}
@@ -1970,7 +2258,11 @@ func (this *ExportResponse_Object) EqualVT(thatIface isExportResponse_Msg) bool 
 		if q == nil {
 			q = &common.Object{}
 		}
-		if !p.EqualVT(q) {
+		if equal, ok := interface{}(p).(interface{ EqualVT(*common.Object) bool }); ok {
+			if !equal.EqualVT(q) {
+				return false
+			}
+		} else if !proto.Equal(p, q) {
 			return false
 		}
 	}
@@ -1995,7 +2287,11 @@ func (this *ExportResponse_Relation) EqualVT(thatIface isExportResponse_Msg) boo
 		if q == nil {
 			q = &common.Relation{}
 		}
-		if !p.EqualVT(q) {
+		if equal, ok := interface{}(p).(interface{ EqualVT(*common.Relation) bool }); ok {
+			if !equal.EqualVT(q) {
+				return false
+			}
+		} else if !proto.Equal(p, q) {
 			return false
 		}
 	}
@@ -2116,23 +2412,47 @@ func (m *GetObjectResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	}
 	if len(m.Relations) > 0 {
 		for iNdEx := len(m.Relations) - 1; iNdEx >= 0; iNdEx-- {
-			size, err := m.Relations[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
-			if err != nil {
-				return 0, err
+			if vtmsg, ok := interface{}(m.Relations[iNdEx]).(interface {
+				MarshalToSizedBufferVT([]byte) (int, error)
+			}); ok {
+				size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+			} else {
+				encoded, err := proto.Marshal(m.Relations[iNdEx])
+				if err != nil {
+					return 0, err
+				}
+				i -= len(encoded)
+				copy(dAtA[i:], encoded)
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 			}
-			i -= size
-			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 			i--
 			dAtA[i] = 0x22
 		}
 	}
 	if m.Result != nil {
-		size, err := m.Result.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.Result).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.Result)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0xa
 	}
@@ -2171,12 +2491,24 @@ func (m *GetObjectManyRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error) 
 	}
 	if len(m.Param) > 0 {
 		for iNdEx := len(m.Param) - 1; iNdEx >= 0; iNdEx-- {
-			size, err := m.Param[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
-			if err != nil {
-				return 0, err
+			if vtmsg, ok := interface{}(m.Param[iNdEx]).(interface {
+				MarshalToSizedBufferVT([]byte) (int, error)
+			}); ok {
+				size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+			} else {
+				encoded, err := proto.Marshal(m.Param[iNdEx])
+				if err != nil {
+					return 0, err
+				}
+				i -= len(encoded)
+				copy(dAtA[i:], encoded)
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 			}
-			i -= size
-			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 			i--
 			dAtA[i] = 0xa
 		}
@@ -2216,12 +2548,24 @@ func (m *GetObjectManyResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error)
 	}
 	if len(m.Results) > 0 {
 		for iNdEx := len(m.Results) - 1; iNdEx >= 0; iNdEx-- {
-			size, err := m.Results[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
-			if err != nil {
-				return 0, err
+			if vtmsg, ok := interface{}(m.Results[iNdEx]).(interface {
+				MarshalToSizedBufferVT([]byte) (int, error)
+			}); ok {
+				size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+			} else {
+				encoded, err := proto.Marshal(m.Results[iNdEx])
+				if err != nil {
+					return 0, err
+				}
+				i -= len(encoded)
+				copy(dAtA[i:], encoded)
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 			}
-			i -= size
-			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 			i--
 			dAtA[i] = 0xa
 		}
@@ -2260,12 +2604,24 @@ func (m *GetObjectsRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		copy(dAtA[i:], m.unknownFields)
 	}
 	if m.Page != nil {
-		size, err := m.Page.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.Page).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.Page)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x4a
 	}
@@ -2310,23 +2666,47 @@ func (m *GetObjectsResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		copy(dAtA[i:], m.unknownFields)
 	}
 	if m.Page != nil {
-		size, err := m.Page.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
-		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
-		i--
-		dAtA[i] = 0x4a
-	}
-	if len(m.Results) > 0 {
-		for iNdEx := len(m.Results) - 1; iNdEx >= 0; iNdEx-- {
-			size, err := m.Results[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
+		if vtmsg, ok := interface{}(m.Page).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
 			if err != nil {
 				return 0, err
 			}
 			i -= size
 			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.Page)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
+		}
+		i--
+		dAtA[i] = 0x4a
+	}
+	if len(m.Results) > 0 {
+		for iNdEx := len(m.Results) - 1; iNdEx >= 0; iNdEx-- {
+			if vtmsg, ok := interface{}(m.Results[iNdEx]).(interface {
+				MarshalToSizedBufferVT([]byte) (int, error)
+			}); ok {
+				size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+			} else {
+				encoded, err := proto.Marshal(m.Results[iNdEx])
+				if err != nil {
+					return 0, err
+				}
+				i -= len(encoded)
+				copy(dAtA[i:], encoded)
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
+			}
 			i--
 			dAtA[i] = 0xa
 		}
@@ -2365,12 +2745,24 @@ func (m *ListObjectsRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		copy(dAtA[i:], m.unknownFields)
 	}
 	if m.Page != nil {
-		size, err := m.Page.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.Page).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.Page)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x4a
 	}
@@ -2415,23 +2807,47 @@ func (m *ListObjectsResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		copy(dAtA[i:], m.unknownFields)
 	}
 	if m.Page != nil {
-		size, err := m.Page.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
-		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
-		i--
-		dAtA[i] = 0x4a
-	}
-	if len(m.Results) > 0 {
-		for iNdEx := len(m.Results) - 1; iNdEx >= 0; iNdEx-- {
-			size, err := m.Results[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
+		if vtmsg, ok := interface{}(m.Page).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
 			if err != nil {
 				return 0, err
 			}
 			i -= size
 			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.Page)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
+		}
+		i--
+		dAtA[i] = 0x4a
+	}
+	if len(m.Results) > 0 {
+		for iNdEx := len(m.Results) - 1; iNdEx >= 0; iNdEx-- {
+			if vtmsg, ok := interface{}(m.Results[iNdEx]).(interface {
+				MarshalToSizedBufferVT([]byte) (int, error)
+			}); ok {
+				size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+			} else {
+				encoded, err := proto.Marshal(m.Results[iNdEx])
+				if err != nil {
+					return 0, err
+				}
+				i -= len(encoded)
+				copy(dAtA[i:], encoded)
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
+			}
 			i--
 			dAtA[i] = 0xa
 		}
@@ -2558,12 +2974,24 @@ func (m *GetRelationResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		for k := range m.Objects {
 			v := m.Objects[k]
 			baseI := i
-			size, err := v.MarshalToSizedBufferVT(dAtA[:i])
-			if err != nil {
-				return 0, err
+			if vtmsg, ok := interface{}(v).(interface {
+				MarshalToSizedBufferVT([]byte) (int, error)
+			}); ok {
+				size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+			} else {
+				encoded, err := proto.Marshal(v)
+				if err != nil {
+					return 0, err
+				}
+				i -= len(encoded)
+				copy(dAtA[i:], encoded)
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 			}
-			i -= size
-			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 			i--
 			dAtA[i] = 0x12
 			i -= len(k)
@@ -2577,12 +3005,24 @@ func (m *GetRelationResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		}
 	}
 	if m.Result != nil {
-		size, err := m.Result.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.Result).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.Result)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0xa
 	}
@@ -2620,12 +3060,24 @@ func (m *GetRelationsRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		copy(dAtA[i:], m.unknownFields)
 	}
 	if m.Page != nil {
-		size, err := m.Page.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.Page).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.Page)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x4a
 	}
@@ -2725,12 +3177,24 @@ func (m *GetRelationsResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) 
 		copy(dAtA[i:], m.unknownFields)
 	}
 	if m.Page != nil {
-		size, err := m.Page.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.Page).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.Page)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x4a
 	}
@@ -2738,12 +3202,24 @@ func (m *GetRelationsResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) 
 		for k := range m.Objects {
 			v := m.Objects[k]
 			baseI := i
-			size, err := v.MarshalToSizedBufferVT(dAtA[:i])
-			if err != nil {
-				return 0, err
+			if vtmsg, ok := interface{}(v).(interface {
+				MarshalToSizedBufferVT([]byte) (int, error)
+			}); ok {
+				size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+			} else {
+				encoded, err := proto.Marshal(v)
+				if err != nil {
+					return 0, err
+				}
+				i -= len(encoded)
+				copy(dAtA[i:], encoded)
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 			}
-			i -= size
-			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 			i--
 			dAtA[i] = 0x12
 			i -= len(k)
@@ -2758,12 +3234,24 @@ func (m *GetRelationsResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) 
 	}
 	if len(m.Results) > 0 {
 		for iNdEx := len(m.Results) - 1; iNdEx >= 0; iNdEx-- {
-			size, err := m.Results[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
-			if err != nil {
-				return 0, err
+			if vtmsg, ok := interface{}(m.Results[iNdEx]).(interface {
+				MarshalToSizedBufferVT([]byte) (int, error)
+			}); ok {
+				size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+			} else {
+				encoded, err := proto.Marshal(m.Results[iNdEx])
+				if err != nil {
+					return 0, err
+				}
+				i -= len(encoded)
+				copy(dAtA[i:], encoded)
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 			}
-			i -= size
-			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 			i--
 			dAtA[i] = 0xa
 		}
@@ -2802,12 +3290,24 @@ func (m *ListRelationsRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error) 
 		copy(dAtA[i:], m.unknownFields)
 	}
 	if m.Page != nil {
-		size, err := m.Page.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.Page).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.Page)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x4a
 	}
@@ -2907,12 +3407,24 @@ func (m *ListRelationsResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error)
 		copy(dAtA[i:], m.unknownFields)
 	}
 	if m.Page != nil {
-		size, err := m.Page.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.Page).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.Page)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x4a
 	}
@@ -2920,12 +3432,24 @@ func (m *ListRelationsResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error)
 		for k := range m.Objects {
 			v := m.Objects[k]
 			baseI := i
-			size, err := v.MarshalToSizedBufferVT(dAtA[:i])
-			if err != nil {
-				return 0, err
+			if vtmsg, ok := interface{}(v).(interface {
+				MarshalToSizedBufferVT([]byte) (int, error)
+			}); ok {
+				size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+			} else {
+				encoded, err := proto.Marshal(v)
+				if err != nil {
+					return 0, err
+				}
+				i -= len(encoded)
+				copy(dAtA[i:], encoded)
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 			}
-			i -= size
-			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 			i--
 			dAtA[i] = 0x12
 			i -= len(k)
@@ -2940,12 +3464,24 @@ func (m *ListRelationsResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error)
 	}
 	if len(m.Results) > 0 {
 		for iNdEx := len(m.Results) - 1; iNdEx >= 0; iNdEx-- {
-			size, err := m.Results[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
-			if err != nil {
-				return 0, err
+			if vtmsg, ok := interface{}(m.Results[iNdEx]).(interface {
+				MarshalToSizedBufferVT([]byte) (int, error)
+			}); ok {
+				size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+			} else {
+				encoded, err := proto.Marshal(m.Results[iNdEx])
+				if err != nil {
+					return 0, err
+				}
+				i -= len(encoded)
+				copy(dAtA[i:], encoded)
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 			}
-			i -= size
-			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 			i--
 			dAtA[i] = 0xa
 		}
@@ -3599,12 +4135,24 @@ func (m *GetGraphResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	}
 	if len(m.Results) > 0 {
 		for iNdEx := len(m.Results) - 1; iNdEx >= 0; iNdEx-- {
-			size, err := m.Results[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
-			if err != nil {
-				return 0, err
+			if vtmsg, ok := interface{}(m.Results[iNdEx]).(interface {
+				MarshalToSizedBufferVT([]byte) (int, error)
+			}); ok {
+				size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+			} else {
+				encoded, err := proto.Marshal(m.Results[iNdEx])
+				if err != nil {
+					return 0, err
+				}
+				i -= len(encoded)
+				copy(dAtA[i:], encoded)
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 			}
-			i -= size
-			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 			i--
 			dAtA[i] = 0x12
 		}
@@ -3707,12 +4255,24 @@ func (m *BatchReadRequest_GetObject) MarshalToVT(dAtA []byte) (int, error) {
 func (m *BatchReadRequest_GetObject) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	i := len(dAtA)
 	if m.GetObject != nil {
-		size, err := m.GetObject.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.GetObject).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.GetObject)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0xa
 	}
@@ -3726,12 +4286,24 @@ func (m *BatchReadRequest_GetRelation) MarshalToVT(dAtA []byte) (int, error) {
 func (m *BatchReadRequest_GetRelation) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	i := len(dAtA)
 	if m.GetRelation != nil {
-		size, err := m.GetRelation.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.GetRelation).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.GetRelation)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x12
 	}
@@ -3832,12 +4404,24 @@ func (m *BatchReadResponse_GetObject) MarshalToVT(dAtA []byte) (int, error) {
 func (m *BatchReadResponse_GetObject) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	i := len(dAtA)
 	if m.GetObject != nil {
-		size, err := m.GetObject.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.GetObject).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.GetObject)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0xa
 	}
@@ -3851,12 +4435,24 @@ func (m *BatchReadResponse_GetRelation) MarshalToVT(dAtA []byte) (int, error) {
 func (m *BatchReadResponse_GetRelation) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	i := len(dAtA)
 	if m.GetRelation != nil {
-		size, err := m.GetRelation.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.GetRelation).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.GetRelation)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x1a
 	}
@@ -3995,12 +4591,24 @@ func (m *ExportResponse_Object) MarshalToVT(dAtA []byte) (int, error) {
 func (m *ExportResponse_Object) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	i := len(dAtA)
 	if m.Object != nil {
-		size, err := m.Object.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.Object).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.Object)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x12
 	}
@@ -4014,12 +4622,24 @@ func (m *ExportResponse_Relation) MarshalToVT(dAtA []byte) (int, error) {
 func (m *ExportResponse_Relation) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	i := len(dAtA)
 	if m.Relation != nil {
-		size, err := m.Relation.MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+		if vtmsg, ok := interface{}(m.Relation).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.Relation)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x22
 	}
@@ -4072,12 +4692,24 @@ func (m *GetObjectResponse) SizeVT() (n int) {
 	var l int
 	_ = l
 	if m.Result != nil {
-		l = m.Result.SizeVT()
+		if size, ok := interface{}(m.Result).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.Result)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	if len(m.Relations) > 0 {
 		for _, e := range m.Relations {
-			l = e.SizeVT()
+			if size, ok := interface{}(e).(interface {
+				SizeVT() int
+			}); ok {
+				l = size.SizeVT()
+			} else {
+				l = proto.Size(e)
+			}
 			n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 		}
 	}
@@ -4093,7 +4725,13 @@ func (m *GetObjectManyRequest) SizeVT() (n int) {
 	_ = l
 	if len(m.Param) > 0 {
 		for _, e := range m.Param {
-			l = e.SizeVT()
+			if size, ok := interface{}(e).(interface {
+				SizeVT() int
+			}); ok {
+				l = size.SizeVT()
+			} else {
+				l = proto.Size(e)
+			}
 			n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 		}
 	}
@@ -4109,7 +4747,13 @@ func (m *GetObjectManyResponse) SizeVT() (n int) {
 	_ = l
 	if len(m.Results) > 0 {
 		for _, e := range m.Results {
-			l = e.SizeVT()
+			if size, ok := interface{}(e).(interface {
+				SizeVT() int
+			}); ok {
+				l = size.SizeVT()
+			} else {
+				l = proto.Size(e)
+			}
 			n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 		}
 	}
@@ -4128,7 +4772,13 @@ func (m *GetObjectsRequest) SizeVT() (n int) {
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	if m.Page != nil {
-		l = m.Page.SizeVT()
+		if size, ok := interface{}(m.Page).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.Page)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	n += len(m.unknownFields)
@@ -4143,12 +4793,24 @@ func (m *GetObjectsResponse) SizeVT() (n int) {
 	_ = l
 	if len(m.Results) > 0 {
 		for _, e := range m.Results {
-			l = e.SizeVT()
+			if size, ok := interface{}(e).(interface {
+				SizeVT() int
+			}); ok {
+				l = size.SizeVT()
+			} else {
+				l = proto.Size(e)
+			}
 			n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 		}
 	}
 	if m.Page != nil {
-		l = m.Page.SizeVT()
+		if size, ok := interface{}(m.Page).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.Page)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	n += len(m.unknownFields)
@@ -4166,7 +4828,13 @@ func (m *ListObjectsRequest) SizeVT() (n int) {
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	if m.Page != nil {
-		l = m.Page.SizeVT()
+		if size, ok := interface{}(m.Page).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.Page)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	n += len(m.unknownFields)
@@ -4181,12 +4849,24 @@ func (m *ListObjectsResponse) SizeVT() (n int) {
 	_ = l
 	if len(m.Results) > 0 {
 		for _, e := range m.Results {
-			l = e.SizeVT()
+			if size, ok := interface{}(e).(interface {
+				SizeVT() int
+			}); ok {
+				l = size.SizeVT()
+			} else {
+				l = proto.Size(e)
+			}
 			n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 		}
 	}
 	if m.Page != nil {
-		l = m.Page.SizeVT()
+		if size, ok := interface{}(m.Page).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.Page)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	n += len(m.unknownFields)
@@ -4237,7 +4917,13 @@ func (m *GetRelationResponse) SizeVT() (n int) {
 	var l int
 	_ = l
 	if m.Result != nil {
-		l = m.Result.SizeVT()
+		if size, ok := interface{}(m.Result).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.Result)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	if len(m.Objects) > 0 {
@@ -4246,7 +4932,13 @@ func (m *GetRelationResponse) SizeVT() (n int) {
 			_ = v
 			l = 0
 			if v != nil {
-				l = v.SizeVT()
+				if size, ok := interface{}(v).(interface {
+					SizeVT() int
+				}); ok {
+					l = size.SizeVT()
+				} else {
+					l = proto.Size(v)
+				}
 			}
 			l += 1 + protohelpers.SizeOfVarint(uint64(l))
 			mapEntrySize := 1 + len(k) + protohelpers.SizeOfVarint(uint64(len(k))) + l
@@ -4294,7 +4986,13 @@ func (m *GetRelationsRequest) SizeVT() (n int) {
 		n += 2
 	}
 	if m.Page != nil {
-		l = m.Page.SizeVT()
+		if size, ok := interface{}(m.Page).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.Page)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	n += len(m.unknownFields)
@@ -4309,7 +5007,13 @@ func (m *GetRelationsResponse) SizeVT() (n int) {
 	_ = l
 	if len(m.Results) > 0 {
 		for _, e := range m.Results {
-			l = e.SizeVT()
+			if size, ok := interface{}(e).(interface {
+				SizeVT() int
+			}); ok {
+				l = size.SizeVT()
+			} else {
+				l = proto.Size(e)
+			}
 			n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 		}
 	}
@@ -4319,7 +5023,13 @@ func (m *GetRelationsResponse) SizeVT() (n int) {
 			_ = v
 			l = 0
 			if v != nil {
-				l = v.SizeVT()
+				if size, ok := interface{}(v).(interface {
+					SizeVT() int
+				}); ok {
+					l = size.SizeVT()
+				} else {
+					l = proto.Size(v)
+				}
 			}
 			l += 1 + protohelpers.SizeOfVarint(uint64(l))
 			mapEntrySize := 1 + len(k) + protohelpers.SizeOfVarint(uint64(len(k))) + l
@@ -4327,7 +5037,13 @@ func (m *GetRelationsResponse) SizeVT() (n int) {
 		}
 	}
 	if m.Page != nil {
-		l = m.Page.SizeVT()
+		if size, ok := interface{}(m.Page).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.Page)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	n += len(m.unknownFields)
@@ -4371,7 +5087,13 @@ func (m *ListRelationsRequest) SizeVT() (n int) {
 		n += 2
 	}
 	if m.Page != nil {
-		l = m.Page.SizeVT()
+		if size, ok := interface{}(m.Page).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.Page)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	n += len(m.unknownFields)
@@ -4386,7 +5108,13 @@ func (m *ListRelationsResponse) SizeVT() (n int) {
 	_ = l
 	if len(m.Results) > 0 {
 		for _, e := range m.Results {
-			l = e.SizeVT()
+			if size, ok := interface{}(e).(interface {
+				SizeVT() int
+			}); ok {
+				l = size.SizeVT()
+			} else {
+				l = proto.Size(e)
+			}
 			n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 		}
 	}
@@ -4396,7 +5124,13 @@ func (m *ListRelationsResponse) SizeVT() (n int) {
 			_ = v
 			l = 0
 			if v != nil {
-				l = v.SizeVT()
+				if size, ok := interface{}(v).(interface {
+					SizeVT() int
+				}); ok {
+					l = size.SizeVT()
+				} else {
+					l = proto.Size(v)
+				}
 			}
 			l += 1 + protohelpers.SizeOfVarint(uint64(l))
 			mapEntrySize := 1 + len(k) + protohelpers.SizeOfVarint(uint64(len(k))) + l
@@ -4404,7 +5138,13 @@ func (m *ListRelationsResponse) SizeVT() (n int) {
 		}
 	}
 	if m.Page != nil {
-		l = m.Page.SizeVT()
+		if size, ok := interface{}(m.Page).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.Page)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	n += len(m.unknownFields)
@@ -4655,7 +5395,13 @@ func (m *GetGraphResponse) SizeVT() (n int) {
 	_ = l
 	if len(m.Results) > 0 {
 		for _, e := range m.Results {
-			l = e.SizeVT()
+			if size, ok := interface{}(e).(interface {
+				SizeVT() int
+			}); ok {
+				l = size.SizeVT()
+			} else {
+				l = proto.Size(e)
+			}
 			n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 		}
 	}
@@ -4709,7 +5455,13 @@ func (m *BatchReadRequest_GetObject) SizeVT() (n int) {
 	var l int
 	_ = l
 	if m.GetObject != nil {
-		l = m.GetObject.SizeVT()
+		if size, ok := interface{}(m.GetObject).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.GetObject)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	return n
@@ -4721,7 +5473,13 @@ func (m *BatchReadRequest_GetRelation) SizeVT() (n int) {
 	var l int
 	_ = l
 	if m.GetRelation != nil {
-		l = m.GetRelation.SizeVT()
+		if size, ok := interface{}(m.GetRelation).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.GetRelation)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	return n
@@ -4762,7 +5520,13 @@ func (m *BatchReadResponse_GetObject) SizeVT() (n int) {
 	var l int
 	_ = l
 	if m.GetObject != nil {
-		l = m.GetObject.SizeVT()
+		if size, ok := interface{}(m.GetObject).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.GetObject)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	return n
@@ -4774,7 +5538,13 @@ func (m *BatchReadResponse_GetRelation) SizeVT() (n int) {
 	var l int
 	_ = l
 	if m.GetRelation != nil {
-		l = m.GetRelation.SizeVT()
+		if size, ok := interface{}(m.GetRelation).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.GetRelation)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	return n
@@ -4834,7 +5604,13 @@ func (m *ExportResponse_Object) SizeVT() (n int) {
 	var l int
 	_ = l
 	if m.Object != nil {
-		l = m.Object.SizeVT()
+		if size, ok := interface{}(m.Object).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.Object)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	return n
@@ -4846,7 +5622,13 @@ func (m *ExportResponse_Relation) SizeVT() (n int) {
 	var l int
 	_ = l
 	if m.Relation != nil {
-		l = m.Relation.SizeVT()
+		if size, ok := interface{}(m.Relation).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.Relation)
+		}
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	return n
@@ -5059,8 +5841,16 @@ func (m *GetObjectResponse) UnmarshalVT(dAtA []byte) error {
 			if m.Result == nil {
 				m.Result = &common.Object{}
 			}
-			if err := m.Result.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Result).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Result); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		case 4:
@@ -5093,8 +5883,16 @@ func (m *GetObjectResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			m.Relations = append(m.Relations, &common.Relation{})
-			if err := m.Relations[len(m.Relations)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Relations[len(m.Relations)-1]).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Relations[len(m.Relations)-1]); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		default:
@@ -5178,8 +5976,16 @@ func (m *GetObjectManyRequest) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			m.Param = append(m.Param, &common.ObjectIdentifier{})
-			if err := m.Param[len(m.Param)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Param[len(m.Param)-1]).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Param[len(m.Param)-1]); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		default:
@@ -5263,8 +6069,16 @@ func (m *GetObjectManyResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			m.Results = append(m.Results, &common.Object{})
-			if err := m.Results[len(m.Results)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Results[len(m.Results)-1]).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Results[len(m.Results)-1]); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		default:
@@ -5382,8 +6196,16 @@ func (m *GetObjectsRequest) UnmarshalVT(dAtA []byte) error {
 			if m.Page == nil {
 				m.Page = &common.PaginationRequest{}
 			}
-			if err := m.Page.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Page).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Page); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		default:
@@ -5467,8 +6289,16 @@ func (m *GetObjectsResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			m.Results = append(m.Results, &common.Object{})
-			if err := m.Results[len(m.Results)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Results[len(m.Results)-1]).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Results[len(m.Results)-1]); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		case 9:
@@ -5503,8 +6333,16 @@ func (m *GetObjectsResponse) UnmarshalVT(dAtA []byte) error {
 			if m.Page == nil {
 				m.Page = &common.PaginationResponse{}
 			}
-			if err := m.Page.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Page).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Page); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		default:
@@ -5622,8 +6460,16 @@ func (m *ListObjectsRequest) UnmarshalVT(dAtA []byte) error {
 			if m.Page == nil {
 				m.Page = &common.PaginationRequest{}
 			}
-			if err := m.Page.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Page).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Page); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		default:
@@ -5707,8 +6553,16 @@ func (m *ListObjectsResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			m.Results = append(m.Results, &common.Object{})
-			if err := m.Results[len(m.Results)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Results[len(m.Results)-1]).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Results[len(m.Results)-1]); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		case 9:
@@ -5743,8 +6597,16 @@ func (m *ListObjectsResponse) UnmarshalVT(dAtA []byte) error {
 			if m.Page == nil {
 				m.Page = &common.PaginationResponse{}
 			}
-			if err := m.Page.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Page).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Page); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		default:
@@ -6093,8 +6955,16 @@ func (m *GetRelationResponse) UnmarshalVT(dAtA []byte) error {
 			if m.Result == nil {
 				m.Result = &common.Relation{}
 			}
-			if err := m.Result.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Result).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Result); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		case 2:
@@ -6205,8 +7075,16 @@ func (m *GetRelationResponse) UnmarshalVT(dAtA []byte) error {
 						return io.ErrUnexpectedEOF
 					}
 					mapvalue = &common.Object{}
-					if err := mapvalue.UnmarshalVT(dAtA[iNdEx:postmsgIndex]); err != nil {
-						return err
+					if unmarshal, ok := interface{}(mapvalue).(interface {
+						UnmarshalVT([]byte) error
+					}); ok {
+						if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postmsgIndex]); err != nil {
+							return err
+						}
+					} else {
+						if err := proto.Unmarshal(dAtA[iNdEx:postmsgIndex], mapvalue); err != nil {
+							return err
+						}
 					}
 					iNdEx = postmsgIndex
 				} else {
@@ -6541,8 +7419,16 @@ func (m *GetRelationsRequest) UnmarshalVT(dAtA []byte) error {
 			if m.Page == nil {
 				m.Page = &common.PaginationRequest{}
 			}
-			if err := m.Page.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Page).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Page); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		default:
@@ -6626,8 +7512,16 @@ func (m *GetRelationsResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			m.Results = append(m.Results, &common.Relation{})
-			if err := m.Results[len(m.Results)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Results[len(m.Results)-1]).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Results[len(m.Results)-1]); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		case 2:
@@ -6738,8 +7632,16 @@ func (m *GetRelationsResponse) UnmarshalVT(dAtA []byte) error {
 						return io.ErrUnexpectedEOF
 					}
 					mapvalue = &common.Object{}
-					if err := mapvalue.UnmarshalVT(dAtA[iNdEx:postmsgIndex]); err != nil {
-						return err
+					if unmarshal, ok := interface{}(mapvalue).(interface {
+						UnmarshalVT([]byte) error
+					}); ok {
+						if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postmsgIndex]); err != nil {
+							return err
+						}
+					} else {
+						if err := proto.Unmarshal(dAtA[iNdEx:postmsgIndex], mapvalue); err != nil {
+							return err
+						}
 					}
 					iNdEx = postmsgIndex
 				} else {
@@ -6791,8 +7693,16 @@ func (m *GetRelationsResponse) UnmarshalVT(dAtA []byte) error {
 			if m.Page == nil {
 				m.Page = &common.PaginationResponse{}
 			}
-			if err := m.Page.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Page).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Page); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		default:
@@ -7110,8 +8020,16 @@ func (m *ListRelationsRequest) UnmarshalVT(dAtA []byte) error {
 			if m.Page == nil {
 				m.Page = &common.PaginationRequest{}
 			}
-			if err := m.Page.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Page).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Page); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		default:
@@ -7195,8 +8113,16 @@ func (m *ListRelationsResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			m.Results = append(m.Results, &common.Relation{})
-			if err := m.Results[len(m.Results)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Results[len(m.Results)-1]).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Results[len(m.Results)-1]); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		case 2:
@@ -7307,8 +8233,16 @@ func (m *ListRelationsResponse) UnmarshalVT(dAtA []byte) error {
 						return io.ErrUnexpectedEOF
 					}
 					mapvalue = &common.Object{}
-					if err := mapvalue.UnmarshalVT(dAtA[iNdEx:postmsgIndex]); err != nil {
-						return err
+					if unmarshal, ok := interface{}(mapvalue).(interface {
+						UnmarshalVT([]byte) error
+					}); ok {
+						if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postmsgIndex]); err != nil {
+							return err
+						}
+					} else {
+						if err := proto.Unmarshal(dAtA[iNdEx:postmsgIndex], mapvalue); err != nil {
+							return err
+						}
 					}
 					iNdEx = postmsgIndex
 				} else {
@@ -7360,8 +8294,16 @@ func (m *ListRelationsResponse) UnmarshalVT(dAtA []byte) error {
 			if m.Page == nil {
 				m.Page = &common.PaginationResponse{}
 			}
-			if err := m.Page.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Page).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Page); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		default:
@@ -8972,8 +9914,16 @@ func (m *GetGraphResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			m.Results = append(m.Results, &common.ObjectIdentifier{})
-			if err := m.Results[len(m.Results)-1].UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
+			if unmarshal, ok := interface{}(m.Results[len(m.Results)-1]).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Results[len(m.Results)-1]); err != nil {
+					return err
+				}
 			}
 			iNdEx = postIndex
 		case 3:
@@ -9210,13 +10160,29 @@ func (m *BatchReadRequest) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if oneof, ok := m.Msg.(*BatchReadRequest_GetObject); ok {
-				if err := oneof.GetObject.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-					return err
+				if unmarshal, ok := interface{}(oneof.GetObject).(interface {
+					UnmarshalVT([]byte) error
+				}); ok {
+					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+						return err
+					}
+				} else {
+					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], oneof.GetObject); err != nil {
+						return err
+					}
 				}
 			} else {
 				v := &common.ObjectIdentifier{}
-				if err := v.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-					return err
+				if unmarshal, ok := interface{}(v).(interface {
+					UnmarshalVT([]byte) error
+				}); ok {
+					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+						return err
+					}
+				} else {
+					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], v); err != nil {
+						return err
+					}
 				}
 				m.Msg = &BatchReadRequest_GetObject{GetObject: v}
 			}
@@ -9251,13 +10217,29 @@ func (m *BatchReadRequest) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if oneof, ok := m.Msg.(*BatchReadRequest_GetRelation); ok {
-				if err := oneof.GetRelation.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-					return err
+				if unmarshal, ok := interface{}(oneof.GetRelation).(interface {
+					UnmarshalVT([]byte) error
+				}); ok {
+					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+						return err
+					}
+				} else {
+					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], oneof.GetRelation); err != nil {
+						return err
+					}
 				}
 			} else {
 				v := &common.RelationIdentifier{}
-				if err := v.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-					return err
+				if unmarshal, ok := interface{}(v).(interface {
+					UnmarshalVT([]byte) error
+				}); ok {
+					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+						return err
+					}
+				} else {
+					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], v); err != nil {
+						return err
+					}
 				}
 				m.Msg = &BatchReadRequest_GetRelation{GetRelation: v}
 			}
@@ -9428,13 +10410,29 @@ func (m *BatchReadResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if oneof, ok := m.Msg.(*BatchReadResponse_GetObject); ok {
-				if err := oneof.GetObject.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-					return err
+				if unmarshal, ok := interface{}(oneof.GetObject).(interface {
+					UnmarshalVT([]byte) error
+				}); ok {
+					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+						return err
+					}
+				} else {
+					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], oneof.GetObject); err != nil {
+						return err
+					}
 				}
 			} else {
 				v := &common.Object{}
-				if err := v.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-					return err
+				if unmarshal, ok := interface{}(v).(interface {
+					UnmarshalVT([]byte) error
+				}); ok {
+					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+						return err
+					}
+				} else {
+					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], v); err != nil {
+						return err
+					}
 				}
 				m.Msg = &BatchReadResponse_GetObject{GetObject: v}
 			}
@@ -9469,13 +10467,29 @@ func (m *BatchReadResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if oneof, ok := m.Msg.(*BatchReadResponse_GetRelation); ok {
-				if err := oneof.GetRelation.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-					return err
+				if unmarshal, ok := interface{}(oneof.GetRelation).(interface {
+					UnmarshalVT([]byte) error
+				}); ok {
+					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+						return err
+					}
+				} else {
+					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], oneof.GetRelation); err != nil {
+						return err
+					}
 				}
 			} else {
 				v := &common.Relation{}
-				if err := v.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-					return err
+				if unmarshal, ok := interface{}(v).(interface {
+					UnmarshalVT([]byte) error
+				}); ok {
+					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+						return err
+					}
+				} else {
+					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], v); err != nil {
+						return err
+					}
 				}
 				m.Msg = &BatchReadResponse_GetRelation{GetRelation: v}
 			}
@@ -9724,13 +10738,29 @@ func (m *ExportResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if oneof, ok := m.Msg.(*ExportResponse_Object); ok {
-				if err := oneof.Object.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-					return err
+				if unmarshal, ok := interface{}(oneof.Object).(interface {
+					UnmarshalVT([]byte) error
+				}); ok {
+					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+						return err
+					}
+				} else {
+					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], oneof.Object); err != nil {
+						return err
+					}
 				}
 			} else {
 				v := &common.Object{}
-				if err := v.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-					return err
+				if unmarshal, ok := interface{}(v).(interface {
+					UnmarshalVT([]byte) error
+				}); ok {
+					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+						return err
+					}
+				} else {
+					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], v); err != nil {
+						return err
+					}
 				}
 				m.Msg = &ExportResponse_Object{Object: v}
 			}
@@ -9765,13 +10795,29 @@ func (m *ExportResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if oneof, ok := m.Msg.(*ExportResponse_Relation); ok {
-				if err := oneof.Relation.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-					return err
+				if unmarshal, ok := interface{}(oneof.Relation).(interface {
+					UnmarshalVT([]byte) error
+				}); ok {
+					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+						return err
+					}
+				} else {
+					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], oneof.Relation); err != nil {
+						return err
+					}
 				}
 			} else {
 				v := &common.Relation{}
-				if err := v.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-					return err
+				if unmarshal, ok := interface{}(v).(interface {
+					UnmarshalVT([]byte) error
+				}); ok {
+					if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+						return err
+					}
+				} else {
+					if err := proto.Unmarshal(dAtA[iNdEx:postIndex], v); err != nil {
+						return err
+					}
 				}
 				m.Msg = &ExportResponse_Relation{Relation: v}
 			}
