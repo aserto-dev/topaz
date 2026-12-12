@@ -136,7 +136,7 @@
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| data | [bytes](#bytes) |  |  |
+| data | [bytes](#bytes) |  | encoded byte stream of manifest file |
 
 
 
@@ -167,7 +167,7 @@
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| data | [google.protobuf.Struct](#google-protobuf-Struct) |  |  |
+| data | [google.protobuf.Struct](#google-protobuf-Struct) |  | JSON representation of the internal model |
 
 
 

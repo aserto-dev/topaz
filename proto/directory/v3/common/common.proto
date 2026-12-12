@@ -9,7 +9,11 @@ import "google/protobuf/timestamp.proto";
 option go_package = "github.com/aserto-dev/topaz/api/directory/v3/common;common";
 
 message Manifest {
-  bytes data = 1 [
+  reserved 1;
+  reserved "id";
+
+  // encoded byte stream of manifest file
+  bytes data = 2 [
     json_name = "data",
     (google.api.field_behavior) = REQUIRED,
     deprecated = false
@@ -17,6 +21,7 @@ message Manifest {
 }
 
 message Model {
+  // JSON representation of the internal model
   google.protobuf.Struct data = 1 [
     json_name = "data",
     (google.api.field_behavior) = OUTPUT_ONLY,

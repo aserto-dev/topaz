@@ -25,8 +25,9 @@ const (
 )
 
 type Manifest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []byte                 `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// encoded byte stream of manifest file
+	Data          []byte `protobuf:"bytes,2,opt,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -69,8 +70,9 @@ func (x *Manifest) GetData() []byte {
 }
 
 type Model struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *structpb.Struct       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// JSON representation of the internal model
+	Data          *structpb.Struct `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -642,9 +644,9 @@ var File_v3_common_common_proto protoreflect.FileDescriptor
 
 const file_v3_common_common_proto_rawDesc = "" +
 	"\n" +
-	"\x16v3/common/common.proto\x12\x1aaserto.directory.common.v3\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"&\n" +
+	"\x16v3/common/common.proto\x12\x1aaserto.directory.common.v3\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"0\n" +
 	"\bManifest\x12\x1a\n" +
-	"\x04data\x18\x01 \x01(\fB\x06\xe2A\x01\x02\x18\x00R\x04data\"<\n" +
+	"\x04data\x18\x02 \x01(\fB\x06\xe2A\x01\x02\x18\x00R\x04dataJ\x04\b\x01\x10\x02R\x02id\"<\n" +
 	"\x05Model\x123\n" +
 	"\x04data\x18\x01 \x01(\v2\x17.google.protobuf.StructB\x06\xe2A\x01\x03\x18\x00R\x04data\"j\n" +
 	"\bMetadata\x12B\n" +
