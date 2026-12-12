@@ -60,6 +60,49 @@ option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_document) = {
 };
 
 service Writer {
+  // set manifest instance
+  rpc SetManifest(SetManifestRequest) returns (SetManifestResponse) {
+    option (google.api.http) = {
+      post: "/api/v3/directory/manifest"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_operation) = {
+      tags: [
+        "directory",
+        "set",
+        "manifest"
+      ]
+      summary: "Set manifest"
+      description: "Set manifest."
+      // external_docs: {}
+      operation_id: "directory.writer.v3.manifest.set"
+      deprecated: false
+      // servers: {}
+      // extensions: {}
+    };
+    option deprecated = false;
+  }
+
+  // delete manifest instance
+  rpc DeleteManifest(DeleteManifestRequest) returns (DeleteManifestResponse) {
+    option (google.api.http) = {delete: "/api/v3/directory/manifest"};
+    option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_operation) = {
+      tags: [
+        "directory",
+        "delete",
+        "manifest"
+      ]
+      summary: "Delete manifest"
+      description: "Delete manifest."
+      // external_docs: {}
+      operation_id: "directory.writer.v3.manifest.delete"
+      deprecated: false
+      // servers: {}
+      // extensions: {}
+    };
+    option deprecated = false;
+  }
+
   // set object instance
   rpc SetObject(SetObjectRequest) returns (SetObjectResponse) {
     option (google.api.http) = {
@@ -170,6 +213,33 @@ service Writer {
   // import stream of objects and relations
   rpc Import(stream ImportRequest) returns (stream ImportResponse) {}
 }
+
+message SetManifestRequest {
+  bytes data = 1 [
+    json_name = "data",
+    (google.api.field_behavior) = REQUIRED,
+    deprecated = false
+  ];
+}
+
+message SetManifestResponse {
+  // manifest instance
+  aserto.directory.common.v3.Manifest manifest = 1 [
+    json_name = "manifest",
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    deprecated = false
+  ];
+  // metadata
+  aserto.directory.common.v3.Metadata metadata = 21 [
+    json_name = "metadata",
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    deprecated = false
+  ];
+}
+
+message DeleteManifestRequest {}
+
+message DeleteManifestResponse {}
 
 message SetObjectRequest {
   // object instance

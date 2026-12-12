@@ -179,6 +179,18 @@
             <ul>
               
                 <li>
+                  <a href="#aserto.directory.common.v3.Manifest"><span class="badge">M</span>Manifest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.common.v3.Metadata"><span class="badge">M</span>Metadata</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.common.v3.Model"><span class="badge">M</span>Model</a>
+                </li>
+              
+                <li>
                   <a href="#aserto.directory.common.v3.Object"><span class="badge">M</span>Object</a>
                 </li>
               
@@ -413,6 +425,22 @@
                 </li>
               
                 <li>
+                  <a href="#aserto.directory.reader.v3.GetManifestRequest"><span class="badge">M</span>GetManifestRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.GetManifestResponse"><span class="badge">M</span>GetManifestResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.GetModelRequest"><span class="badge">M</span>GetModelRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.reader.v3.GetModelResponse"><span class="badge">M</span>GetModelResponse</a>
+                </li>
+              
+                <li>
                   <a href="#aserto.directory.reader.v3.GetObjectManyRequest"><span class="badge">M</span>GetObjectManyRequest</a>
                 </li>
               
@@ -516,6 +544,14 @@
                 </li>
               
                 <li>
+                  <a href="#aserto.directory.writer.v3.DeleteManifestRequest"><span class="badge">M</span>DeleteManifestRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.writer.v3.DeleteManifestResponse"><span class="badge">M</span>DeleteManifestResponse</a>
+                </li>
+              
+                <li>
                   <a href="#aserto.directory.writer.v3.DeleteObjectRequest"><span class="badge">M</span>DeleteObjectRequest</a>
                 </li>
               
@@ -545,6 +581,14 @@
               
                 <li>
                   <a href="#aserto.directory.writer.v3.ImportStatus"><span class="badge">M</span>ImportStatus</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.writer.v3.SetManifestRequest"><span class="badge">M</span>SetManifestRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#aserto.directory.writer.v3.SetManifestResponse"><span class="badge">M</span>SetManifestResponse</a>
                 </li>
               
                 <li>
@@ -588,6 +632,85 @@
       </div>
       <p></p>
 
+      
+        <h3 id="aserto.directory.common.v3.Manifest">Manifest</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>data</td>
+                  <td><a href="#bytes">bytes</a></td>
+                  <td></td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.common.v3.Metadata">Metadata</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>updated_at</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>last updated timestamp (UTC) </p></td>
+                </tr>
+              
+                <tr>
+                  <td>etag</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>object instance etag (optional) </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.common.v3.Model">Model</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>data</td>
+                  <td><a href="#google.protobuf.Struct">google.protobuf.Struct</a></td>
+                  <td></td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
       
         <h3 id="aserto.directory.common.v3.Object">Object</h3>
         <p></p>
@@ -2410,6 +2533,82 @@
 
         
       
+        <h3 id="aserto.directory.reader.v3.GetManifestRequest">GetManifestRequest</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.GetManifestResponse">GetManifestResponse</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>manifest</td>
+                  <td><a href="#aserto.directory.common.v3.Manifest">aserto.directory.common.v3.Manifest</a></td>
+                  <td></td>
+                  <td><p>manifest instance </p></td>
+                </tr>
+              
+                <tr>
+                  <td>metadata</td>
+                  <td><a href="#aserto.directory.common.v3.Metadata">aserto.directory.common.v3.Metadata</a></td>
+                  <td></td>
+                  <td><p>metadata </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.GetModelRequest">GetModelRequest</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="aserto.directory.reader.v3.GetModelResponse">GetModelResponse</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>model</td>
+                  <td><a href="#aserto.directory.common.v3.Model">aserto.directory.common.v3.Model</a></td>
+                  <td></td>
+                  <td><p>model instance </p></td>
+                </tr>
+              
+                <tr>
+                  <td>metadata</td>
+                  <td><a href="#aserto.directory.common.v3.Metadata">aserto.directory.common.v3.Metadata</a></td>
+                  <td></td>
+                  <td><p>metadata </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="aserto.directory.reader.v3.GetObjectManyRequest">GetObjectManyRequest</h3>
         <p></p>
 
@@ -3133,6 +3332,20 @@
           <tbody>
             
               <tr>
+                <td>GetManifest</td>
+                <td><a href="#aserto.directory.reader.v3.GetManifestRequest">GetManifestRequest</a></td>
+                <td><a href="#aserto.directory.reader.v3.GetManifestResponse">GetManifestResponse</a></td>
+                <td><p>get manifest</p></td>
+              </tr>
+            
+              <tr>
+                <td>GetModel</td>
+                <td><a href="#aserto.directory.reader.v3.GetModelRequest">GetModelRequest</a></td>
+                <td><a href="#aserto.directory.reader.v3.GetModelResponse">GetModelResponse</a></td>
+                <td><p>get model</p></td>
+              </tr>
+            
+              <tr>
                 <td>GetObject</td>
                 <td><a href="#aserto.directory.reader.v3.GetObjectRequest">GetObjectRequest</a></td>
                 <td><a href="#aserto.directory.reader.v3.GetObjectResponse">GetObjectResponse</a></td>
@@ -3290,6 +3503,26 @@ Deprecated: use directory.reader.v3.Check()</p></td>
               </tr>
             </thead>
             <tbody>
+            
+              
+              
+              <tr>
+                <td>GetManifest</td>
+                <td>GET</td>
+                <td>/api/v3/directory/manifest</td>
+                <td></td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>GetModel</td>
+                <td>GET</td>
+                <td>/api/v3/directory/model</td>
+                <td></td>
+              </tr>
+              
             
               
               
@@ -3538,6 +3771,20 @@ Deprecated: use directory.reader.v3.Check()</p></td>
           </table>
 
           
+
+        
+      
+        <h3 id="aserto.directory.writer.v3.DeleteManifestRequest">DeleteManifestRequest</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="aserto.directory.writer.v3.DeleteManifestResponse">DeleteManifestResponse</h3>
+        <p></p>
+
+        
 
         
       
@@ -3889,6 +4136,61 @@ empty result </p></td>
 
         
       
+        <h3 id="aserto.directory.writer.v3.SetManifestRequest">SetManifestRequest</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>data</td>
+                  <td><a href="#bytes">bytes</a></td>
+                  <td></td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="aserto.directory.writer.v3.SetManifestResponse">SetManifestResponse</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>manifest</td>
+                  <td><a href="#aserto.directory.common.v3.Manifest">aserto.directory.common.v3.Manifest</a></td>
+                  <td></td>
+                  <td><p>manifest instance </p></td>
+                </tr>
+              
+                <tr>
+                  <td>metadata</td>
+                  <td><a href="#aserto.directory.common.v3.Metadata">aserto.directory.common.v3.Metadata</a></td>
+                  <td></td>
+                  <td><p>metadata </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="aserto.directory.writer.v3.SetObjectRequest">SetObjectRequest</h3>
         <p></p>
 
@@ -4035,6 +4337,20 @@ empty result </p></td>
           <tbody>
             
               <tr>
+                <td>SetManifest</td>
+                <td><a href="#aserto.directory.writer.v3.SetManifestRequest">SetManifestRequest</a></td>
+                <td><a href="#aserto.directory.writer.v3.SetManifestResponse">SetManifestResponse</a></td>
+                <td><p>set manifest instance</p></td>
+              </tr>
+            
+              <tr>
+                <td>DeleteManifest</td>
+                <td><a href="#aserto.directory.writer.v3.DeleteManifestRequest">DeleteManifestRequest</a></td>
+                <td><a href="#aserto.directory.writer.v3.DeleteManifestResponse">DeleteManifestResponse</a></td>
+                <td><p>delete manifest instance</p></td>
+              </tr>
+            
+              <tr>
                 <td>SetObject</td>
                 <td><a href="#aserto.directory.writer.v3.SetObjectRequest">SetObjectRequest</a></td>
                 <td><a href="#aserto.directory.writer.v3.SetObjectResponse">SetObjectResponse</a></td>
@@ -4093,6 +4409,26 @@ empty result </p></td>
               </tr>
             </thead>
             <tbody>
+            
+              
+              
+              <tr>
+                <td>SetManifest</td>
+                <td>POST</td>
+                <td>/api/v3/directory/manifest</td>
+                <td>*</td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>DeleteManifest</td>
+                <td>DELETE</td>
+                <td>/api/v3/directory/manifest</td>
+                <td></td>
+              </tr>
+              
             
               
               
