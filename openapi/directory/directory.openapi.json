@@ -262,6 +262,92 @@
         },
         "type": "object"
       },
+      "aserto.directory.reader.v3.BatchReadResponse": {
+        "oneOf": [
+          {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "get_object"
+                  ]
+                },
+                {
+                  "required": [
+                    "get_relation"
+                  ]
+                },
+                {
+                  "required": [
+                    "error"
+                  ]
+                }
+              ]
+            },
+            "type": "object"
+          },
+          {
+            "properties": {
+              "get_object": {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Object"
+              }
+            },
+            "required": [
+              "get_object"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "get_relation": {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Relation"
+              }
+            },
+            "required": [
+              "get_relation"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "error": {
+                "$ref": "#/components/schemas/google.rpc.Status"
+              }
+            },
+            "required": [
+              "error"
+            ],
+            "type": "object"
+          }
+        ],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/google.rpc.Status",
+            "description": "error"
+          },
+          "get_object": {
+            "$ref": "#/components/schemas/aserto.directory.common.v3.Object",
+            "description": "get object message"
+          },
+          "get_relation": {
+            "$ref": "#/components/schemas/aserto.directory.common.v3.Relation",
+            "description": "get relation message"
+          }
+        },
+        "type": "object"
+      },
+      "aserto.directory.reader.v3.BatchResponse": {
+        "properties": {
+          "responses": {
+            "items": {
+              "$ref": "#/components/schemas/aserto.directory.reader.v3.BatchReadResponse"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "aserto.directory.reader.v3.CheckPermissionResponse": {
         "properties": {
           "check": {
@@ -396,52 +482,6 @@
         },
         "type": "object"
       },
-      "aserto.directory.reader.v3.GetManifestResponse": {
-        "properties": {
-          "manifest": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/aserto.directory.common.v3.Manifest"
-              }
-            ],
-            "description": "manifest instance",
-            "readOnly": true
-          },
-          "metadata": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/aserto.directory.common.v3.Metadata"
-              }
-            ],
-            "description": "metadata",
-            "readOnly": true
-          }
-        },
-        "type": "object"
-      },
-      "aserto.directory.reader.v3.GetModelResponse": {
-        "properties": {
-          "metadata": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/aserto.directory.common.v3.Metadata"
-              }
-            ],
-            "description": "metadata",
-            "readOnly": true
-          },
-          "model": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/aserto.directory.common.v3.Model"
-              }
-            ],
-            "description": "model instance",
-            "readOnly": true
-          }
-        },
-        "type": "object"
-      },
       "aserto.directory.reader.v3.GetObjectResponse": {
         "properties": {
           "relations": {
@@ -500,7 +540,7 @@
           "results": {
             "description": "array of object instances",
             "items": {
-              "$ref": "#/components/schemas/aserto.directory.common.v3.Object"
+              "$ref": "#/components/schemas/aserto.directory.common.v3.Relation"
             },
             "readOnly": true,
             "type": "array"
@@ -510,11 +550,10 @@
       },
       "aserto.directory.reader.v3.ListRelationsResponse": {
         "properties": {
-          "objects": {
-            "additionalProperties": {
-              "$ref": "#/components/schemas/aserto.directory.common.v3.Object"
+          "responses": {
+            "items": {
+              "$ref": "#/components/schemas/aserto.directory.writer.v3.BatchWriteResponse"
             },
-            "description": "map of materialized relation objects",
             "readOnly": true,
             "type": "object"
           },
@@ -644,12 +683,11 @@
         },
         "type": "object"
       },
-      "aserto.directory.writer.v3.DeleteManifestResponse": {
-        "type": "object"
-      },
       "aserto.directory.writer.v3.DeleteObjectResponse": {
         "properties": {
           "result": {
+            "deprecated": true,
+            "description": "reserved 1;\nreserved \"result\";\nempty result",
             "deprecated": true,
             "description": "reserved 1;\nreserved \"result\";\nempty result",
             "readOnly": true,
@@ -661,6 +699,7 @@
       "aserto.directory.writer.v3.DeleteRelationResponse": {
         "properties": {
           "result": {
+            "deprecated": true,
             "deprecated": true,
             "description": "empty result",
             "readOnly": true,
@@ -769,6 +808,41 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v3/directory/batch": {
+      "post": {
+        "description": "Batch.",
+        "operationId": "directory.writer.v3.batch",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/aserto.directory.reader.v3.BatchResponse"
+                }
+              }
+            },
+            "description": "A successful response."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/google.rpc.Status"
+                }
+              }
+            },
+            "description": "An unexpected error response."
+          }
+        },
+        "summary": "Batch",
+        "tags": [
+          "directory",
+          "batch",
+          "object",
+          "relation"
+        ]
+      }
+    },
     "/api/v3/directory/batch": {
       "post": {
         "description": "Batch.",
@@ -1571,6 +1645,7 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/aserto.directory.reader.v3.ListObjectsResponse"
+                  "$ref": "#/components/schemas/aserto.directory.reader.v3.ListObjectsResponse"
                 }
               }
             },
@@ -1923,6 +1998,7 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/aserto.directory.reader.v3.ListRelationsResponse"
+                  "$ref": "#/components/schemas/aserto.directory.reader.v3.ListRelationsResponse"
                 }
               }
             },
@@ -1978,6 +2054,9 @@
     },
     {
       "name": "checks"
+    },
+    {
+      "name": "batch"
     },
     {
       "name": "batch"

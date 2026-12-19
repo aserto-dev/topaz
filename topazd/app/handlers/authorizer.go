@@ -21,7 +21,10 @@ func AuthorizersHandler(confServices *TopazCfg) func(w http.ResponseWriter, r *h
 			Results: []AuthorizerInstance{{URL: confServices.AuthorizerServiceURL, Name: "authorizer", APIKey: confServices.AuthorizerAPIKey}},
 		}
 
-		buf, _ := json.Marshal(cfg)
-		writeJSON(buf, w, r)
+		if buf, err := json.Marshal(cfg); err == nil {
+			writeJSON(buf, w, r)
+		} else {
+			w.WriteHeader(http.StatusInternalServerError)
+		}
 	}
 }

@@ -76,8 +76,11 @@ func ConfigHandlerV2(confServices *TopazCfg) http.Handler {
 			AuthenticationType: authType(r),
 		}
 
-		buf, _ := json.Marshal(cfgV2Response)
-		writeJSON(buf, w, r)
+		if buf, err := json.Marshal(cfgV2Response); err == nil {
+			writeJSON(buf, w, r)
+		} else {
+			w.WriteHeader(http.StatusInternalServerError)
+		}
 	})
 }
 

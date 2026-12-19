@@ -55,7 +55,7 @@ func (c *TLSConfig) ClientConfig(skipVerify bool) (*tls.Config, error) {
 	}
 
 	if skipVerify {
-		conf.InsecureSkipVerify = true
+		conf.InsecureSkipVerify = true //nolint:gosec // G402: TLS InsecureSkipVerify set to true.
 		return conf, nil
 	}
 
