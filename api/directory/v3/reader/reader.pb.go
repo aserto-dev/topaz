@@ -2385,7 +2385,7 @@ const file_v3_reader_reader_proto_rawDesc = "" +
 	"\tdirectory\n" +
 	"\x05batch\n" +
 	"\x06object\n" +
-	"\brelation\x12\x05Batch\x1a\x06Batch.*\x19directory.writer.v3.batch\x82\xd3\xe4\x93\x02\x19\"\x17/api/v3/directory/batch\x88\x02\x00\x12f\n" +
+	"\brelation\x12\x05Batch\x1a\x06Batch.*\x19directory.reader.v3.batch\x82\xd3\xe4\x93\x02\x19\"\x17/api/v3/directory/batch\x88\x02\x00\x12f\n" +
 	"\x06Export\x12).aserto.directory.reader.v3.ExportRequest\x1a*.aserto.directory.reader.v3.ExportResponse\"\x03\x88\x02\x000\x01B\xa5\x04\xfaP\xe5\x03\n" +
 	"\xc1\x01\n" +
 	"\x17Topaz Directory Service*T\n" +

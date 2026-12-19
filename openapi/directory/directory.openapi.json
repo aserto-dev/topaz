@@ -137,6 +137,92 @@
         },
         "type": "object"
       },
+      "aserto.directory.reader.v3.BatchReadResponse": {
+        "oneOf": [
+          {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "get_object"
+                  ]
+                },
+                {
+                  "required": [
+                    "get_relation"
+                  ]
+                },
+                {
+                  "required": [
+                    "error"
+                  ]
+                }
+              ]
+            },
+            "type": "object"
+          },
+          {
+            "properties": {
+              "get_object": {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Object"
+              }
+            },
+            "required": [
+              "get_object"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "get_relation": {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Relation"
+              }
+            },
+            "required": [
+              "get_relation"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "error": {
+                "$ref": "#/components/schemas/google.rpc.Status"
+              }
+            },
+            "required": [
+              "error"
+            ],
+            "type": "object"
+          }
+        ],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/google.rpc.Status",
+            "description": "error"
+          },
+          "get_object": {
+            "$ref": "#/components/schemas/aserto.directory.common.v3.Object",
+            "description": "get object message"
+          },
+          "get_relation": {
+            "$ref": "#/components/schemas/aserto.directory.common.v3.Relation",
+            "description": "get relation message"
+          }
+        },
+        "type": "object"
+      },
+      "aserto.directory.reader.v3.BatchResponse": {
+        "properties": {
+          "responses": {
+            "items": {
+              "$ref": "#/components/schemas/aserto.directory.reader.v3.BatchReadResponse"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "aserto.directory.reader.v3.CheckPermissionResponse": {
         "properties": {
           "check": {
@@ -293,28 +379,6 @@
         },
         "type": "object"
       },
-      "aserto.directory.reader.v3.GetObjectsResponse": {
-        "properties": {
-          "page": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/aserto.directory.common.v3.PaginationResponse"
-              }
-            ],
-            "description": "pagination response",
-            "readOnly": true
-          },
-          "results": {
-            "description": "array of object instances",
-            "items": {
-              "$ref": "#/components/schemas/aserto.directory.common.v3.Object"
-            },
-            "readOnly": true,
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
       "aserto.directory.reader.v3.GetRelationResponse": {
         "properties": {
           "objects": {
@@ -337,7 +401,29 @@
         },
         "type": "object"
       },
-      "aserto.directory.reader.v3.GetRelationsResponse": {
+      "aserto.directory.reader.v3.ListObjectsResponse": {
+        "properties": {
+          "page": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.PaginationResponse"
+              }
+            ],
+            "description": "pagination response",
+            "readOnly": true
+          },
+          "results": {
+            "description": "array of object instances",
+            "items": {
+              "$ref": "#/components/schemas/aserto.directory.common.v3.Object"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "aserto.directory.reader.v3.ListRelationsResponse": {
         "properties": {
           "objects": {
             "additionalProperties": {
@@ -367,10 +453,117 @@
         },
         "type": "object"
       },
+      "aserto.directory.writer.v3.BatchResponse": {
+        "properties": {
+          "responses": {
+            "items": {
+              "$ref": "#/components/schemas/aserto.directory.writer.v3.BatchWriteResponse"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "aserto.directory.writer.v3.BatchWriteResponse": {
+        "oneOf": [
+          {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "set_object"
+                  ]
+                },
+                {
+                  "required": [
+                    "delete_object"
+                  ]
+                },
+                {
+                  "required": [
+                    "set_relation"
+                  ]
+                },
+                {
+                  "required": [
+                    "delete_relation"
+                  ]
+                }
+              ]
+            },
+            "type": "object"
+          },
+          {
+            "properties": {
+              "set_object": {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Object"
+              }
+            },
+            "required": [
+              "set_object"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "delete_object": {
+                "$ref": "#/components/schemas/aserto.directory.writer.v3.DeleteObjectResponse"
+              }
+            },
+            "required": [
+              "delete_object"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "set_relation": {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Relation"
+              }
+            },
+            "required": [
+              "set_relation"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "delete_relation": {
+                "$ref": "#/components/schemas/aserto.directory.writer.v3.DeleteRelationResponse"
+              }
+            },
+            "required": [
+              "delete_relation"
+            ],
+            "type": "object"
+          }
+        ],
+        "properties": {
+          "delete_object": {
+            "$ref": "#/components/schemas/aserto.directory.writer.v3.DeleteObjectResponse",
+            "description": "delete object message"
+          },
+          "delete_relation": {
+            "$ref": "#/components/schemas/aserto.directory.writer.v3.DeleteRelationResponse",
+            "description": "delete relation message"
+          },
+          "set_object": {
+            "$ref": "#/components/schemas/aserto.directory.common.v3.Object",
+            "description": "set object message"
+          },
+          "set_relation": {
+            "$ref": "#/components/schemas/aserto.directory.common.v3.Relation",
+            "description": "set relation message"
+          }
+        },
+        "type": "object"
+      },
       "aserto.directory.writer.v3.DeleteObjectResponse": {
         "properties": {
           "result": {
-            "description": "empty result",
+            "deprecated": true,
+            "description": "reserved 1;\nreserved \"result\";\nempty result",
             "readOnly": true,
             "type": "object"
           }
@@ -380,6 +573,7 @@
       "aserto.directory.writer.v3.DeleteRelationResponse": {
         "properties": {
           "result": {
+            "deprecated": true,
             "description": "empty result",
             "readOnly": true,
             "type": "object"
@@ -464,6 +658,41 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v3/directory/batch": {
+      "post": {
+        "description": "Batch.",
+        "operationId": "directory.writer.v3.batch",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/aserto.directory.reader.v3.BatchResponse"
+                }
+              }
+            },
+            "description": "A successful response."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/google.rpc.Status"
+                }
+              }
+            },
+            "description": "An unexpected error response."
+          }
+        },
+        "summary": "Batch",
+        "tags": [
+          "directory",
+          "batch",
+          "object",
+          "relation"
+        ]
+      }
+    },
     "/api/v3/directory/check": {
       "post": {
         "description": "Returns check outcome.",
@@ -1112,7 +1341,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/aserto.directory.reader.v3.GetObjectsResponse"
+                  "$ref": "#/components/schemas/aserto.directory.reader.v3.ListObjectsResponse"
                 }
               }
             },
@@ -1464,7 +1693,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/aserto.directory.reader.v3.GetRelationsResponse"
+                  "$ref": "#/components/schemas/aserto.directory.reader.v3.ListRelationsResponse"
                 }
               }
             },
@@ -1520,6 +1749,9 @@
     },
     {
       "name": "checks"
+    },
+    {
+      "name": "batch"
     },
     {
       "name": "manifest"
