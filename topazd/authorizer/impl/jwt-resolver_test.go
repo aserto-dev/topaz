@@ -88,10 +88,13 @@ func newMockOIDCProvider(t *testing.T, priv *ecdsa.PrivateKey) *mockOIDCProvider
 	discoveryMux.HandleFunc("/.well-known/openid-configuration", func(w http.ResponseWriter, _ *http.Request) {
 		p.discoveryHits.Add(1)
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]string{
+
+		if err := json.NewEncoder(w).Encode(map[string]string{
 			"issuer":   p.Issuer(),
 			"jwks_uri": p.jwks.URL + "/jwks.json",
-		})
+		}); err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+		}
 	})
 
 	p.discovery = httptest.NewTLSServer(discoveryMux)

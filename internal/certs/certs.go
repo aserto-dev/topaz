@@ -18,7 +18,7 @@ import (
 	"github.com/rs/zerolog"
 )
 
-const fileModeOwnerRW = 0o600
+const fileModeOwnerRW os.FileMode = 0o600
 
 // Generator generates certs without any external dependencies.
 type Generator struct {
@@ -71,7 +71,7 @@ const (
 	caSerialNumberBits = 128
 	certSerialNumber   = 1658
 	privateKeyBits     = 4096
-	certDirMode        = 0o777
+	certDirMode        = 0o750
 )
 
 func newGenerator(logger *zerolog.Logger, cfg *CertGenConfig) (*generator, error) {
