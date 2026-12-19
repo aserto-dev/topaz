@@ -103,7 +103,7 @@ services:
 bundles:
   authz:
     service: ghcr-registry
-    resource: ghcr.io/gertd/policy-rebac:latest
+    resource: ghcr.io/topaz-authz/policy-rebac:latest
     persist: true
     polling:
       min_delay_seconds: 30
