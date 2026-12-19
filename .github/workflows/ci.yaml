@@ -24,8 +24,8 @@ permissions:
 env:
   PRE_RELEASE: ${{ github.ref == 'refs/heads/main' && 'main' || '' }}
   GH_TOKEN: ${{ github.token }}
-  GO_RELEASER_VER: "v2.20.5"
-  GO_LANGCI_LINT_VER: "v2.15.0"
+  GO_RELEASER_VER: "v2.20.6"
+  GO_LANGCI_LINT_VER: "v2.16.0"
   SYFT_VER: "v1.13.0"
 
 jobs:
@@ -233,7 +233,7 @@ jobs:
         run: |
           gh release download "${GITHUB_REF#refs/tags/}" -p "topaz_windows_amd64.zip"
           printf "zip=%s\n" *.zip >> $GITHUB_OUTPUT
-          unzip -o *.zip && rm -v *.zip
+          7z x -y *.zip && rm -v *.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - 
