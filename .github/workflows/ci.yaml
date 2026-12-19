@@ -233,7 +233,7 @@ jobs:
         run: |
           gh release download "${GITHUB_REF#refs/tags/}" -p "topaz_windows_amd64.zip"
           printf "zip=%s\n" *.zip >> $GITHUB_OUTPUT
-          unzip -o *.zip && rm -v *.zip
+          7z x -y *.zip && rm -v *.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - 
