@@ -312,7 +312,7 @@ opa:
     bundles:
       test:
         service: ghcr
-        resource: "ghcr.io/aserto-policies/policy-rebac:latest"
+        resource: "ghcr.io/topaz-authz/policy-rebac:latest"
         persist: false
         config:
           polling:

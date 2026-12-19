@@ -211,7 +211,7 @@ opa:
     bundles:
       todo:
         service: ghcr
-        resource: "ghcr.io/aserto-policies/policy-todo:3.0.0"
+        resource: "ghcr.io/topaz-authz/policy-todo:latest:3.0.0"
         persist: false
         config:
           polling:
