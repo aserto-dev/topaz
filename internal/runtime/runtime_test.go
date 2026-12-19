@@ -163,7 +163,7 @@ func TestRemoteBundleV0(t *testing.T) {
 				Bundles: map[string]*bundle.Source{
 					"testbundle": {
 						Service:  "ghcr",
-						Resource: "ghcr.io/topaz-authz/policy-peoplefinder-rbac:latest:2",
+						Resource: "ghcr.io/topaz-authz/policy-peoplefinder-rbac:2",
 						Persist:  false,
 						Config: download.Config{
 							Polling: testPollingConfig(),
