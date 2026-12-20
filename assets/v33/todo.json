@@ -5,7 +5,7 @@
         "manifest": "todo/manifest.yaml",
         "policy": {
             "name": "todo",
-            "resource": "ghcr.io/topaz-authz/policy-todo:latest:3.0.0"
+            "resource": "ghcr.io/topaz-authz/policy-todo:3.0.0"
         },
         "idp_data": [
             "citadel/citadel_objects.json",
