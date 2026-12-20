@@ -3,7 +3,7 @@ package v3_test
 import (
 	"testing"
 
-	v3 "github.com/aserto-dev/topaz/internal/azm/v3"
+	man "github.com/aserto-dev/topaz/internal/azm/v3"
 )
 
 var isValidIdentifierTests = []struct {
@@ -126,7 +126,7 @@ var isValidIdentifierTests = []struct {
 func TestIsValidateIdentifier(t *testing.T) {
 	for _, tc := range isValidIdentifierTests {
 		t.Run(tc.Name, func(t *testing.T) {
-			if tc.Valid != v3.ValidIdentifier(tc.Input) {
+			if tc.Valid != man.ValidIdentifier(tc.Input) {
 				t.Fail()
 			}
 		})

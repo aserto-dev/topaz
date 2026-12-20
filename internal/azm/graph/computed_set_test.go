@@ -10,7 +10,7 @@ import (
 	azmgraph "github.com/aserto-dev/topaz/internal/azm/graph"
 	"github.com/aserto-dev/topaz/internal/azm/mempool"
 	"github.com/aserto-dev/topaz/internal/azm/model"
-	v3 "github.com/aserto-dev/topaz/internal/azm/v3"
+	man "github.com/aserto-dev/topaz/internal/azm/v3"
 	"github.com/samber/lo"
 	rq "github.com/stretchr/testify/require"
 	"go.yaml.in/yaml/v4"
@@ -19,7 +19,7 @@ import (
 func TestComputedSet(t *testing.T) {
 	require := rq.New(t)
 
-	m, err := v3.LoadFile("./computed_set.yaml")
+	m, err := man.LoadFile("./computed_set.yaml")
 	require.NoError(err)
 
 	tests := []struct {
@@ -78,7 +78,7 @@ func TestComputedSet(t *testing.T) {
 
 func TestComputedSetSearchSubjects(t *testing.T) {
 	require := rq.New(t)
-	m, err := v3.LoadFile("./computed_set.yaml")
+	m, err := man.LoadFile("./computed_set.yaml")
 	require.NoError(err)
 	require.NotNil(m)
 
@@ -113,7 +113,7 @@ func TestComputedSetSearchSubjects(t *testing.T) {
 
 func TestComputedSetSearchObjects(t *testing.T) {
 	require := rq.New(t)
-	m, err := v3.LoadFile("./computed_set.yaml")
+	m, err := man.LoadFile("./computed_set.yaml")
 	require.NoError(err)
 	require.NotNil(m)
 

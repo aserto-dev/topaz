@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/aserto-dev/topaz/internal/azm/cache"
-	v3 "github.com/aserto-dev/topaz/internal/azm/v3"
+	man "github.com/aserto-dev/topaz/internal/azm/v3"
 	"github.com/samber/lo"
 	"github.com/stretchr/testify/require"
 )
@@ -39,7 +39,7 @@ func (t *testCase) name() string {
 }
 
 func TestAssignableRelations(t *testing.T) {
-	m, err := v3.LoadFile("./cache_test.yaml")
+	m, err := man.LoadFile("./cache_test.yaml")
 	require.NoError(t, err)
 	require.NotNil(t, m)
 
@@ -68,7 +68,7 @@ func TestAssignableRelations(t *testing.T) {
 }
 
 func TestAvailablePermissions(t *testing.T) {
-	m, err := v3.LoadFile("./cache_test.yaml")
+	m, err := man.LoadFile("./cache_test.yaml")
 	require.NoError(t, err)
 	require.NotNil(t, m)
 

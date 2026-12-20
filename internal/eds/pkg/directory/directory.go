@@ -8,14 +8,12 @@ import (
 
 	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
 	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
-	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 	dsa "github.com/authzen/access.go/api/access/v1"
 
 	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb/migrations/migrate"
-	"github.com/aserto-dev/topaz/internal/eds/pkg/datasync"
 	v3 "github.com/aserto-dev/topaz/internal/eds/pkg/directory/v3"
 
 	"github.com/Masterminds/semver/v3"
@@ -27,7 +25,7 @@ import (
 // required minimum schema version, when the current version is lower,
 // migration will be invoked to update to the minimum schema version required.
 const (
-	schemaVersion string = "0.0.9"
+	schemaVersion string = "0.0.10"
 )
 
 type Config struct {
@@ -43,7 +41,6 @@ type Directory struct {
 	store     *bdb.BoltDB
 	exporter3 dse.ExporterServer
 	importer3 dsi.ImporterServer
-	model3    dsm.ModelServer
 	reader3   dsr.ReaderServer
 	writer3   dsw.WriterServer
 	access1   dsa.AccessServer
@@ -122,7 +119,6 @@ func newDirectory(_ context.Context, config *Config, logger *zerolog.Logger) (*D
 		config:    config,
 		logger:    &newLogger,
 		store:     store,
-		model3:    v3.NewModel(logger, store),
 		reader3:   reader3,
 		writer3:   writer3,
 		exporter3: exporter3,
@@ -152,10 +148,6 @@ func (s *Directory) Importer3() dsi.ImporterServer {
 	return s.importer3
 }
 
-func (s *Directory) Model3() dsm.ModelServer {
-	return s.model3
-}
-
 func (s *Directory) Reader3() dsr.ReaderServer {
 	return s.reader3
 }
@@ -176,6 +168,6 @@ func (s *Directory) Config() Config {
 	return *s.config
 }
 
-func (s *Directory) DataSyncClient() datasync.SyncClient {
-	return datasync.New(s.logger, s.store)
-}
+// func (s *Directory) DataSyncClient() datasync.SyncClient {
+// 	return datasync.New(s.logger, s.store)
+// }

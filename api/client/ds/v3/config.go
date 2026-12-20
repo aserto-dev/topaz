@@ -9,7 +9,6 @@ import (
 	"github.com/aserto-dev/topaz/api/client/ds/internal"
 	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
 	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
-	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 )
@@ -33,9 +32,6 @@ type Config struct {
 
 	// Exporter configuration.
 	Exporter *client.Config `json:"exporter"`
-
-	// Model configuration.
-	Model *client.Config `json:"model"`
 }
 
 // Connect create a new directory client from the specified configuration.
@@ -82,17 +78,11 @@ func connect(conns *internal.Connections, cfg *Config) (*Client, error) {
 		return nil, errors.Wrap(err, "exporter connection failed")
 	}
 
-	model, err := getConnection(conns, cfg.Model, cfg.Config)
-	if err != nil {
-		return nil, errors.Wrap(err, "model connection failed")
-	}
-
 	return &Client{
 		Reader:   newClient(reader, dsr.NewReaderClient),
 		Writer:   newClient(writer, dsw.NewWriterClient),
 		Importer: newClient(importer, dsi.NewImporterClient),
 		Exporter: newClient(exporter, dse.NewExporterClient),
-		Model:    newClient(model, dsm.NewModelClient),
 		conns:    conns.AsSlice(),
 	}, nil
 }

@@ -48,6 +48,7 @@ option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_document) = {
     {name: "checks"},
     {name: "batch"},
     {name: "manifest"},
+    {name: "model"},
     {name: "object"},
     {name: "permission"},
     {name: "relation"}
@@ -62,6 +63,46 @@ option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_document) = {
 };
 
 service Reader {
+  // get manifest
+  rpc GetManifest(GetManifestRequest) returns (GetManifestResponse) {
+    option (google.api.http) = {get: "/api/v3/directory/manifest"};
+    option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_operation) = {
+      tags: [
+        "directory",
+        "get",
+        "manifest"
+      ]
+      summary: "Get manifest instance"
+      description: "Returns manifest instance."
+      // external_docs: {}
+      operation_id: "directory.reader.v3.manifest.get"
+      deprecated: false
+      // servers: {}
+      // extensions: {}
+    };
+    option deprecated = false;
+  }
+
+  // get model
+  rpc GetModel(GetModelRequest) returns (GetModelResponse) {
+    option (google.api.http) = {get: "/api/v3/directory/model"};
+    option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_operation) = {
+      tags: [
+        "directory",
+        "get",
+        "model"
+      ]
+      summary: "Get model instance"
+      description: "Returns model instance."
+      // external_docs: {}
+      operation_id: "directory.reader.v3.model.get"
+      deprecated: false
+      // servers: {}
+      // extensions: {}
+    };
+    option deprecated = false;
+  }
+
   // get object
   rpc GetObject(GetObjectRequest) returns (GetObjectResponse) {
     option (google.api.http) = {get: "/api/v3/directory/object/{object_type}/{object_id}"};
@@ -296,6 +337,40 @@ service Reader {
   rpc Export(ExportRequest) returns (stream ExportResponse) {
     option deprecated = false;
   }
+}
+
+message GetManifestRequest {}
+
+message GetManifestResponse {
+  // manifest instance
+  aserto.directory.common.v3.Manifest manifest = 1 [
+    json_name = "manifest",
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    deprecated = false
+  ];
+  // metadata
+  aserto.directory.common.v3.Metadata metadata = 21 [
+    json_name = "metadata",
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    deprecated = false
+  ];
+}
+
+message GetModelRequest {}
+
+message GetModelResponse {
+  // model instance
+  aserto.directory.common.v3.Model model = 1 [
+    json_name = "model",
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    deprecated = false
+  ];
+  // metadata
+  aserto.directory.common.v3.Metadata metadata = 21 [
+    json_name = "metadata",
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    deprecated = false
+  ];
 }
 
 message GetObjectRequest {

@@ -7,7 +7,7 @@ import (
 	"os"
 	"strconv"
 
-	v3 "github.com/aserto-dev/topaz/internal/azm/v3"
+	man "github.com/aserto-dev/topaz/internal/azm/v3"
 	"github.com/aserto-dev/topaz/topaz/table"
 	"github.com/aserto-dev/topaz/topaz/x"
 	"github.com/rs/zerolog"
@@ -98,7 +98,7 @@ func validateManifest(absURL string) valid {
 		return valid{exists: false, parsed: false, err: err}
 	}
 
-	if _, err := v3.Load(bytes.NewReader(b)); err != nil {
+	if _, err := man.Load(bytes.NewReader(b)); err != nil {
 		return valid{exists: true, parsed: false, err: err}
 	}
 

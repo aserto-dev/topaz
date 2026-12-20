@@ -6,12 +6,6 @@ import (
 
 	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb/migrations/common"
-	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb/migrations/mig004"
-	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb/migrations/mig005"
-	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb/migrations/mig006"
-	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb/migrations/mig007"
-	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb/migrations/mig008"
-	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb/migrations/mig009"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb/migrations/mig010"
 	"github.com/aserto-dev/topaz/internal/fs"
 	cerr "github.com/aserto-dev/topaz/pkg/errors"
@@ -26,12 +20,7 @@ type Migration func(*zerolog.Logger, *bolt.DB, *bolt.DB) error
 
 // list of migration steps, keyed by version.
 var migMap = map[string]Migration{
-	mig004.Version: mig004.Migrate,
-	mig005.Version: mig005.Migrate,
-	mig006.Version: mig006.Migrate,
-	mig007.Version: mig007.Migrate,
-	mig008.Version: mig008.Migrate,
-	mig009.Version: mig009.Migrate,
+	// mig009.Version: mig009.Migrate,
 	mig010.Version: mig010.Migrate,
 }
 

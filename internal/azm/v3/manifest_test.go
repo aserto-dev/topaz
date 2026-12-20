@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/aserto-dev/topaz/internal/azm/model"
-	v3 "github.com/aserto-dev/topaz/internal/azm/v3"
+	man "github.com/aserto-dev/topaz/internal/azm/v3"
 	"github.com/stretchr/testify/require"
 	"go.yaml.in/yaml/v4"
 )
@@ -16,7 +16,7 @@ func TestManifestUnmarshal(t *testing.T) {
 	buf, err := os.ReadFile("./manifest.yaml")
 	require.NoError(t, err)
 
-	manifest := v3.Manifest{}
+	manifest := man.Manifest{}
 	if err := yaml.Unmarshal(buf, &manifest); err != nil {
 		require.NoError(t, err)
 	}
@@ -30,7 +30,7 @@ func TestManifestUnmarshal(t *testing.T) {
 }
 
 func TestLoadModel(t *testing.T) {
-	m1, err := v3.LoadFile("./manifest.yaml")
+	m1, err := man.LoadFile("./manifest.yaml")
 	require.NoError(t, err)
 	require.NotNil(t, m1)
 
@@ -52,7 +52,7 @@ func TestLoadModel(t *testing.T) {
 func TestLoadEmptyManifest(t *testing.T) {
 	r := bytes.NewReader([]byte{})
 
-	m1, err := v3.Load(r)
+	m1, err := man.Load(r)
 	require.NoError(t, err)
 	require.NotNil(t, m1)
 
@@ -62,7 +62,7 @@ func TestLoadEmptyManifest(t *testing.T) {
 }
 
 func TestLoadManifestWithNullObject(t *testing.T) {
-	m1, err := v3.LoadFile("./manifest_empty_user.yaml")
+	m1, err := man.LoadFile("./manifest_empty_user.yaml")
 	require.NoError(t, err)
 	require.NotNil(t, m1)
 

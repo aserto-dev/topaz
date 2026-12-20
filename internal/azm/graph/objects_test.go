@@ -9,7 +9,7 @@ import (
 	"github.com/aserto-dev/topaz/internal/azm/graph"
 	"github.com/aserto-dev/topaz/internal/azm/mempool"
 	"github.com/aserto-dev/topaz/internal/azm/model"
-	v3 "github.com/aserto-dev/topaz/internal/azm/v3"
+	man "github.com/aserto-dev/topaz/internal/azm/v3"
 	"github.com/samber/lo"
 	req "github.com/stretchr/testify/require"
 	"go.yaml.in/yaml/v4"
@@ -20,7 +20,7 @@ func TestSearchObjects(t *testing.T) {
 
 	rels := relations()
 
-	m, err := v3.LoadFile("./check_test.yaml")
+	m, err := man.LoadFile("./check_test.yaml")
 	require.NoError(err)
 	require.NotNil(m)
 
@@ -230,21 +230,21 @@ func relations() RelationsReader {
 	)
 }
 
-func manifest(m *model.Model) *v3.Manifest {
-	mnfst := v3.Manifest{
-		ModelInfo: &v3.ModelInfo{Version: v3.SchemaVersion(v3.SupportedSchemaVersion)},
-		ObjectTypes: lo.MapEntries(m.Objects, func(on model.ObjectName, o *model.Object) (v3.ObjectTypeName, *v3.ObjectType) {
-			return v3.ObjectTypeName(on), &v3.ObjectType{
-				Relations: lo.MapEntries(o.Relations, func(rn model.RelationName, r *model.Relation) (v3.RelationName, string) {
-					return v3.RelationName(rn), strings.Join(
+func manifest(m *model.Model) *man.Manifest {
+	mnfst := man.Manifest{
+		ModelInfo: &man.ModelInfo{Version: man.SchemaVersion(man.SupportedSchemaVersion)},
+		ObjectTypes: lo.MapEntries(m.Objects, func(on model.ObjectName, o *model.Object) (man.ObjectTypeName, *man.ObjectType) {
+			return man.ObjectTypeName(on), &man.ObjectType{
+				Relations: lo.MapEntries(o.Relations, func(rn model.RelationName, r *model.Relation) (man.RelationName, string) {
+					return man.RelationName(rn), strings.Join(
 						lo.Map(r.Union, func(rr *model.RelationRef, _ int) string {
 							return rr.String()
 						}),
 						" | ",
 					)
 				}),
-				Permissions: lo.MapEntries(o.Permissions, func(pn model.RelationName, p *model.Permission) (v3.PermissionName, string) {
-					name := v3.PermissionName(pn)
+				Permissions: lo.MapEntries(o.Permissions, func(pn model.RelationName, p *model.Permission) (man.PermissionName, string) {
+					name := man.PermissionName(pn)
 
 					var (
 						terms    []*model.PermissionTerm

@@ -1,6 +1,45 @@
 {
   "components": {
     "schemas": {
+      "aserto.directory.common.v3.Manifest": {
+        "properties": {
+          "data": {
+            "description": "encoded byte stream of manifest file",
+            "format": "byte",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "aserto.directory.common.v3.Metadata": {
+        "properties": {
+          "etag": {
+            "description": "object instance etag (optional)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "last updated timestamp (UTC)",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "aserto.directory.common.v3.Model": {
+        "properties": {
+          "data": {
+            "description": "model",
+            "readOnly": true,
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
       "aserto.directory.common.v3.Object": {
         "properties": {
           "created_at": {
@@ -357,6 +396,52 @@
         },
         "type": "object"
       },
+      "aserto.directory.reader.v3.GetManifestResponse": {
+        "properties": {
+          "manifest": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Manifest"
+              }
+            ],
+            "description": "manifest instance",
+            "readOnly": true
+          },
+          "metadata": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Metadata"
+              }
+            ],
+            "description": "metadata",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "aserto.directory.reader.v3.GetModelResponse": {
+        "properties": {
+          "metadata": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Metadata"
+              }
+            ],
+            "description": "metadata",
+            "readOnly": true
+          },
+          "model": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Model"
+              }
+            ],
+            "description": "model instance",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
       "aserto.directory.reader.v3.GetObjectResponse": {
         "properties": {
           "relations": {
@@ -559,6 +644,9 @@
         },
         "type": "object"
       },
+      "aserto.directory.writer.v3.DeleteManifestResponse": {
+        "type": "object"
+      },
       "aserto.directory.writer.v3.DeleteObjectResponse": {
         "properties": {
           "result": {
@@ -577,6 +665,29 @@
             "description": "empty result",
             "readOnly": true,
             "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "aserto.directory.writer.v3.SetManifestResponse": {
+        "properties": {
+          "manifest": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Manifest"
+              }
+            ],
+            "description": "manifest instance",
+            "readOnly": true
+          },
+          "metadata": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Metadata"
+              }
+            ],
+            "description": "metadata",
+            "readOnly": true
           }
         },
         "type": "object"
@@ -661,7 +772,7 @@
     "/api/v3/directory/batch": {
       "post": {
         "description": "Batch.",
-        "operationId": "directory.writer.v3.batch",
+        "operationId": "directory.reader.v3.batch",
         "responses": {
           "200": {
             "content": {
@@ -1089,7 +1200,7 @@
     "/api/v3/directory/manifest": {
       "delete": {
         "description": "Delete manifest.",
-        "operationId": "directory.model.v3.manifest.delete",
+        "operationId": "directory.writer.v3.manifest.delete",
         "parameters": [
           {
             "description": "empty request",
@@ -1105,7 +1216,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/aserto.directory.model.v3.DeleteManifestResponse"
+                  "$ref": "#/components/schemas/aserto.directory.writer.v3.DeleteManifestResponse"
                 }
               }
             },
@@ -1127,6 +1238,124 @@
           "directory",
           "delete",
           "manifest"
+        ]
+      },
+      "get": {
+        "description": "Returns manifest instance.",
+        "operationId": "directory.reader.v3.manifest.get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/aserto.directory.reader.v3.GetManifestResponse"
+                }
+              }
+            },
+            "description": "A successful response."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/google.rpc.Status"
+                }
+              }
+            },
+            "description": "An unexpected error response."
+          }
+        },
+        "summary": "Get manifest instance",
+        "tags": [
+          "directory",
+          "get",
+          "manifest"
+        ]
+      },
+      "post": {
+        "description": "Set manifest.",
+        "operationId": "directory.writer.v3.manifest.set",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "description": "manifest data",
+                    "format": "byte",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "data"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/aserto.directory.writer.v3.SetManifestResponse"
+                }
+              }
+            },
+            "description": "A successful response."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/google.rpc.Status"
+                }
+              }
+            },
+            "description": "An unexpected error response."
+          }
+        },
+        "summary": "Set manifest",
+        "tags": [
+          "directory",
+          "set",
+          "manifest"
+        ]
+      }
+    },
+    "/api/v3/directory/model": {
+      "get": {
+        "description": "Returns model instance.",
+        "operationId": "directory.reader.v3.model.get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/aserto.directory.reader.v3.GetModelResponse"
+                }
+              }
+            },
+            "description": "A successful response."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/google.rpc.Status"
+                }
+              }
+            },
+            "description": "An unexpected error response."
+          }
+        },
+        "summary": "Get model instance",
+        "tags": [
+          "directory",
+          "get",
+          "model"
         ]
       }
     },
@@ -1319,7 +1548,7 @@
             }
           },
           {
-            "description": "requested page size, valid value between 1-100 rows (optional, default 100)",
+            "description": "requested page size, valid value between 1-1000 rows (optional, default 100)",
             "in": "query",
             "name": "page.size",
             "schema": {
@@ -1671,7 +1900,7 @@
             }
           },
           {
-            "description": "requested page size, valid value between 1-100 rows (optional, default 100)",
+            "description": "requested page size, valid value between 1-1000 rows (optional, default 100)",
             "in": "query",
             "name": "page.size",
             "schema": {
@@ -1755,6 +1984,9 @@
     },
     {
       "name": "manifest"
+    },
+    {
+      "name": "model"
     },
     {
       "name": "object"
