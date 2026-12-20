@@ -6,7 +6,7 @@ type CLI struct {
 	Init InitCmd `cmd:"" help:"create new database file"`
 	Set  SetCmd  `cmd:"" help:"set manifest"`
 	Load LoadCmd `cmd:"" help:"load data"`
-	Sync SyncCmd `cmd:"" help:"sync data"`
+	// Sync SyncCmd `cmd:"" help:"sync data"`
 }
 
 type InitCmd struct {

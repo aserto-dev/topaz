@@ -5,7 +5,6 @@ import (
 	"github.com/aserto-dev/topaz/api/client/internal/hosted"
 	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
 	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
-	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 	"github.com/hashicorp/go-multierror"
@@ -28,7 +27,7 @@ type Client struct {
 	Exporter dse.ExporterClient
 
 	// Client for the directory model service.
-	Model dsm.ModelClient
+	// Model dsm.ModelClient
 
 	conns []*grpc.ClientConn
 }
@@ -54,8 +53,8 @@ func New(opts ...client.ConnectionOption) (*Client, error) {
 		Writer:   dsw.NewWriterClient(conn),
 		Importer: dsi.NewImporterClient(conn),
 		Exporter: dse.NewExporterClient(conn),
-		Model:    dsm.NewModelClient(conn),
-		conns:    []*grpc.ClientConn{conn},
+		// Model:    dsm.NewModelClient(conn),
+		conns: []*grpc.ClientConn{conn},
 	}, nil
 }
 
@@ -66,8 +65,8 @@ func FromConnection(conn *grpc.ClientConn) *Client {
 		Writer:   dsw.NewWriterClient(conn),
 		Importer: dsi.NewImporterClient(conn),
 		Exporter: dse.NewExporterClient(conn),
-		Model:    dsm.NewModelClient(conn),
-		conns:    []*grpc.ClientConn{conn},
+		// Model:    dsm.NewModelClient(conn),
+		conns: []*grpc.ClientConn{conn},
 	}
 }
 

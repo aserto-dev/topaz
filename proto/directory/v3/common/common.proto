@@ -21,7 +21,7 @@ message Manifest {
 }
 
 message Model {
-  // JSON representation of the internal model
+  // model
   google.protobuf.Struct data = 1 [
     json_name = "data",
     (google.api.field_behavior) = OUTPUT_ONLY,
@@ -204,7 +204,7 @@ message RelationIdentifier {
 
 // Pagination request
 message PaginationRequest {
-  // requested page size, valid value between 1-100 rows (optional, default 100)
+  // requested page size, valid value between 1-1000 rows (optional, default 100)
   int32 size = 1 [
     json_name = "size",
     (google.api.field_behavior) = OPTIONAL,

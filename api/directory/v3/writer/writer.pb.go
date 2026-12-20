@@ -78,8 +78,9 @@ func (Opcode) EnumDescriptor() ([]byte, []int) {
 }
 
 type SetManifestRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []byte                 `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// manifest data
+	Data          []byte `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -126,7 +127,7 @@ type SetManifestResponse struct {
 	// manifest instance
 	Manifest *common.Manifest `protobuf:"bytes,1,opt,name=manifest,proto3" json:"manifest,omitempty"`
 	// metadata
-	Metadata      *common.Metadata `protobuf:"bytes,21,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	Metadata      *common.Metadata `protobuf:"bytes,20,opt,name=metadata,proto3" json:"metadata,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1334,7 +1335,7 @@ const file_v3_writer_writer_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x01(\fB\x06\xe2A\x01\x02\x18\x00R\x04data\"\xa9\x01\n" +
 	"\x13SetManifestResponse\x12H\n" +
 	"\bmanifest\x18\x01 \x01(\v2$.aserto.directory.common.v3.ManifestB\x06\xe2A\x01\x03\x18\x00R\bmanifest\x12H\n" +
-	"\bmetadata\x18\x15 \x01(\v2$.aserto.directory.common.v3.MetadataB\x06\xe2A\x01\x03\x18\x00R\bmetadata\"\x17\n" +
+	"\bmetadata\x18\x14 \x01(\v2$.aserto.directory.common.v3.MetadataB\x06\xe2A\x01\x03\x18\x00R\bmetadata\"\x17\n" +
 	"\x15DeleteManifestRequest\"\x18\n" +
 	"\x16DeleteManifestResponse\"V\n" +
 	"\x10SetObjectRequest\x12B\n" +
@@ -1438,7 +1439,7 @@ const file_v3_writer_writer_proto_rawDesc = "" +
 	"\x05batch\n" +
 	"\x06object\n" +
 	"\brelation\x12\x05Batch\x1a\x06Batch.*\x19directory.writer.v3.batch\x82\xd3\xe4\x93\x02\x19\"\x17/api/v3/directory/batch\x88\x02\x00\x12e\n" +
-	"\x06Import\x12).aserto.directory.writer.v3.ImportRequest\x1a*.aserto.directory.writer.v3.ImportResponse\"\x00(\x010\x01B\xa5\x04\xfaP\xe5\x03\n" +
+	"\x06Import\x12).aserto.directory.writer.v3.ImportRequest\x1a*.aserto.directory.writer.v3.ImportResponse\"\x00(\x010\x01B\xae\x04\xfaP\xee\x03\n" +
 	"\xc1\x01\n" +
 	"\x17Topaz Directory Service*T\n" +
 	"\x1bTopaz Authorization Project\x12#https://github.com/aserto-dev/topaz\x1a\x10support@topaz.sh2K\n" +
@@ -1455,7 +1456,8 @@ const file_v3_writer_writer_proto_rawDesc = "" +
 	"\x06checks\"\a\n" +
 	"\x05batch\"\n" +
 	"\n" +
-	"\bmanifest\"\b\n" +
+	"\bmanifest\"\a\n" +
+	"\x05model\"\b\n" +
 	"\x06object\"\f\n" +
 	"\n" +
 	"permission\"\n" +

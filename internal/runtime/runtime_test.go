@@ -162,7 +162,8 @@ func TestRemoteBundleV0(t *testing.T) {
 				},
 				Bundles: map[string]*bundle.Source{
 					"testbundle": {
-						Service:  "ghcr",
+						Service: "ghcr",
+						// !!! NOTE: do not change this to ghcr.io/topaz-authz as that does not host rego.V0 policies !!!
 						Resource: "ghcr.io/aserto-policies/policy-peoplefinder-rbac:2",
 						Persist:  false,
 						Config: download.Config{
@@ -252,7 +253,7 @@ func TestRemoteBundleV1(t *testing.T) {
 				Bundles: map[string]*bundle.Source{
 					"testbundle": {
 						Service:  "ghcr",
-						Resource: "ghcr.io/aserto-policies/policy-rebac:latest",
+						Resource: "ghcr.io/topaz-authz/policy-rebac:latest",
 						Persist:  false,
 						Config: download.Config{
 							Polling: testPollingConfig(),

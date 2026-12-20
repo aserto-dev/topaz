@@ -6,7 +6,7 @@ import (
 
 	azmgraph "github.com/aserto-dev/topaz/internal/azm/graph"
 	"github.com/aserto-dev/topaz/internal/azm/mempool"
-	v3 "github.com/aserto-dev/topaz/internal/azm/v3"
+	man "github.com/aserto-dev/topaz/internal/azm/v3"
 	"github.com/rs/zerolog"
 	assert "github.com/stretchr/testify/require"
 )
@@ -74,7 +74,7 @@ var tests = []struct {
 }
 
 func TestCheck(t *testing.T) {
-	m, err := v3.LoadFile("./check_test.yaml")
+	m, err := man.LoadFile("./check_test.yaml")
 	assert.NoError(t, err)
 	assert.NotNil(t, m)
 
@@ -105,7 +105,7 @@ func TestCheck(t *testing.T) {
 func BenchmarkCheck(b *testing.B) {
 	zerolog.SetGlobalLevel(zerolog.InfoLevel)
 
-	m, err := v3.LoadFile("./check_test.yaml")
+	m, err := man.LoadFile("./check_test.yaml")
 	if err != nil {
 		b.Fatalf("failed to load model: %s", err)
 	}

@@ -33,19 +33,8 @@
     - [Importer](#aserto-directory-importer-v3-Importer)
   
 - [v3/migrate/migrate.proto](#v3_migrate_migrate-proto)
+    - [Body33](#aserto-directory-migrate-v3-Body33)
     - [Object33](#aserto-directory-migrate-v3-Object33)
-  
-- [v3/model/model.proto](#v3_model_model-proto)
-    - [Body](#aserto-directory-model-v3-Body)
-    - [DeleteManifestRequest](#aserto-directory-model-v3-DeleteManifestRequest)
-    - [DeleteManifestResponse](#aserto-directory-model-v3-DeleteManifestResponse)
-    - [GetManifestRequest](#aserto-directory-model-v3-GetManifestRequest)
-    - [GetManifestResponse](#aserto-directory-model-v3-GetManifestResponse)
-    - [Metadata](#aserto-directory-model-v3-Metadata)
-    - [SetManifestRequest](#aserto-directory-model-v3-SetManifestRequest)
-    - [SetManifestResponse](#aserto-directory-model-v3-SetManifestResponse)
-  
-    - [Model](#aserto-directory-model-v3-Model)
   
 - [v3/openapi/openapi.proto](#v3_openapi_openapi-proto)
 - [v3/reader/reader.proto](#v3_reader_reader-proto)
@@ -167,7 +156,7 @@
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| data | [google.protobuf.Struct](#google-protobuf-Struct) |  | JSON representation of the internal model |
+| data | [google.protobuf.Struct](#google-protobuf-Struct) |  | model |
 
 
 
@@ -219,7 +208,7 @@ Pagination request
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| size | [int32](#int32) |  | requested page size, valid value between 1-100 rows (optional, default 100) |
+| size | [int32](#int32) |  | requested page size, valid value between 1-1000 rows (optional, default 100) |
 | token | [string](#string) |  | pagination start token (optional, default &#34;&#34;) |
 
 
@@ -484,6 +473,21 @@ Relation identifier
 
 
 
+<a name="aserto-directory-migrate-v3-Body33"></a>
+
+### Body33
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| data | [bytes](#bytes) |  | manifest content |
+
+
+
+
+
+
 <a name="aserto-directory-migrate-v3-Object33"></a>
 
 ### Object33
@@ -509,157 +513,6 @@ Relation identifier
  
 
  
-
- 
-
-
-
-<a name="v3_model_model-proto"></a>
-<p align="right"><a href="#top">Top</a></p>
-
-## v3/model/model.proto
-
-
-
-<a name="aserto-directory-model-v3-Body"></a>
-
-### Body
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| data | [bytes](#bytes) |  | manifest content |
-
-
-
-
-
-
-<a name="aserto-directory-model-v3-DeleteManifestRequest"></a>
-
-### DeleteManifestRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| empty | [google.protobuf.Empty](#google-protobuf-Empty) |  | empty request |
-
-
-
-
-
-
-<a name="aserto-directory-model-v3-DeleteManifestResponse"></a>
-
-### DeleteManifestResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| result | [google.protobuf.Empty](#google-protobuf-Empty) |  | empty result |
-
-
-
-
-
-
-<a name="aserto-directory-model-v3-GetManifestRequest"></a>
-
-### GetManifestRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| empty | [google.protobuf.Empty](#google-protobuf-Empty) |  | empty request |
-
-
-
-
-
-
-<a name="aserto-directory-model-v3-GetManifestResponse"></a>
-
-### GetManifestResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| metadata | [Metadata](#aserto-directory-model-v3-Metadata) |  | Manifest metadata |
-| body | [Body](#aserto-directory-model-v3-Body) |  | Manifest content |
-| model | [google.protobuf.Struct](#google-protobuf-Struct) |  | Model |
-
-
-
-
-
-
-<a name="aserto-directory-model-v3-Metadata"></a>
-
-### Metadata
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| updated_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | last updated timestamp (UTC) |
-| etag | [string](#string) |  | object instance etag (optional) |
-
-
-
-
-
-
-<a name="aserto-directory-model-v3-SetManifestRequest"></a>
-
-### SetManifestRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| body | [Body](#aserto-directory-model-v3-Body) |  | Manifest content |
-
-
-
-
-
-
-<a name="aserto-directory-model-v3-SetManifestResponse"></a>
-
-### SetManifestResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| result | [google.protobuf.Empty](#google-protobuf-Empty) |  | empty result |
-
-
-
-
-
- 
-
- 
-
- 
-
-
-<a name="aserto-directory-model-v3-Model"></a>
-
-### Model
-
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| GetManifest | [GetManifestRequest](#aserto-directory-model-v3-GetManifestRequest) | [GetManifestResponse](#aserto-directory-model-v3-GetManifestResponse) stream | get manifest instance |
-| SetManifest | [SetManifestRequest](#aserto-directory-model-v3-SetManifestRequest) stream | [SetManifestResponse](#aserto-directory-model-v3-SetManifestResponse) | set manifest instance |
-| DeleteManifest | [DeleteManifestRequest](#aserto-directory-model-v3-DeleteManifestRequest) | [DeleteManifestResponse](#aserto-directory-model-v3-DeleteManifestResponse) | delete manifest instance |
 
  
 
@@ -1594,7 +1447,7 @@ reserved &#34;result&#34;;
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| data | [bytes](#bytes) |  |  |
+| data | [bytes](#bytes) |  | manifest data |
 
 
 

@@ -1,17 +1,12 @@
 package common
 
 import (
-	"bytes"
-	"context"
 	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 
-	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
-	"github.com/aserto-dev/topaz/internal/azm/model"
-	v3 "github.com/aserto-dev/topaz/internal/azm/v3"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb"
 	"github.com/aserto-dev/topaz/internal/fs"
 	"github.com/rs/zerolog"
@@ -23,7 +18,7 @@ import (
 
 const (
 	versionKey  string = "version"
-	baseVersion string = "0.0.4"
+	baseVersion string = "0.10.0"
 )
 
 func SetBucket(tx *bolt.Tx, path bdb.Path) (*bolt.Bucket, error) {
@@ -234,88 +229,4 @@ func OpenReadOnlyDB(cfg *bdb.Config, version *semver.Version) (*bolt.DB, error) 
 	}
 
 	return db, nil
-}
-
-func MigrateModelV1(log *zerolog.Logger, roDB, rwDB *bolt.DB) error {
-	// skip when roDB is nil.
-	if roDB == nil {
-		log.Debug().Msg("SKIP MigrateModel")
-		return nil
-	}
-
-	ctx := context.Background()
-
-	m, err := loadModelV1(ctx, roDB)
-	if err != nil {
-		return err
-	}
-
-	if err := rwDB.Update(func(tx *bolt.Tx) error {
-		_, err := bdb.SetAny(ctx, tx, bdb.ManifestPathV1, bdb.ModelKey, m)
-		return err
-	}); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func loadModelV1(ctx context.Context, roDB *bolt.DB) (*model.Model, error) {
-	var m *model.Model
-	if err := roDB.View(func(rtx *bolt.Tx) error {
-		manifestBody, err := bdb.Get[dsm.Body](ctx, rtx, bdb.ManifestPathV1, bdb.BodyKey)
-		if err != nil {
-			return err
-		}
-
-		m, err = v3.Load(bytes.NewReader(manifestBody.GetData()))
-
-		return err
-	}); err != nil {
-		return m, err
-	}
-
-	return m, nil
-}
-
-func MigrateModelV2(log *zerolog.Logger, roDB, rwDB *bolt.DB) error {
-	// skip when roDB is nil.
-	if roDB == nil {
-		log.Debug().Msg("SKIP MigrateModel")
-		return nil
-	}
-
-	ctx := context.Background()
-
-	m, err := loadModelV2(ctx, roDB)
-	if err != nil {
-		return err
-	}
-
-	if err := rwDB.Update(func(tx *bolt.Tx) error {
-		_, err := bdb.SetAny(ctx, tx, bdb.ManifestPathV2, bdb.ModelKey, m)
-		return err
-	}); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func loadModelV2(ctx context.Context, roDB *bolt.DB) (*model.Model, error) {
-	var m *model.Model
-	if err := roDB.View(func(rtx *bolt.Tx) error {
-		manifestBody, err := bdb.Get[dsm.Body](ctx, rtx, bdb.ManifestPathV2, bdb.BodyKey)
-		if err != nil {
-			return err
-		}
-
-		m, err = v3.Load(bytes.NewReader(manifestBody.GetData()))
-
-		return err
-	}); err != nil {
-		return m, err
-	}
-
-	return m, nil
 }

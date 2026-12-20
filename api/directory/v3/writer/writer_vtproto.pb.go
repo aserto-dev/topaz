@@ -1374,7 +1374,7 @@ func (m *SetManifestResponse) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i--
 		dAtA[i] = 0x1
 		i--
-		dAtA[i] = 0xaa
+		dAtA[i] = 0xa2
 	}
 	if m.Manifest != nil {
 		size, err := m.Manifest.MarshalToSizedBufferVT(dAtA[:i])
@@ -3070,7 +3070,7 @@ func (m *SetManifestResponse) UnmarshalVT(dAtA []byte) error {
 				return err
 			}
 			iNdEx = postIndex
-		case 21:
+		case 20:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Metadata", wireType)
 			}

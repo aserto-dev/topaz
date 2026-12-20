@@ -4,6 +4,7 @@
       "aserto.directory.common.v3.Manifest": {
         "properties": {
           "data": {
+            "description": "encoded byte stream of manifest file",
             "format": "byte",
             "type": "string"
           }
@@ -32,6 +33,7 @@
       "aserto.directory.common.v3.Model": {
         "properties": {
           "data": {
+            "description": "JSON representation of the internal model",
             "readOnly": true,
             "type": "object"
           }
@@ -668,6 +670,26 @@
         "type": "object"
       },
       "aserto.directory.writer.v3.SetManifestResponse": {
+        "properties": {
+          "manifest": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Manifest"
+              }
+            ],
+            "description": "manifest instance",
+            "readOnly": true
+          },
+          "metadata": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/aserto.directory.common.v3.Metadata"
+              }
+            ],
+            "description": "metadata",
+            "readOnly": true
+          }
+        },
         "type": "object"
       },
       "aserto.directory.writer.v3.SetObjectResponse": {
@@ -1257,6 +1279,16 @@
           "content": {
             "application/json": {
               "schema": {
+                "properties": {
+                  "data": {
+                    "description": "manifest data",
+                    "format": "byte",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "data"
+                ],
                 "type": "object"
               }
             }

@@ -395,7 +395,7 @@ opa:
     bundles:
       peoplefinder:
         service: ghcr
-        resource: "ghcr.io/aserto-policies/policy-peoplefinder-rbac:latest"
+        resource: "ghcr.io/topaz-authz/policy-peoplefinder-rbac:latest"
         persist: false
         config:
           polling:
@@ -415,7 +415,7 @@ opa:
         policy_info:
           policy_name: 'rebac'
           registry_service: 'ghcr.io'
-          registry_image: 'aserto-policies/policy-peoplefinder-rbac'
+          registry_image: 'topaz-authz/policy-peoplefinder-rbac'
           registry_tag: 'latest'
           digest: ''
           

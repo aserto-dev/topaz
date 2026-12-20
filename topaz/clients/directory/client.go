@@ -7,7 +7,6 @@ import (
 	client "github.com/aserto-dev/topaz/api/client"
 	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
 	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
-	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 	"github.com/aserto-dev/topaz/topaz/clients"
@@ -31,7 +30,6 @@ var _ clients.Config = &Config{}
 
 type Client struct {
 	conn     *grpc.ClientConn
-	Model    dsm.ModelClient
 	Reader   dsr.ReaderClient
 	Writer   dsw.WriterClient
 	Importer dsi.ImporterClient
@@ -42,7 +40,6 @@ type Client struct {
 func New(conn *grpc.ClientConn) *Client {
 	return &Client{
 		conn:     conn,
-		Model:    dsm.NewModelClient(conn),
 		Reader:   dsr.NewReaderClient(conn),
 		Writer:   dsw.NewWriterClient(conn),
 		Importer: dsi.NewImporterClient(conn),

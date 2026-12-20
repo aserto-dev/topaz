@@ -1,27 +1,24 @@
 package manifest_test
 
 import (
-	"bytes"
 	"context"
-	"errors"
-	"io"
 	"os"
 	"path/filepath"
 	"testing"
 
 	client "github.com/aserto-dev/topaz/api/client"
 	dsc "github.com/aserto-dev/topaz/api/client/ds/v3"
-	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
+	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
+	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
+
 	"github.com/aserto-dev/topaz/internal/fs"
 	"github.com/aserto-dev/topaz/topaz/x"
 	assets_test "github.com/aserto-dev/topaz/topazd/tests/assets"
 	tc "github.com/aserto-dev/topaz/topazd/tests/common"
 
-	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
-	"google.golang.org/protobuf/types/known/emptypb"
 )
 
 func TestManifest(t *testing.T) {
@@ -85,9 +82,11 @@ func testManifest(ctx context.Context, addr string) func(*testing.T) {
 		ctx, cancel := context.WithCancel(ctx)
 		t.Cleanup(cancel)
 
-		// write manifest to store
-		bytesSend, err := setManifest(ctx, dsClient.Model, assets_test.ManifestReader())
+		setResp, err := dsClient.Writer.SetManifest(ctx, &dsw.SetManifestRequest{Data: assets_test.ManifestBytes()})
 		require.NoError(t, err)
+		require.NotNil(t, setResp)
+		require.NotNil(t, setResp.GetManifest())
+		require.NotNil(t, setResp.GetMetadata())
 
 		tmpDir := t.TempDir()
 		w, err := os.Create(filepath.Join(tmpDir, "manifest.new.yaml"))
@@ -95,122 +94,31 @@ func testManifest(ctx context.Context, addr string) func(*testing.T) {
 		t.Cleanup(func() { _ = w.Close() })
 
 		// get manifest from store
-		metadata, body, err := getManifest(ctx, dsClient.Model)
+		getResp, err := dsClient.Reader.GetManifest(ctx, &dsr.GetManifestRequest{})
 		require.NoError(t, err)
-		assert.NotNil(t, metadata)
+		require.NotNil(t, getResp)
+		require.NotNil(t, getResp.GetManifest())
+		require.NotNil(t, getResp.GetMetadata())
 
-		// write manifest to temp manifest file
-		bytesRecv, err := io.Copy(w, body)
-		require.NoError(t, err)
-
-		assert.Equal(t, bytesSend, bytesRecv)
+		bytesSend := len(assets_test.ManifestBytes())
+		bytesRecv := len(getResp.GetManifest().GetData())
+		require.Equal(t, bytesSend, bytesRecv)
 
 		// delete manifest
-		if err := deleteManifest(ctx, dsClient.Model); err != nil {
-			assert.NoError(t, err)
-		}
+		delResp, err := dsClient.Writer.DeleteManifest(ctx, &dsw.DeleteManifestRequest{})
+		require.NoError(t, err)
+		require.NotNil(t, delResp)
 
 		// delete deleted manifest should not result in an error
-		if err := deleteManifest(ctx, dsClient.Model); err != nil {
-			assert.NoError(t, err)
-		}
+		delResp2, err := dsClient.Writer.DeleteManifest(ctx, &dsw.DeleteManifestRequest{})
+		require.NoError(t, err)
+		require.NotNil(t, delResp2)
 
 		// getManifest should not fail, but return an empty manifest.
-		if metadata, body, err := getManifest(ctx, dsClient.Model); err == nil {
-			assert.NoError(t, err)
-			assert.NotNil(t, metadata)
-
-			buf := make([]byte, 1024)
-
-			n, err := body.Read(buf)
-			assert.Error(t, err, "EOF")
-			assert.Equal(t, 0, n)
-			assert.Len(t, buf, 1024)
-		} else {
-			assert.NoError(t, err)
-		}
+		getResp2, err := dsClient.Reader.GetManifest(ctx, &dsr.GetManifestRequest{})
+		require.NoError(t, err)
+		require.NotNil(t, getResp2)
+		require.NotNil(t, getResp2.GetManifest())
+		require.NotNil(t, getResp2.GetMetadata())
 	}
-}
-
-func getManifest(ctx context.Context, mc dsm.ModelClient) (*dsm.Metadata, *bytes.Reader, error) {
-	stream, err := mc.GetManifest(ctx, &dsm.GetManifestRequest{Empty: &emptypb.Empty{}})
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var (
-		metadata  *dsm.Metadata
-		data      bytes.Buffer
-		bytesRecv int
-	)
-
-	for {
-		resp, err := stream.Recv()
-		if errors.Is(err, io.EOF) {
-			break
-		}
-
-		if err != nil {
-			return nil, nil, err
-		}
-
-		if md, ok := resp.GetMsg().(*dsm.GetManifestResponse_Metadata); ok {
-			metadata = md.Metadata
-		}
-
-		if body, ok := resp.GetMsg().(*dsm.GetManifestResponse_Body); ok {
-			data.Write(body.Body.GetData())
-			bytesRecv += len(body.Body.GetData())
-		}
-	}
-
-	return metadata, bytes.NewReader(data.Bytes()), nil
-}
-
-const blockSize = 1024 // intentionally small block size for testing chunking
-
-func setManifest(ctx context.Context, mc dsm.ModelClient, r io.Reader) (int64, error) {
-	stream, err := mc.SetManifest(ctx)
-	if err != nil {
-		return 0, err
-	}
-
-	bytesSend := int64(0)
-	buf := make([]byte, blockSize)
-
-	for {
-		n, err := r.Read(buf)
-		if err == io.EOF {
-			break
-		}
-
-		if err != nil {
-			return bytesSend, err
-		}
-
-		bytesSend += int64(n)
-
-		if err := stream.Send(&dsm.SetManifestRequest{
-			Msg: &dsm.SetManifestRequest_Body{
-				Body: &dsm.Body{Data: buf[0:n]},
-			},
-		}); err != nil {
-			return bytesSend, err
-		}
-
-		if n < blockSize {
-			break
-		}
-	}
-
-	if _, err := stream.CloseAndRecv(); err != nil {
-		return bytesSend, err
-	}
-
-	return bytesSend, nil
-}
-
-func deleteManifest(ctx context.Context, mc dsm.ModelClient) error {
-	_, err := mc.DeleteManifest(ctx, &dsm.DeleteManifestRequest{Empty: &emptypb.Empty{}})
-	return err
 }

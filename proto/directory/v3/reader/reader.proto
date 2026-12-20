@@ -325,7 +325,7 @@ service Reader {
       summary: "Batch"
       description: "Batch."
       // external_docs: {}
-      operation_id: "directory.writer.v3.batch"
+      operation_id: "directory.reader.v3.batch"
       deprecated: false
       // servers: {}
       // extensions: {}

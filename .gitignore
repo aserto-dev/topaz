@@ -44,6 +44,8 @@
 ./pkg/testing/assets/bundle.tar.gz
 ./pkg/testing/assets/*ds.db
 
+test.log
+
 # console static files that get copied at build
 /pkg/app/console/*
 

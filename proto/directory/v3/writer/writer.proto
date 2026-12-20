@@ -46,6 +46,7 @@ option (grpc.gateway.protoc_gen_openapiv3.options.openapiv3_document) = {
     {name: "checks"},
     {name: "batch"},
     {name: "manifest"},
+    {name: "model"},
     {name: "object"},
     {name: "permission"},
     {name: "relation"}
@@ -215,6 +216,7 @@ service Writer {
 }
 
 message SetManifestRequest {
+  // manifest data
   bytes data = 1 [
     json_name = "data",
     (google.api.field_behavior) = REQUIRED,
@@ -230,7 +232,7 @@ message SetManifestResponse {
     deprecated = false
   ];
   // metadata
-  aserto.directory.common.v3.Metadata metadata = 21 [
+  aserto.directory.common.v3.Metadata metadata = 20 [
     json_name = "metadata",
     (google.api.field_behavior) = OUTPUT_ONLY,
     deprecated = false

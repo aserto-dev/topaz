@@ -3,81 +3,27 @@ package directory
 import (
 	"bytes"
 	"context"
-	"errors"
 	"io"
 
-	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
-
-	"google.golang.org/protobuf/types/known/emptypb"
+	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
+	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 )
 
 func (c *Client) GetManifest(ctx context.Context) (*bytes.Reader, error) {
-	stream, err := c.Model.GetManifest(ctx, &dsm.GetManifestRequest{Empty: &emptypb.Empty{}})
+	resp, err := c.Reader.GetManifest(ctx, &dsr.GetManifestRequest{})
 	if err != nil {
 		return nil, err
 	}
 
-	data := bytes.Buffer{}
+	resp.GetManifest().GetData()
 
-	bytesRecv := 0
-
-	for {
-		resp, err := stream.Recv()
-		if errors.Is(err, io.EOF) {
-			break
-		}
-
-		if err != nil {
-			return nil, err
-		}
-
-		if md, ok := resp.GetMsg().(*dsm.GetManifestResponse_Metadata); ok {
-			_ = md.Metadata
-		}
-
-		if body, ok := resp.GetMsg().(*dsm.GetManifestResponse_Body); ok {
-			data.Write(body.Body.GetData())
-			bytesRecv += len(body.Body.GetData())
-		}
-	}
-
-	return bytes.NewReader(data.Bytes()), nil
+	return bytes.NewReader(resp.GetManifest().GetData()), nil
 }
 
-const blockSize = 1024 * 64
-
 func (c *Client) SetManifest(ctx context.Context, r io.Reader) error {
-	stream, err := c.Model.SetManifest(ctx)
-	if err != nil {
-		return err
-	}
+	buf, _ := io.ReadAll(r)
 
-	buf := make([]byte, blockSize)
-
-	for {
-		n, err := r.Read(buf)
-		if errors.Is(err, io.EOF) {
-			break
-		}
-
-		if err != nil {
-			return err
-		}
-
-		if err := stream.Send(&dsm.SetManifestRequest{
-			Msg: &dsm.SetManifestRequest_Body{
-				Body: &dsm.Body{Data: buf[0:n]},
-			},
-		}); err != nil {
-			return err
-		}
-
-		if n < blockSize {
-			break
-		}
-	}
-
-	if _, err := stream.CloseAndRecv(); err != nil {
+	if _, err := c.Writer.SetManifest(ctx, &dsw.SetManifestRequest{Data: buf}); err != nil {
 		return err
 	}
 
@@ -85,6 +31,7 @@ func (c *Client) SetManifest(ctx context.Context, r io.Reader) error {
 }
 
 func (c *Client) DeleteManifest(ctx context.Context) error {
-	_, err := c.Model.DeleteManifest(ctx, &dsm.DeleteManifestRequest{Empty: &emptypb.Empty{}})
+	_, err := c.Writer.DeleteManifest(ctx, &dsw.DeleteManifestRequest{})
+
 	return err
 }
