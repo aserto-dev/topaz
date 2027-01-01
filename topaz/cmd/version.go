@@ -8,7 +8,6 @@ import (
 	"github.com/aserto-dev/topaz/topaz/cc"
 	"github.com/aserto-dev/topaz/topaz/dockerx"
 	"github.com/aserto-dev/topaz/topaz/version"
-	"github.com/aserto-dev/topaz/topaz/x"
 )
 
 type VersionCmd struct {
@@ -18,12 +17,16 @@ type VersionCmd struct {
 	ContainerTag      string `optional:"" default:"${container_tag}" env:"CONTAINER_TAG" help:"container tag"`
 	ContainerPlatform string `optional:"" default:"${container_platform}" env:"CONTAINER_PLATFORM" help:"container platform"`
 	ContainerVersion  string `optional:"" hidden:"" default:"" env:"CONTAINER_VERSION"`
+	Json              bool   `flag:"json" help:"output version info as JSON object"`
+	NoArt             bool   `flag:"no-art" help:"suppress ASCII art output"`
 }
 
 func (cmd *VersionCmd) Run(ctx context.Context) error {
 	cmd.ContainerTag = cc.ContainerVersionTag(cmd.ContainerVersion, cmd.ContainerTag)
 
-	cc.Con().Info().Msg("%s %s", x.AppName, version.GetInfo().String())
+	if err := cmd.verInfo(); err != nil {
+		return err
+	}
 
 	if !cmd.Container {
 		return nil
@@ -59,6 +62,28 @@ func (cmd *VersionCmd) Run(ctx context.Context) error {
 	}
 
 	fmt.Fprintln(os.Stdout)
+
+	return nil
+}
+
+func (cmd *VersionCmd) verInfo() error {
+	vi := version.GetVersionInfo()
+	if cmd.NoArt {
+		vi.AsciiArt = ""
+	}
+
+	if cmd.Json {
+		str, err := vi.JSONString()
+		if err != nil {
+			return err
+		}
+
+		cc.Con().Info().Msg("%s\n", str)
+
+		return nil
+	}
+
+	cc.Con().Info().Msg("%s\n", vi.String())
 
 	return nil
 }
