@@ -2,11 +2,13 @@ package clients
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"time"
 
 	client "github.com/aserto-dev/topaz/api/client"
 	"github.com/aserto-dev/topaz/topaz/version"
+	"github.com/aserto-dev/topaz/topaz/x"
 	"github.com/pkg/errors"
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/grpc"
@@ -27,7 +29,7 @@ func Validate(ctx context.Context, cfg Config) (bool, error) {
 
 	conn, err := clientCfg.Connect(
 		client.WithDialOptions(
-			grpc.WithUserAgent(version.UserAgent()),
+			grpc.WithUserAgent(userAgent()),
 		),
 	)
 	if err != nil {
@@ -89,4 +91,8 @@ func Validate(ctx context.Context, cfg Config) (bool, error) {
 	}
 
 	return true, nil
+}
+
+func userAgent() string {
+	return fmt.Sprintf("%s/%s", x.AppName, version.GetVersionInfo().Version)
 }

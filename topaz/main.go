@@ -200,7 +200,7 @@ func checkVersion(cfg *cc.Config) error {
 		return nil
 	}
 
-	buildVer, err := semver.NewVersion(ver.GetInfo().Version)
+	buildVer, err := semver.NewVersion(ver.GetVersionInfo().Version)
 	if err != nil {
 		return err
 	}
@@ -221,14 +221,14 @@ func checkVersion(cfg *cc.Config) error {
 	cc.Con().Warn().Msg(
 		"The default container tag configuration setting (%s), is different from the current topaz version (%v).",
 		cfg.Defaults.ContainerTag,
-		ver.GetInfo().Version,
+		ver.GetVersionInfo().Version,
 	)
 
 	if !common.PromptYesNo("Do you want to update the configuration setting?", false) {
 		return nil
 	}
 
-	cfg.Defaults.ContainerTag = ver.GetInfo().Version
+	cfg.Defaults.ContainerTag = ver.GetVersionInfo().Version
 
 	return cfg.SaveContextConfig(common.CLIConfigurationFile)
 }
