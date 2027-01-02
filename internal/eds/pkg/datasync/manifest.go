@@ -1,3 +1,5 @@
+//go:build ignore
+
 package datasync
 
 import (
@@ -8,9 +10,10 @@ import (
 	"strconv"
 	"time"
 
+	dsc "github.com/aserto-dev/topaz/api/directory/v3/common"
 	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	"github.com/aserto-dev/topaz/internal/azm/model"
-	manifest "github.com/aserto-dev/topaz/internal/azm/v3"
+	man "github.com/aserto-dev/topaz/internal/azm/v3"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/ds"
 	"github.com/aserto-dev/topaz/pkg/directory/derr"
 	"github.com/aserto-dev/topaz/pkg/directory/validator"
@@ -96,7 +99,7 @@ func (s *Sync) setManifest(ctx context.Context, remoteBuf []byte) (*model.Model,
 	h.Reset()
 	_, _ = h.Write(remoteBuf)
 
-	md := &dsm.Metadata{
+	md := &dsc.Metadata{
 		UpdatedAt: timestamppb.Now(),
 		Etag:      strconv.FormatUint(h.Sum64(), 10),
 	}
@@ -105,7 +108,7 @@ func (s *Sync) setManifest(ctx context.Context, remoteBuf []byte) (*model.Model,
 		return nil, err
 	}
 
-	m, err := manifest.Load(bytes.NewReader(remoteBuf))
+	m, err := man.Load(bytes.NewReader(remoteBuf))
 	if err != nil {
 		return nil, derr.ErrInvalidArgument.Msg(err.Error())
 	}

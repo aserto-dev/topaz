@@ -7,7 +7,7 @@ import (
 	"os"
 
 	"github.com/aserto-dev/topaz/internal/azm/model"
-	v3 "github.com/aserto-dev/topaz/internal/azm/v3"
+	man "github.com/aserto-dev/topaz/internal/azm/v3"
 	"github.com/aserto-dev/topaz/internal/fs"
 	"github.com/aserto-dev/topaz/topaz/clients"
 	dsc "github.com/aserto-dev/topaz/topaz/clients/directory"
@@ -90,5 +90,5 @@ func (cmd *GetModelCmd) getModelFromService(ctx context.Context) (*model.Model, 
 }
 
 func (cmd *GetModelCmd) getModelFromManifest() (*model.Model, error) {
-	return v3.LoadFile(cmd.Manifest)
+	return man.LoadFile(cmd.Manifest)
 }

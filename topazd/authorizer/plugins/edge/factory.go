@@ -36,7 +36,7 @@ func (f PluginFactory) New(pm *plugins.Manager, config any) plugins.Plugin {
 		// panic as the plugins.Factory interface definition of New does ot provide an error return,
 		// nor does the OPA implementation not handle nil plugins.
 		// NOTE that Validate() is called before New, mitigating the risk of the panic occurring.
-		panic("failed to parse authzen logger plugin config")
+		panic("failed to parse edge logger plugin config")
 	}
 
 	if !cfg.Enabled {
@@ -46,7 +46,10 @@ func (f PluginFactory) New(pm *plugins.Manager, config any) plugins.Plugin {
 		}
 	}
 
-	return newEdgePlugin(f.logger, cfg, f.cfg, pm)
+	return &noop.Noop{Manager: pm, Name: PluginName}
+
+	//nolint:gocritic
+	// return newEdgePlugin(f.logger, cfg, f.cfg, pm)
 }
 
 func (PluginFactory) Validate(pm *plugins.Manager, config []byte) (any, error) {

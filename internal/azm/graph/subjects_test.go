@@ -8,7 +8,7 @@ import (
 	azmgraph "github.com/aserto-dev/topaz/internal/azm/graph"
 	"github.com/aserto-dev/topaz/internal/azm/mempool"
 	"github.com/aserto-dev/topaz/internal/azm/model"
-	v3 "github.com/aserto-dev/topaz/internal/azm/v3"
+	man "github.com/aserto-dev/topaz/internal/azm/v3"
 	"github.com/samber/lo"
 	assert "github.com/stretchr/testify/require"
 )
@@ -16,7 +16,7 @@ import (
 func TestSearchSubjects(t *testing.T) {
 	rels := relations()
 
-	m, err := v3.LoadFile("./check_test.yaml")
+	m, err := man.LoadFile("./check_test.yaml")
 	assert.NoError(t, err)
 	assert.NotNil(t, m)
 

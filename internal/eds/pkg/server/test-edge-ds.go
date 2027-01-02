@@ -6,7 +6,6 @@ import (
 
 	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
 	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
-	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 
@@ -25,7 +24,6 @@ type TestEdgeClient struct {
 }
 
 type ClientV3 struct {
-	Model    dsm.ModelClient
 	Reader   dsr.ReaderClient
 	Writer   dsw.WriterClient
 	Importer dsi.ImporterClient
@@ -50,7 +48,6 @@ func NewTestEdgeServer(ctx context.Context, logger *zerolog.Logger, cfg *directo
 		grpc.StreamInterceptor(errMiddleware.Stream()),
 	)
 
-	dsm.RegisterModelServer(s, edgeDirServer.Model3())
 	dsr.RegisterReaderServer(s, edgeDirServer.Reader3())
 	dsw.RegisterWriterServer(s, edgeDirServer.Writer3())
 	dse.RegisterExporterServer(s, edgeDirServer.Exporter3())
@@ -76,7 +73,6 @@ func NewTestEdgeServer(ctx context.Context, logger *zerolog.Logger, cfg *directo
 
 	client := TestEdgeClient{
 		V3: ClientV3{
-			Model:    dsm.NewModelClient(conn),
 			Reader:   dsr.NewReaderClient(conn),
 			Writer:   dsw.NewWriterClient(conn),
 			Importer: dsi.NewImporterClient(conn),

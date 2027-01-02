@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	"github.com/aserto-dev/topaz/internal/azm/model"
-	v3 "github.com/aserto-dev/topaz/internal/azm/v3"
+	man "github.com/aserto-dev/topaz/internal/azm/v3"
 	"github.com/aserto-dev/topaz/pkg/directory/derr"
 	"github.com/hashicorp/go-multierror"
 	"github.com/stretchr/testify/require"
@@ -251,7 +251,7 @@ func TestValidation(t *testing.T) { //nolint:funlen
 	for _, test := range tests {
 		t.Run(test.name, func(tt *testing.T) {
 			assert := require.New(tt)
-			m, err := v3.LoadFile(test.manifest)
+			m, err := man.LoadFile(test.manifest)
 
 			// Log the model for debugging purposes.
 			var b bytes.Buffer
@@ -289,7 +289,7 @@ func TestValidation(t *testing.T) { //nolint:funlen
 
 func TestResolution(t *testing.T) {
 	assert := require.New(t)
-	m, err := v3.LoadFile("./testdata/valid.yaml")
+	m, err := man.LoadFile("./testdata/valid.yaml")
 	assert.NoError(err)
 
 	// Relations

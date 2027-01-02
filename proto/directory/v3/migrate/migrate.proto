@@ -52,3 +52,8 @@ message Object33 {
     deprecated = false
   ];
 }
+
+message Body33 {
+  // manifest content
+  bytes data = 2;
+}

@@ -6,12 +6,10 @@ import (
 
 	dse "github.com/aserto-dev/topaz/api/directory/v3/exporter"
 	dsi "github.com/aserto-dev/topaz/api/directory/v3/importer"
-	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	dsr "github.com/aserto-dev/topaz/api/directory/v3/reader"
 	dsw "github.com/aserto-dev/topaz/api/directory/v3/writer"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/directory"
 	dsOpenAPI "github.com/aserto-dev/topaz/openapi/directory"
-	dsmStream "github.com/aserto-dev/topaz/pkg/directory/gateway/model/v3"
 	"github.com/aserto-dev/topaz/topazd/app/handlers"
 	"github.com/aserto-dev/topaz/topazd/service/builder"
 	dsa "github.com/authzen/access.go/api/access/v1"
@@ -23,7 +21,6 @@ import (
 )
 
 const (
-	modelService    = "model"
 	readerService   = "reader"
 	writerService   = "writer"
 	exporterService = "exporter"
@@ -50,15 +47,11 @@ func (e *EdgeDir) Close() {
 }
 
 func (e *EdgeDir) AvailableServices() []string {
-	return []string{modelService, readerService, writerService, exporterService, importerService, accessService}
+	return []string{readerService, writerService, exporterService, importerService, accessService}
 }
 
 func (e *EdgeDir) GetGRPCRegistrations(services ...string) builder.GRPCRegistrations {
 	return func(server *grpc.Server) {
-		if lo.Contains(services, modelService) {
-			dsm.RegisterModelServer(server, e.dir.Model3())
-		}
-
 		if lo.Contains(services, readerService) {
 			dsr.RegisterReaderServer(server, e.dir.Reader3())
 			dsa.RegisterAccessServer(server, e.dir.Access1())
@@ -81,16 +74,6 @@ func (e *EdgeDir) GetGRPCRegistrations(services ...string) builder.GRPCRegistrat
 //nolint:nestif
 func (e *EdgeDir) GetGatewayRegistration(port string, services ...string) builder.HandlerRegistrations {
 	return func(ctx context.Context, mux *runtime.ServeMux, grpcEndpoint string, opts []grpc.DialOption) error {
-		if lo.Contains(services, modelService) {
-			if err := dsm.RegisterModelHandlerFromEndpoint(ctx, mux, grpcEndpoint, opts); err != nil {
-				return err
-			}
-
-			if err := dsmStream.RegisterModelStreamHandlersFromEndpoint(ctx, mux, grpcEndpoint, opts); err != nil {
-				return err
-			}
-		}
-
 		if lo.Contains(services, readerService) {
 			if err := dsr.RegisterReaderHandlerFromEndpoint(ctx, mux, grpcEndpoint, opts); err != nil {
 				return err

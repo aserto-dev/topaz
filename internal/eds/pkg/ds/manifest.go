@@ -1,3 +1,5 @@
+//go:build ignore
+
 package ds
 
 import (
@@ -6,6 +8,7 @@ import (
 	"hash/fnv"
 	"strconv"
 
+	dsc "github.com/aserto-dev/topaz/api/directory/v3/common"
 	dsm "github.com/aserto-dev/topaz/api/directory/v3/model"
 	"github.com/aserto-dev/topaz/internal/azm/model"
 	"github.com/aserto-dev/topaz/internal/eds/pkg/bdb"
@@ -14,12 +17,12 @@ import (
 )
 
 type manifest struct {
-	Metadata *dsm.Metadata
-	Body     *dsm.Body
+	Metadata *dsc.Manifest
+	Body     *dsc.Manifest
 }
 
-func Manifest(metadata *dsm.Metadata) *manifest {
-	return &manifest{
+func Manifest(metadata *dsc.Metadata) *manifest {
+	return &dsc.Manifest{
 		Metadata: metadata,
 		Body:     &dsm.Body{},
 	}

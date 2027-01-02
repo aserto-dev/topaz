@@ -33,6 +33,10 @@ func ManifestReader() *bytes.Reader {
 	return bytes.NewReader(manifest)
 }
 
+func ManifestBytes() []byte {
+	return manifest
+}
+
 //go:embed db/acmecorp.db
 var acmecorp []byte
 

@@ -8,7 +8,7 @@ import (
 
 	"github.com/aserto-dev/topaz/internal/azm/model/diff"
 	stts "github.com/aserto-dev/topaz/internal/azm/stats"
-	v3 "github.com/aserto-dev/topaz/internal/azm/v3"
+	man "github.com/aserto-dev/topaz/internal/azm/v3"
 	"github.com/aserto-dev/topaz/pkg/directory/derr"
 	"github.com/hashicorp/go-multierror"
 	"github.com/stretchr/testify/require"
@@ -247,12 +247,12 @@ types:
 )
 
 func canUpdate(from, to string, stats *Stats) error {
-	mFrom, err := v3.Load(strings.NewReader(from))
+	mFrom, err := man.Load(strings.NewReader(from))
 	if err != nil {
 		return err
 	}
 
-	mTo, err := v3.Load(strings.NewReader(to))
+	mTo, err := man.Load(strings.NewReader(to))
 	if err != nil {
 		return err
 	}

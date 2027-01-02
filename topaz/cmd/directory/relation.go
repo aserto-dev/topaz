@@ -130,8 +130,8 @@ type ListRelationsCmd struct {
 	clients.RequestArgs
 	dsc.Config
 
-	req  reader.GetRelationsRequest
-	resp reader.GetRelationsResponse
+	req  reader.ListRelationsRequest
+	resp reader.ListRelationsResponse
 }
 
 func (cmd *ListRelationsCmd) Run(ctx context.Context) error {
@@ -143,7 +143,7 @@ func (cmd *ListRelationsCmd) Run(ctx context.Context) error {
 		return err
 	}
 
-	if err := cmd.Invoke(ctx, reader.Reader_GetRelations_FullMethodName, &cmd.req, &cmd.resp); err != nil {
+	if err := cmd.Invoke(ctx, reader.Reader_ListRelations_FullMethodName, &cmd.req, &cmd.resp); err != nil {
 		return err
 	}
 
@@ -151,7 +151,7 @@ func (cmd *ListRelationsCmd) Run(ctx context.Context) error {
 }
 
 func (cmd *ListRelationsCmd) template() proto.Message {
-	return &reader.GetRelationsRequest{
+	return &reader.ListRelationsRequest{
 		ObjectType:      "",
 		ObjectId:        "",
 		Relation:        "",
