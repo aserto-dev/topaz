@@ -109,7 +109,22 @@ linters:
           - pkg: topazd/app/handlers
             rules:
               json: camel
+          - pkg: internal/version
+            rules:
+              json: camel
           - pkg: topaz/version
+            rules:
+              json: camel
+          - pkg: topazd/version
+            rules:
+              json: camel
+          - pkg: topaz-opa/version
+            rules:
+              json: camel
+          - pkg: topaz-db/version
+            rules:
+              json: camel
+          - pkg: topaz-backup/version
             rules:
               json: camel
 
@@ -153,7 +168,27 @@ linters:
       - path: internal/eds/pkg/directory/v3/writer.import.go
         linters:
           - dupl
+      - path: internal/version/
+        linters:
+          - mnd
+          - godox
       - path: topaz/version/
+        linters:
+          - mnd
+          - godox
+      - path: topazd/version/
+        linters:
+          - mnd
+          - godox
+      - path: topaz-opa/version/
+        linters:
+          - mnd
+          - godox
+      - path: topaz-db/version/
+        linters:
+          - mnd
+          - godox
+      - path: topaz-backup/version/
         linters:
           - mnd
           - godox
