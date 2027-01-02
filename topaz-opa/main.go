@@ -2,13 +2,14 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"os/signal"
 
 	"github.com/aserto-dev/topaz/topaz-opa/internal/plugin"
-	"github.com/spf13/cobra"
-
+	"github.com/aserto-dev/topaz/topaz-opa/version"
 	"github.com/open-policy-agent/opa/cmd"
+	"github.com/spf13/cobra"
 )
 
 const brand string = "topaz-opa"
@@ -26,8 +27,33 @@ func main() {
 		Long:  "Extended Open Policy Agent (OPA) with Topaz support.",
 	}
 
-	if err := cmd.Command(rootCommand, brand).ExecuteContext(ctx); err != nil {
+	rootCmd := cmd.Command(rootCommand, brand)
+
+	versionCmd, _, err := rootCmd.Find([]string{"version"})
+	if err == nil || versionCmd != nil {
+		rootCmd.Root().RemoveCommand(versionCmd)
+
+		rootCmd.AddCommand(newVersionCmd())
+	}
+
+	if err := rootCmd.ExecuteContext(ctx); err != nil {
 		stop()
 		os.Exit(1)
+	}
+}
+
+func newVersionCmd() *cobra.Command {
+	return &cobra.Command{
+		Use:   "version",
+		Short: `Print the version of ` + brand,
+		Long:  `Show version and build information for ` + brand + `.`,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			cmd.SilenceErrors = true
+			cmd.SilenceUsage = true
+
+			fmt.Fprint(cmd.OutOrStdout(), version.GetVersionInfo().String())
+
+			return nil
+		},
 	}
 }
