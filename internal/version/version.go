@@ -36,8 +36,8 @@ type Info struct {
 	URL        string            `json:"url"`
 	Version    string            `json:"version"`
 	Commit     string            `json:"commit"`
-	BuildDate  string            `json:"buildDate"`
-	GoVersion  string            `json:"goVersion"`
+	BuildDate  string            `json:"build_date"`
+	GoVersion  string            `json:"go_version"`
 	Compiler   string            `json:"compiler"`
 	Platform   string            `json:"platform"`
 	Builder    string            `json:"builder"`
