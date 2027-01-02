@@ -2,6 +2,8 @@ package version
 
 import (
 	_ "embed"
+
+	"github.com/aserto-dev/topaz/internal/version"
 )
 
 const (
@@ -10,7 +12,7 @@ const (
 	url  string = "https://topaz-authz.com"
 )
 
-//go:embed art.txt
+//go:embed topaz.txt
 var asciiArt string
 
 // values set by linker using ldflag -X.
@@ -23,17 +25,17 @@ var (
 	builder string
 )
 
-func GetVersionInfo() *Info {
-	vi := getVersionInfo(
-		WithName(name),
-		WithDesc(desc),
-		WithURL(url),
-		WithAsciiArt(asciiArt),
-		WithVersion(ver),
-		WithCommit(commit),
-		WithBuildDate(date),
-		WithBuildBy(builder),
+func GetVersionInfo() *version.Info {
+	v := version.GetVersionInfo(
+		version.WithName(name),
+		version.WithDesc(desc),
+		version.WithURL(url),
+		version.WithAsciiArt(asciiArt),
+		version.WithVersion(ver),
+		version.WithCommit(commit),
+		version.WithBuildDate(date),
+		version.WithBuildBy(builder),
 	)
 
-	return &vi
+	return &v
 }

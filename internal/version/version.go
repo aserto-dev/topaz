@@ -31,17 +31,26 @@ const unknown = "unknown"
 
 // Info provides the version info.
 type Info struct {
-	Name      string `json:"name"`
-	Desc      string `json:"desc"`
-	URL       string `json:"url"`
-	Version   string `json:"version"`
-	Commit    string `json:"commit"`
-	BuildDate string `json:"buildDate"`
-	GoVersion string `json:"goVersion"`
-	Compiler  string `json:"compiler"`
-	Platform  string `json:"platform"`
-	Builder   string `json:"builder"`
-	AsciiArt  string `json:"-"`
+	Name       string            `json:"name"`
+	Desc       string            `json:"desc"`
+	URL        string            `json:"url"`
+	Version    string            `json:"version"`
+	Commit     string            `json:"commit"`
+	BuildDate  string            `json:"buildDate"`
+	GoVersion  string            `json:"goVersion"`
+	Compiler   string            `json:"compiler"`
+	Platform   string            `json:"platform"`
+	Builder    string            `json:"builder"`
+	AsciiArt   string            `json:"-"`
+	Properties map[string]string `json:"-"`
+}
+
+func (i *Info) AddProperty(name, value string) {
+	if i.Properties == nil {
+		i.Properties = make(map[string]string)
+	}
+
+	i.Properties[name] = value
 }
 
 func getBuildInfo() *debug.BuildInfo {
@@ -153,8 +162,18 @@ func WithBuildBy(builder string) Option {
 	}
 }
 
-// getVersionInfo represents known information on how this binary was built.
-func getVersionInfo(options ...Option) Info {
+func WithProperty(name, value string) Option {
+	return func(i *Info) {
+		if i.Properties == nil {
+			i.Properties = make(map[string]string)
+		}
+
+		i.Properties[name] = value
+	}
+}
+
+// GetVersionInfo represents known information on how this binary was built.
+func GetVersionInfo(options ...Option) Info {
 	buildInfo := getBuildInfo()
 	i := Info{
 		Version:   cmp.Or(getGitVersion(buildInfo), "devel"),
@@ -203,6 +222,10 @@ func (i *Info) String() string {
 	_, _ = fmt.Fprintf(w, "Compiler:\t%s\n", i.Compiler)
 	_, _ = fmt.Fprintf(w, "Platform:\t%s\n", i.Platform)
 	_, _ = fmt.Fprintf(w, "Builder:\t%s\n", i.Builder)
+
+	for k, v := range i.Properties {
+		_, _ = fmt.Fprintf(w, "%s:\t%s\n", k, v)
+	}
 
 	_ = w.Flush()
 

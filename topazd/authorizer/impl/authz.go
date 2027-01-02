@@ -75,12 +75,12 @@ func NewAuthorizerServer(
 }
 
 func (s *AuthorizerServer) Info(ctx context.Context, req *authorizer.InfoRequest) (*authorizer.InfoResponse, error) {
-	buildVersion := version.GetInfo()
+	buildVersion := version.GetVersionInfo()
 
 	res := &authorizer.InfoResponse{
 		Version: buildVersion.Version,
 		Commit:  buildVersion.Commit,
-		Date:    buildVersion.Date,
+		Date:    buildVersion.BuildDate,
 		Os:      goruntime.GOOS,
 		Arch:    goruntime.GOARCH,
 	}

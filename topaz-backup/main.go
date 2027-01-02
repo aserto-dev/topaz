@@ -7,6 +7,7 @@ import (
 	"syscall"
 
 	"github.com/alecthomas/kong"
+	"github.com/aserto-dev/topaz/topaz-backup/cmd"
 	"github.com/aserto-dev/topaz/topaz-backup/internal/plugins/boltdb"
 )
 
@@ -19,7 +20,7 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	var cli struct{}
+	cli := cmd.CLI{}
 
 	kongCtx := kong.Parse(&cli,
 		kong.Name(name),
